@@ -1,7 +1,7 @@
-import { NgModule } from '@angular/core';
+import { NgModule, NgModuleFactoryLoader } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { SharedModule } from '../shared/shared.module';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthenticationRoutingModule } from './authentication-routing.module';
 
 import { NzFormModule } from 'ng-zorro-antd/form';
@@ -33,6 +33,9 @@ const antdModule= [
         SharedModule,
         ReactiveFormsModule,
         AuthenticationRoutingModule,
+        ReactiveFormsModule,
+        FormsModule,
+        NzFormModule,
         ...antdModule
     ],
     declarations: [
