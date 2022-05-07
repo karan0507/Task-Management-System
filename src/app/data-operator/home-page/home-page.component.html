@@ -1,0 +1,92 @@
+<section>
+    <nz-card nzTitle="Enrollers Vote Count">
+        <div class="row">
+            <form nz-form [formGroup]="addEnroller" class="w-100">
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Select Enroller
+                        </nz-form-label>
+                            <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="The input is not valid Enroller!">
+                                <nz-select class="w-100" nzShowSearch nzAllowClear nzPlaceHolder="Search By Mobile/ Name"
+                                formControlName="currentEnrollers">
+                                <nz-option *ngFor="let item of enrollerslist" [nzValue]="item?.id"
+                                    [nzLabel]="item?.name"></nz-option>
+                            </nz-select>
+                            </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6 my-md-0 my-3">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Number of Votes
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24"  nzErrorTip="Please enter valid number of votes">
+                            <input nz-input type="number" formControlName="no_of_votes"
+                            placeHolder="Enter Number of Votes">
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6 my-3">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Area
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check area">
+                            <input nz-input type="textarea" formControlName="area"
+                            placeHolder="Enter area for enroller">
+                        </nz-form-control>
+                      </nz-form-item>
+                </div>
+                <div class="col-md-12">
+                    <button nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_call_loader['button']"
+                    [disabled]="addEnroller.invalid" (click)="saveEnrollerData()">Submit</button>
+                </div>
+            </form>
+        </div>
+    </nz-card>
+</section>
+
+<section>
+    <nz-card nzTitle="Enrollers Voting List"> 
+
+
+        <div class="totalCount">
+            <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="false"
+            (nzQueryParams)="enrollerTableList[0] ? getTableListEnroller($event) : null" [nzPageSize]="globalPageSize"
+            [nzPageIndex]="page" #columnTable  [nzShowSizeChanger]="true" [nzLoading]="api_call_loader['listLoader']"
+            [nzShowTotal]="botTotalCount" [nzScroll]="{ x: (globalfunction.getDeviceType() == 'mobile' ? '1100px' : '')}">
+                        <thead>
+                              <tr>
+                                    <th nzWidth="3rem" [nzChecked]=" enrollerTableList[0] ? checked : false"
+                                          [nzIndeterminate]=" enrollerTableList[0] ? indeterminate : false"
+                                          (nzCheckedChange)="enrollerTableList[0] ? onAllChecked($event) : false">
+                                    </th>
+                                    <th nzWidth="100px">Sr. No</th>
+                                    <th>Enroller Name</th>
+                                    <th>Number Of Votes</th>
+                                    <th>Area</th>
+                                    <th>Time</th>
+                                    <th nzRight>Created By</th>
+                              </tr>
+                        </thead>
+                        <tbody>
+                              <ng-container *ngFor="let data of enrollerTableList; index as i">
+                                    <tr>
+                                          <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)"
+                                                [nzDisabled]="data.disabled"
+                                                (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
+                                          <td *ngIf="page == 1">{{i+1}}</td>
+                                          <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                                          <td>{{ data?.name }}</td>
+                                          <td>{{ data?.vote }}</td>
+                                          <td>{{data?.area}}</td>
+                                          <td>{{data?.time | date:'short'}}</td>
+                                          <td>{{data?.createdAt}}</td>
+                                    </tr>
+      </ng-container>
+      </tbody>
+      </nz-table>
+        </div>
+        <ng-template #botTotalCount>
+            <div *ngIf="total_count && enrollerTableList[0]" class="font-weight-semibold text-body-color">Total Count: {{total_count}} </div>
+        </ng-template>
+    </nz-card>
+</section>

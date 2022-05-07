@@ -17,7 +17,10 @@ import { FullLayoutComponent } from './layouts/full-layout/full-layout.component
 
 import { NgChartjsModule } from 'ng-chartjs';
 import { ThemeConstantService } from './shared/services/theme-constant.service';
-
+import { NzMessageModule, NzMessageService } from 'ng-zorro-antd/message';
+// import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { CustomInterceptor } from './service/custom.interceptor';
 registerLocaleData(en);
 
 @NgModule({
@@ -33,7 +36,8 @@ registerLocaleData(en);
         NzBreadCrumbModule,
         TemplateModule,
         SharedModule,
-        NgChartjsModule
+        NzMessageModule,
+        NgChartjsModule,
     ],
     providers: [
         { 
@@ -44,7 +48,12 @@ registerLocaleData(en);
             provide: LocationStrategy, 
             useClass: PathLocationStrategy
         },
-        ThemeConstantService
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: CustomInterceptor,
+            multi: true
+        },
+        ThemeConstantService,NzMessageService
     ],
     bootstrap: [AppComponent]
 })
