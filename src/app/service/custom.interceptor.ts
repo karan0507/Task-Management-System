@@ -24,11 +24,11 @@ export class CustomInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     let check_status;
-    //  this.httpService.createOnline$().subscribe((isOnline) => {
-    //    check_status = isOnline
-    //    })
+     this.httpService.createOnline$().subscribe((isOnline) => {
+       check_status = isOnline
+       })
     if(check_status){
-      if(!(req.url.includes("stockist/client-auth/send-otp") || req.url.includes("stockist/client-auth/verify-otp"))){
+      if(!(req.url.includes("users/auth/send-otp") || req.url.includes("stockist/client-auth/verify-otp"))){
       this.token = localStorage.getItem('biomech_user_token') ? localStorage.getItem('biomech_user_token') : ''
       if(this.token){
         req = req.clone({
@@ -57,7 +57,7 @@ export class CustomInterceptor implements HttpInterceptor {
           this.message.error("You don't have permission to access this");
         } else if (error.status == 401){
           // this.router.navigate(['/authentication/login']);
-          if(JSON.parse(localStorage.getItem('iyc_user_data')).user_type.name == 'Admin'){
+          if(JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists'){
             this.router.navigate(['/authentication/login']);
           } else{
             this.router.navigate(['/authentication/employee-login']);

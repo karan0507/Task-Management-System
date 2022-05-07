@@ -2,13 +2,14 @@ import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { HttpErrorResponse, HttpParams } from "@angular/common/http";
 import { ReplaySubject, fromEvent, Observable, merge, Observer} from "rxjs";
+import { map } from "rxjs/operators";
 // import { map } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
 })
 export class HttpService {
-url = ''
+url = 'https://iycapi.dixitsir.com/'
   constructor(private http: HttpClient) { }
 
   public UserLoginSendOTP(data, end_point): any {
@@ -24,12 +25,12 @@ url = ''
   
   public  createOnline$() {
     return merge<boolean>(
-      // fromEvent(window, 'offline').pipe(map(() => false)),
-      // fromEvent(window, 'online').pipe(map(() => true)),
-      // new Observable((sub: Observer<boolean>) => {
-      //   sub.next(navigator.onLine);
-      //   sub.complete();
-      // })
+      fromEvent(window, 'offline').pipe(map(() => false)),
+      fromEvent(window, 'online').pipe(map(() => true)),
+      new Observable((sub: Observer<boolean>) => {
+        sub.next(navigator.onLine);
+        sub.complete();
+      })
       );
   }
 
