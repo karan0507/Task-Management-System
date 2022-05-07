@@ -11,7 +11,7 @@ import { HttpService } from '../../service/http.service';
 })
 export class HomePageComponent implements OnInit {
   addEnroller : FormGroup
-  enrollerslist : any = [{id:1,name:'Sufiyan'},{id:2,name:'Shubham'},{id:3,name:'Karan'}];
+  enrollerVoterlist;
   enrollerTableList : any = [{id:1, name:'shubham',vote:'3'},{id:2,name:'sufiyan',vote:'4'},{id:3,name:'',vote:''},{id:4,name:'',vote:''},{id:5,name:'',vote:''},{id:6,name:'',vote:''}];
   total_count : any
   globalPageSize : any;
@@ -20,31 +20,71 @@ export class HomePageComponent implements OnInit {
   indeterminate: boolean = false;
   setOfCheckedId = new Set<number>();
   api_call_loader: any = {
-    'button': false,
+    'onOk': false,
     'listLoader':false
   }
   searchValue: any;
+  globalAssembly: any;
 
   constructor(private fb : FormBuilder, private message: NzMessageService,public globalfunction: GlobalService, private http: HttpService) { }
 
   ngOnInit(): void {
+    
+    this.listOfEnrollVoters();
     this.addEnroller = this.fb.group(
       {
-        currentEnrollers : [null, [Validators.required]],
-        no_of_votes:[null,[Validators.required, Validators.min(1)]],
+        enroller : [null, [Validators.required]],
+        assembly : [null, [Validators.required]],
+        // , [Validators.required]
+        vote_count:[null,[Validators.required, Validators.min(1)]],
         area:[null,[Validators.required]]
+      });
+      let modelName = 'Assembly'
+      this.http.getGlobalMaster(modelName).subscribe((res: any)=>{
+        console.log(res);
+        this.globalAssembly = res?.data
       })
   }
 
-  saveEnrollerData(){
-    this.enrollerTableList.push({id:11, name:this.addEnroller.get('currentEnrollers').value,vote:this.addEnroller.get('no_of_votes').value,area:'Raipur', time:'09:pm',createdAt:'23:pm'})
-    this.addEnroller.reset()
+  listOfEnrollVoters(){
+    this.api_call_loader['listLoader'] = true;
+    let data = {
+      'is_payment_recorded': false,
+      'page': 1,
+      'size': 5
+    }
+    this.http.enrollVoterList(data).subscribe((res: any)=>{
+      this.enrollerVoterlist = res?.data;
+      this.total_count = res?.total_count;
+      this.api_call_loader['listLoader'] = false;
+    }, error=>{
+      this.api_call_loader['listLoader'] = false;
+    })
+  }
 
-// this.http.addEnrollerData().subscribe((res : any)=>{
-//   if(res?.success){
-//     this.addEnroller.reset()
-//   }
-// })
+
+  saveEnrollerData(){
+    console.log(this.addEnroller.value);
+    // this.enrollerTableList.push({id:11, name:this.addEnroller.get('currentEnrollers').value,vote:this.addEnroller.get('no_of_votes').value,area:'Raipur', time:'09:pm',createdAt:'23:pm'})
+    this.api_call_loader['onOk']= true;
+    const sendData = this.addEnroller.value;
+    let data = new FormData();
+    for (var i in sendData) {
+          data.append(i, sendData[i]);
+      }
+    this.http.addVoterToList(data).subscribe((res: any)=>{
+      if(res?.success){
+        this.message.success(res?.message);
+        this.api_call_loader['onOk']= false;
+        this.listOfEnrollVoters();
+        this.addEnroller.reset()
+      } else {
+        this.message.error(res?.message);
+        this.api_call_loader['onOk']= false;
+      }
+    }, error=>{
+      this.api_call_loader['onOk']= false;
+    })
 }
 
 getTableListEnroller(tableFilter?){

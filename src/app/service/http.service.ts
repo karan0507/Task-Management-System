@@ -44,4 +44,19 @@ url = 'https://iycapi.dixitsir.com/'
     const headers = new HttpHeaders();
     return this.http.get(this.url + end_point, { headers: headers });
   }
+
+  public enrollVoterList(toggle){
+    // votes/get-enroller-votes-list?is_payment_recorded=true
+    return this.http.get(this.url + `votes/get-enroller-votes-list`, {params: toggle});
+  }
+
+  public addVoterToList(data){
+    return this.http.post(this.url + `votes/add-enroller-votes`, data);
+  }
+
+  public getGlobalMaster(data){
+    return this.http.get(this.url + `master/get-global-master/${data}`);
+    // master/get-global-master/:modelname
+  }
+  // votes/add-enroller-votes
 }
