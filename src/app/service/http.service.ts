@@ -37,7 +37,7 @@ url = 'https://iycapi.dixitsir.com/'
   // verify User API
   public verifyUserAPI(data, end_point): any {
     const headers = new HttpHeaders();
-    return this.http.post(this.url + end_point, data, { headers: headers });
+    return this.http.get(this.url + end_point, data),{ headers: headers };
   }
 
   // logout user
