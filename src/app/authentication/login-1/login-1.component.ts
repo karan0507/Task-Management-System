@@ -127,7 +127,7 @@ export class Login1Component {
     //       ?.unique_code
     //   );
     // }
-    this.HttpService.verifyUserAPI(data, end_point).subscribe(
+    this.HttpService.verifyUserAPI(end_point).subscribe(
       (res) => {
         if (res.result) {
           this.globalFunction.sendUserData(res);
