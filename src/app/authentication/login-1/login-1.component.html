@@ -26,7 +26,58 @@
             <div class="container h-100">
                 <div class="row no-gutters h-100 align-items-center">
                     <div class="col-md-8 col-lg-7 col-xl-6 mx-auto">
-                        <h2>Sign In</h2>
+                        <div *ngIf="_currentSection == 'loginForm'">
+                            <!-- <p class="text-dark">{{ router.url == '/authentication/employee-login' ? 'Employee Login' : 'StockistLogin'}}</p> -->
+                            <h1 class="font-weight-bold mb-3">Lets get started</h1>
+                            <form nz-form [formGroup]="loginForm" nzLayout="vertical" class="login-form"
+                              (ngSubmit)="submitForm(loginForm)">
+                              <nz-form-item>
+                                <nz-form-control
+                                  [nzErrorTip]="router.url == '/authentication/employee-login' ? 'Please input your Mobile Number!' : 'Please input your Stockist ID or Mobile Number!'">
+                                  <nz-input-group [nzPrefix]="prefixUser">
+                                    <input type="text" nz-input formControlName="mobile"
+                                      placeholder="{{ router.url == '/authentication/employee-login' ? 'Enter your Mobile Number' : 'Enter Mobile Number'}}">
+                                  </nz-input-group>
+                                </nz-form-control>
+                              </nz-form-item>
+                    
+                              <button nz-button class="login-form-button font-size-16 font-weight-semibold" [nzType]="'primary'"
+                                [nzLoading]="_apiCallLoader['loginloader']" nzBlock nzSize="large">Get OTP</button>
+                              <nz-form-item>
+                                <nz-form-control>
+                                  <div class="d-flex align-items-center justify-content-between">
+                                    <span class="font-size-13 text-dark">OTP will be send your registered mobile no.</span>
+                                  </div>
+                                </nz-form-control>
+                              </nz-form-item>
+                            </form>
+                            <ng-template #prefixUser><i nz-icon nzType="user"></i></ng-template>
+                            <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template>
+                          </div>
+                    
+                          <div *ngIf="_currentSection == 'OTPVerification'">
+                            <h1 class="font-weight-bold mb-3">OTP Verification</h1>
+                            <p *ngIf="isStockistCode">Type the 6-digit verification code sent on your registered Mobile associated with code <br
+                                *ngIf="globalFunction.getDeviceType() == 'mobile' ? true : false"> {{formatedMobileString}} </p>
+                                <p *ngIf="!isStockistCode">Type the 6-digit verification code sent on your registered Mobile No <br
+                                  *ngIf="globalFunction.getDeviceType() == 'mobile' ? true : false"> {{formatedMobileString}} </p>
+                    
+                            <div class="otp_container mt-4">
+                              <ng-otp-input (onInputChange)="onInputChange($event)"
+                                [config]="{length : 6, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
+                            </div>
+                            <button nz-button class="login-form-button font-size-16 font-weight-semibold mt-5"
+                              [nzLoading]="_apiCallLoader['verifyOTP']" (click)="verifyOTPFunction(loginForm)" [nzType]="'primary'"
+                              nzBlock nzSize="large">Verify</button>
+                    
+                            <div class="mt-3">
+                              <span class="text-dark" *ngIf="realCountertimer === 0">Didn’t receive an OTP?<a class="text-primary"
+                                  (click)="sendOTPAPIFunction(loginForm)"> Resend OTP</a></span>
+                              <span class="text-dark" *ngIf="realCountertimer !== 0">Can try Resend in<a class="text-dark">
+                                  {{realCountertimer}}sec</a></span>
+                            </div>
+                          </div>
+                        <!-- <h2>Sign In</h2>
                         <p class="m-b-30">Enter your credential to get access</p>
                         <form nz-form [formGroup]="loginForm" nzLayout="vertical" class="login-form">
                             <nz-form-item>
@@ -50,16 +101,76 @@
                                 <nz-form-control>
                                     <div class="d-flex align-items-center justify-content-between">
                                         <span class="font-size-13 text-muted">Don't have an account? <a class="small" [routerLink]="['/authentication/sign-up-1']"> Signup</a></span>
-                                        <button nz-button class="login-form-button" (click)="submitForm()" [nzType]="'primary'">Sign In</button>
+                                        <button nz-button class="login-form-button" [nzType]="'primary'">Sign In</button>
                                     </div>
                                 </nz-form-control>
                             </nz-form-item>
                         </form>
                         <ng-template #prefixUser><i nz-icon nzType="user"></i></ng-template>
-                        <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template>
+                        <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template> -->
                     </div>
                 </div>  
             </div>
         </div>
     </div>
 </div>
+
+
+<!-- <div>
+    <div class="col-xl-9 col-lg-9 mx-auto">
+
+      <div *ngIf="_currentSection == 'loginForm'">
+        <p class="text-dark">{{ router.url == '/authentication/employee-login' ? 'Employee Login' : 'StockistLogin'}}</p>
+        <h1 class="font-weight-bold mb-3">Lets get started</h1>
+        <form nz-form [formGroup]="loginForm" nzLayout="vertical" class="login-form"
+          (ngSubmit)="submitForm(loginForm)">
+          <nz-form-item>
+            <nz-form-control
+              [nzErrorTip]="router.url == '/authentication/employee-login' ? 'Please input your Mobile Number!' : 'Please input your Stockist ID or Mobile Number!'">
+              <nz-input-group [nzPrefix]="prefixUser">
+                <input type="text" nz-input formControlName="mobile"
+                  placeholder="{{ router.url == '/authentication/employee-login' ? 'Enter your Mobile Number' : 'Enter your Stockist ID or Mobile Number'}}">
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <button nz-button class="login-form-button font-size-16 font-weight-semibold" [nzType]="'primary'"
+            [nzLoading]="_apiCallLoader['loginloader']" nzBlock nzSize="large">Get OTP</button>
+          <nz-form-item>
+            <nz-form-control>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="font-size-13 text-dark">OTP will be send your registered mobile no.</span>
+              </div>
+            </nz-form-control>
+          </nz-form-item>
+        </form>
+        <ng-template #prefixUser><i nz-icon nzType="user"></i></ng-template>
+        <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template>
+      </div>
+
+      <div *ngIf="_currentSection == 'OTPVerification'">
+        <h1 class="font-weight-bold mb-3">OTP Verification</h1>
+        <p *ngIf="isStockistCode">Type the 6-digit verification code sent on your registered Mobile associated with code <br
+            *ngIf="globalFunction.getDeviceType() == 'mobile' ? true : false"> {{formatedMobileString}} </p>
+            <p *ngIf="!isStockistCode">Type the 6-digit verification code sent on your registered Mobile No <br
+              *ngIf="globalFunction.getDeviceType() == 'mobile' ? true : false"> {{formatedMobileString}} </p>
+
+        <div class="otp_container mt-4">
+          <ng-otp-input (onInputChange)="onInputChange($event)"
+            [config]="{length : 6, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
+        </div>
+        <button nz-button class="login-form-button font-size-16 font-weight-semibold mt-5"
+          [nzLoading]="_apiCallLoader['verifyOTP']" (click)="verifyOTPFunction(loginForm)" [nzType]="'primary'"
+          nzBlock nzSize="large">Verify</button>
+
+        <div class="mt-3">
+          <span class="text-dark" *ngIf="realCountertimer === 0">Didn’t receive an OTP?<a class="text-primary"
+              (click)="sendOTPAPIFunction(loginForm)"> Resend OTP</a></span>
+          <span class="text-dark" *ngIf="realCountertimer !== 0">Can try Resend in<a class="text-dark">
+              {{realCountertimer}}sec</a></span>
+        </div>
+      </div>
+
+
+    </div>
+  </div> -->

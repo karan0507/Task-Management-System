@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { Observable } from "rxjs";
 import { distinctUntilChanged, filter, map, startWith } from "rxjs/operators";
+import { GlobalService } from 'src/app/service/global.service';
+import { HttpService } from 'src/app/service/http.service';
 import { IBreadcrumb } from "../../shared/interfaces/breadcrumb.type";
 import { ThemeConstantService } from '../../shared/services/theme-constant.service';
 
@@ -20,7 +23,8 @@ export class CommonLayoutComponent  {
     selectedHeaderColor: string;
     showBreadCrumb: any;
     isSlash : boolean = false;
-    constructor(private router: Router,  private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService) {
+    constructor(private router: Router,  private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private globaldata: GlobalService, private message:NzMessageService,
+         private http: HttpService) {
         this.router.events.pipe(
             filter(event => event instanceof NavigationEnd),
             map(() => {
@@ -42,6 +46,13 @@ export class CommonLayoutComponent  {
     }
 
     ngOnInit() {
+        if (localStorage.getItem('iyc_user_token')) {
+            this.VerifyUserFunction()
+        } else {
+            this.message.error('Authentication Data not Found, kindly login again')
+            this.router.navigate(['/authentication/login']);
+        }
+        // alert('Common Layout working');
         this.breadcrumbs$ = this.router.events.pipe(
             startWith(new NavigationEnd(0, '/', '/')),
             filter(event => event instanceof NavigationEnd),distinctUntilChanged(),
@@ -91,6 +102,50 @@ export class CommonLayoutComponent  {
             return this.buildBreadCrumb(route.firstChild, nextUrl, newBreadcrumbs);
         }
         return newBreadcrumbs;
+    }
+
+    VerifyUserFunction() {
+        // var end_point = JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists' ? 'stockist/client-auth/verify-user' : 'employee/employee-auth/verify-user'
+        var end_point = 'users/auth/verify-user';
+        var device_type = this.globaldata.checkBrowserType()
+        let data = new FormData()
+        // data.append('fcm_id', this.firebaseFCMTokenValue)
+        // data.append('device_type', device_type)
+        // if(JSON.parse(localStorage.getItem('iyc_user_data')).user_type.name == 'Stockists'){
+        //     data.append('stockist_code', JSON.parse(localStorage.getItem('biomech_user_data'))?.client_company?.unique_code)
+        //   }
+        this.http.verifyUserAPI(end_point).subscribe((res: any) => {
+            if (res.success) {
+                this.globaldata.sendUserData(res);
+                // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists') {
+                //     this.generateDepotData(res.data.client_company.depot_mapping, false)
+                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Business Manager') {
+                //     this.generateDepotData(res.data.all_depots_mapped_data, false)
+                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Head Office') {
+                //     this.getDepotListForHOFunction(res.data)
+                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Regional Business Manager') {
+                //     this.generateDepotData(res.data.all_depots_mapped_data, false)
+                // }
+                localStorage.setItem('iyc_user_data', JSON.stringify(res.data))
+            }
+            else {
+                // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists') {
+                //     this.router.navigate(['/authentication/login']);
+                // } else {
+                    this.router.navigate(['/authentication/employee-login']);
+                // }
+                localStorage.removeItem('iyc_user_token')
+                localStorage.removeItem('iyc_user_data')
+            }
+        }, (err) => {
+            // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists') {
+                this.router.navigate(['/authentication/login']);
+            // } else {
+            //     this.router.navigate(['/authentication/employee-login']);
+            // }
+            localStorage.removeItem('iyc_user_token')
+            localStorage.removeItem('iyc_user_data')
+        })
     }
 
 

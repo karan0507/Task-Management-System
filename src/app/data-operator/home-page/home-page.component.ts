@@ -23,6 +23,7 @@ export class HomePageComponent implements OnInit {
     'button': false,
     'listLoader':false
   }
+  searchValue: any;
 
   constructor(private fb : FormBuilder, private message: NzMessageService,public globalfunction: GlobalService, private http: HttpService) { }
 
@@ -36,6 +37,7 @@ export class HomePageComponent implements OnInit {
   }
 
   saveEnrollerData(){
+    this.enrollerTableList.push({id:11, name:this.addEnroller.get('currentEnrollers').value,vote:this.addEnroller.get('no_of_votes').value,area:'Raipur', time:'09:pm',createdAt:'23:pm'})
     this.addEnroller.reset()
 
 // this.http.addEnrollerData().subscribe((res : any)=>{
@@ -76,5 +78,10 @@ updateCheckedSet(id: number, checked: boolean): void {
   }
 }
 
+resetFilter() {
+  this.searchValue = null;
+  this.getTableListEnroller();
+}
+export() {}
 
 }

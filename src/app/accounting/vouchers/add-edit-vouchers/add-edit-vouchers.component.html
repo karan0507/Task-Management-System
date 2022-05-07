@@ -1,0 +1,94 @@
+<section>
+    <nz-card>
+        <form nz-form [formGroup]="voucherForm" class="w-100">
+            <div class="row">
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired nzFor="email">Voucher Type</nz-form-label>
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please select valid voucher type">
+                            <nz-select formControlName="voucherType" nzAllowClear nzPlaceHolder="Select voucher type" [nzDisabled]="isEdit ? true : false">
+                                <nz-option nzValue="HO" nzLabel="HO"></nz-option>
+                                <nz-option nzValue="Assembly" nzLabel="Assembly"></nz-option>
+                                <nz-option nzValue="District" nzLabel="District"></nz-option>
+                                <nz-option nzValue="Enroller" nzLabel="Enroller"></nz-option>
+                                <nz-option nzValue="Candidate" nzLabel="Candidate"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6"></div>
+                <div class="col-md-6" *ngIf="voucherForm.get('voucherType').value == 'HO' || voucherForm.get('voucherType').value == null  ? voucherForm.get('currentEnrollers').clearValidators() : true">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>{{voucherForm.get('voucherType').value ? voucherForm.get('voucherType').value : ''}} 
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected enroller is not valid !">
+                            <nz-select class="w-100" nzShowSearch nzAllowClear nzPlaceHolder="Search By Mobile/ Name"
+                                formControlName="currentEnrollers" [nzDisabled]="isEdit ? true : false">
+                                <nz-option *ngFor="let item of enrollerslist" [nzValue]="item?.id"
+                                    [nzLabel]="item?.name"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Ledger Type</nz-form-label>
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected ledger type is not valid">
+                            <nz-select class="w-100" nzShowSearch nzAllowClear nzPlaceHolder="Search by ledger type"
+                                formControlName="ledgerType">
+                                <nz-option *ngFor="let item of ledgerTypeList" [nzValue]="item?.id"
+                                    [nzLabel]="item?.name"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Expense Type / Group</nz-form-label>
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected group is not valid">
+                            <nz-select class="w-100" nzShowSearch nzAllowClear nzPlaceHolder="Search by group"
+                                formControlName="groupType">
+                                <nz-option *ngFor="let item of groupList" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Amount</nz-form-label>
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please enter valid amount!">
+                            <input nz-input type="number" min="1" name="amount" formControlName="amount" id="amount"
+                                placeHolder="Start Range">
+                            <div *ngIf="voucherForm.get('amount').value" class="mt-2">₹ {{
+                                voucherForm.get('amount').value ?
+                                globalService.amountFromatterFunctionForHO(voucherForm.get('amount').value) : ''}}</div>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Expense Date</nz-form-label>
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please select valid date">
+                            <nz-date-picker formControlName="date"></nz-date-picker>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Remarks</nz-form-label>
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please enter remarks">
+                            <textarea rows="4" nz-input formControlName="remarks"></textarea>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+            <button nz-button nzType="primary" class="px-5 mx-4 float-right" [disabled]="voucherForm.valid ? false : true" [nzLoading]="api_calling_loader['button']"
+            routerLink="add-vouchers">Submit</button>
+        </form>
+    </nz-card>
+</section>

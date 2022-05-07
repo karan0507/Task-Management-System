@@ -1,3 +1,63 @@
-<nz-card>
-    
-</nz-card>
+<section>
+    <nz-card nzTitle="Enrollers List">
+        <div class="row">
+            <div class="col-md-4 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input (keyup.enter)="getEnrollersVotersList()" [(ngModel)]="searchValue" type="text" nz-input
+                    placeholder="Search text" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button (click)="getEnrollersVotersList()" nz-button nzType="secondary" nzSearch>
+                        <i nz-icon nzType="search"></i>
+                    </button>
+                </ng-template>
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="mx-3" (click)="resetFilter()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-md-8 d-flex justify-content-end">
+                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="export()"> Export
+                </button>
+            </div>
+        </div>
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="enrollersDataList" [nzTotal]="total_count" [nzFrontPagination]="true"
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" (nzQueryParams)="getEnrollersVotersList($event)"
+                [nzShowSizeChanger]="true" [nzShowTotal]="botTotalCount" 
+                [nzLoading]="api_calling_loader['listLoader']">
+                <thead>
+                    <tr>
+                        <th>Sr. No</th>
+                        <th>Enroller Name</th>
+                        <th>Area</th>
+                        <th>Votes</th>
+                        <th>Commission</th>
+                        <th>Credit At</th>
+                        <th>Payment At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of basicTable.data; index as i">
+                        <td *ngIf="page === 1">{{ i + 1 }}</td>
+                        <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
+                        <td>
+                            {{ data.user_data.first_name }} {{ data.user_data.last_name }}
+                        </td>
+                        <td>{{ data.user_data.emp_id }}</td>
+                        <td>{{ data.activation_date | date }}</td>
+                        <td>₹ {{ data.loan_amount_provided }}</td>
+                        <td>₹ {{ data.credit_utilization_amount }}</td>
+                        <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
+                        <td>₹ {{ data.outstanding_amount }}</td>
+                        <td><a class="link" (click)="showModal()">Block</a></td>
+                    </tr>
+                </tbody>
+            </nz-table>
+            <ng-template #botTotalCount>
+                <div *ngIf="total_count && enrollersDataList[0]"
+                      class="font-weight-semibold text-body-color">Total Count: {{total_count}} </div>
+          </ng-template>
+        </div>
+    </nz-card>
+</section>
