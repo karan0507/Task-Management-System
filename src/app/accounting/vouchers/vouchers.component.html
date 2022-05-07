@@ -4,14 +4,19 @@
             
         </nz-tab>
       </nz-tabset> -->
-    <nz-radio-group [(ngModel)]="currentVoucherType">
-        <label nz-radio-button *ngFor="let item  of vouchers" [nzValue]="item.id">{{item.name}}</label>
-      </nz-radio-group>
-    <div class="d-flex justify-content-end my-3">
-        <button nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_calling_loader['button']"
+    
+    <div class="d-flex justify-content-between my-3">
+        <div>
+            <nz-radio-group [(ngModel)]="currentVoucherType">
+                <label nz-radio-button *ngFor="let item  of vouchers" [nzValue]="item">{{item.name}}</label>
+              </nz-radio-group>
+        </div>
+        <div>
+            <button nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_calling_loader['button']"
         routerLink="add-vouchers">+ Add Expense</button>
+        </div>
     </div>
-    <nz-card nzTitle="Vouchers List">
+    <nz-card>
         <div class="row mb-3">
             <div class="col-md-4 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
@@ -41,33 +46,35 @@
                 <thead>
                     <tr>
                         <th>Sr. No</th>
-                        <th>Voucher Type</th>
-                        <th>Enroller Name</th>
+                        <!-- <th>Voucher Type</th> -->
+                        <th>{{currentVoucherType?.name ? currentVoucherType?.name : ''}}</th>
                         <th>Ledger Type</th>
                         <th>Group Type</th>
                         <th>Amount</th>
                         <th>Date</th>
                         <th>Remarks</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let data of basicTable.data; index as i">
                         <td *ngIf="page === 1">{{ i + 1 }}</td>
                         <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
-                        <td>  {{ data.voucher_type }} </td>
-                        <td>{{ data.enrollername }}</td>
+                        <!-- <td>  {{ data.voucher_type }} </td> -->
+                        <td >{{ data.enrollername }}</td>
                         <td>{{ data.ledgerType }}</td>
                         <td> {{ data.groupType }}</td>
                         <td>₹ {{ data.amount }}</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
-                        <td> {{ data.date }}</td>
+                        <td> {{ data.date | date:'short'}}</td>
                         <td>{{data?.remarks}}</td>
+                        <td><a nz-button [routerLink]="['edit-vouchers']" [queryParams]="{id: data?.id}">Edit</a></td>
                     </tr>
                 </tbody>
             </nz-table>
             <ng-template #botTotalCount>
-                <div *ngIf="total_count && vouchersDataList[0]"
-                      class="font-weight-semibold text-body-color">Total Count: {{total_count}} </div>
+                <div *ngIf="vouchersDataList && vouchersDataList[0]"
+                      class="font-weight-semibold text-body-color">Total Count: {{vouchersDataList?.length}} </div>
           </ng-template>
         </div>
     </nz-card>

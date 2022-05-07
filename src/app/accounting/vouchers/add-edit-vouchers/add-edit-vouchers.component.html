@@ -15,8 +15,8 @@
                             </nz-select>
                         </nz-form-control>
                     </nz-form-item>
-
                 </div>
+                <div class="col-md-6"></div>
                 <div class="col-md-6" *ngIf="voucherForm.get('voucherType').value == 'HO' || voucherForm.get('voucherType').value == null  ? voucherForm.get('currentEnrollers').clearValidators() : true">
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>{{voucherForm.get('voucherType').value ? voucherForm.get('voucherType').value : ''}} 
