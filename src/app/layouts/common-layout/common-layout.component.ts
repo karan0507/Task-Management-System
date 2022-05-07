@@ -23,7 +23,8 @@ export class CommonLayoutComponent  {
     selectedHeaderColor: string;
     showBreadCrumb: any;
     isSlash : boolean = false;
-    constructor(private router: Router,  private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private globaldata: GlobalService, private message:NzMessageService, private HttpService: HttpService) {
+    constructor(private router: Router,  private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private globaldata: GlobalService, private message:NzMessageService,
+         private http: HttpService) {
         this.router.events.pipe(
             filter(event => event instanceof NavigationEnd),
             map(() => {
@@ -113,7 +114,7 @@ export class CommonLayoutComponent  {
         // if(JSON.parse(localStorage.getItem('iyc_user_data')).user_type.name == 'Stockists'){
         //     data.append('stockist_code', JSON.parse(localStorage.getItem('biomech_user_data'))?.client_company?.unique_code)
         //   }
-        this.HttpService.verifyUserAPI(data, end_point).subscribe((res) => {
+        this.http.verifyUserAPI(end_point).subscribe((res: any) => {
             if (res.success) {
                 this.globaldata.sendUserData(res);
                 // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists') {
