@@ -19,7 +19,7 @@ const routes: Routes = [
         path:'home',
         data:{
           title:"Home Page",
-          parent:"DaData Operator"
+          parent:"Data Operator"
         },
         component:HomePageComponent
       }

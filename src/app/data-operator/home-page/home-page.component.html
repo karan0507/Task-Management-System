@@ -46,8 +46,27 @@
 
 <section>
     <nz-card nzTitle="Enrollers Voting List"> 
-
-
+        <div class="row mb-3">
+            <div class="col-md-4 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input (keyup.enter)="getTableListEnroller()" [(ngModel)]="searchValue" type="text" nz-input
+                    placeholder="Search text" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button (click)="getTableListEnroller()" nz-button nzType="secondary" nzSearch>
+                        <i nz-icon nzType="search"></i>
+                    </button>
+                </ng-template>
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="mx-3" (click)="resetFilter()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-md-8 d-flex justify-content-end">
+                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="export()"> Export
+                </button>
+            </div>
+        </div>
         <div class="totalCount">
             <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="false"
             (nzQueryParams)="enrollerTableList[0] ? getTableListEnroller($event) : null" [nzPageSize]="globalPageSize"

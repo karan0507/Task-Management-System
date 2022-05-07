@@ -1,0 +1,74 @@
+<section>
+    <!-- <nz-tabset nzType="card">
+        <nz-tab *ngFor="let tab of vouchers" [nzTitle]="tab.name">
+            
+        </nz-tab>
+      </nz-tabset> -->
+    <nz-radio-group [(ngModel)]="currentVoucherType">
+        <label nz-radio-button *ngFor="let item  of vouchers" [nzValue]="item.id">{{item.name}}</label>
+      </nz-radio-group>
+    <div class="d-flex justify-content-end my-3">
+        <button nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_calling_loader['button']"
+        routerLink="add-vouchers">+ Add Expense</button>
+    </div>
+    <nz-card nzTitle="Vouchers List">
+        <div class="row mb-3">
+            <div class="col-md-4 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input (keyup.enter)="getVouchersList()" [(ngModel)]="searchValue" type="text" nz-input
+                    placeholder="Search text" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button (click)="getVouchersList()" nz-button nzType="secondary" nzSearch>
+                        <i nz-icon nzType="search"></i>
+                    </button>
+                </ng-template>
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="mx-3" (click)="resetFilter()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-md-8 d-flex justify-content-end">
+                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="export()"> Export
+                </button>
+            </div>
+        </div>
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="vouchersDataList" [nzTotal]="total_count" [nzFrontPagination]="true"
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" (nzQueryParams)="getVouchersList($event)"
+                [nzShowSizeChanger]="true" [nzShowTotal]="botTotalCount" 
+                [nzLoading]="api_calling_loader['listLoader']">
+                <thead>
+                    <tr>
+                        <th>Sr. No</th>
+                        <th>Voucher Type</th>
+                        <th>Enroller Name</th>
+                        <th>Ledger Type</th>
+                        <th>Group Type</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of basicTable.data; index as i">
+                        <td *ngIf="page === 1">{{ i + 1 }}</td>
+                        <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
+                        <td>  {{ data.voucher_type }} </td>
+                        <td>{{ data.enrollername }}</td>
+                        <td>{{ data.ledgerType }}</td>
+                        <td> {{ data.groupType }}</td>
+                        <td>₹ {{ data.amount }}</td>
+                        <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
+                        <td> {{ data.date }}</td>
+                        <td>{{data?.remarks}}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+            <ng-template #botTotalCount>
+                <div *ngIf="total_count && vouchersDataList[0]"
+                      class="font-weight-semibold text-body-color">Total Count: {{total_count}} </div>
+          </ng-template>
+        </div>
+    </nz-card>
+</section>
