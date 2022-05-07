@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { NzMessageService } from "ng-zorro-antd/message";
 import { timer } from "rxjs";
 import { take, map } from "rxjs/operators";
+import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "src/app/service/http.service";
 // import * as timer from 'rxjs';
 
@@ -27,10 +28,11 @@ export class Login1Component {
   firebaseFCMTokenValue = "";
   formatedMobileString: any;
   stockistCode: any;
-  globalFunction: any;
+  // globalFunction: any;
 //   HttpService: any;
 
   constructor(
+    private globalFunction: GlobalService,
     private fb: FormBuilder,
     private HttpService: HttpService,
     private message: NzMessageService,
@@ -60,6 +62,7 @@ export class Login1Component {
             this.isStockistCode = false
         }
     });
+    this.checkUserLoggedInOrNot();
   }
 
   //     submitForm(): void {
@@ -99,7 +102,7 @@ export class Login1Component {
           this.setTimerFromStart();
           this._apiCallLoader['loginloader'] = false
           if (res.success) {
-                this.message.success(res.message[0])
+                this.message.success(res.message)
                 this._currentSection = 'OTPVerification'
           }
     }, (err) => {
@@ -108,44 +111,65 @@ export class Login1Component {
   }
 
   VerifyUserFunction() {
-    var end_point =
-      JSON.parse(localStorage.getItem("biomech_user_data")).user_type.name ==
-      "Stockists"
-        ? "stockist/client-auth/verify-user"
-        : "employee/employee-auth/verify-user";
+    var end_point = 'users/auth/verify-user';
+      // JSON.parse(localStorage.getItem("iyc_user_data")).user_type.name ==
+      // "Stockists"
+      //   ? "stockist/client-auth/verify-user"
+      //   : "employee/employee-auth/verify-user";
     var device_type = this.globalFunction.checkBrowserType();
     let data = new FormData();
-    data.append("fcm_id", this.firebaseFCMTokenValue);
-    data.append("device_type", device_type);
-    if (this.isStockistCode) {
-      data.append(
-        "stockist_code",
-        JSON.parse(localStorage.getItem("biomech_user_data"))?.client_company
-          ?.unique_code
-      );
-    }
-    // this.HttpService.verifyUserAPI(data, end_point).subscribe(
-    //   (res) => {
-    //     if (res.result) {
-    //       this.globalFunction.sendUserData(res);
-    //       localStorage.setItem("biomech_user_data", JSON.stringify(res.data));
-    //       this.checkUserLoggedInOrNot();
-    //     }
-    //   },
-    //   (err) => {
-    //     if (
-    //       JSON.parse(localStorage.getItem("biomech_user_data")).user_type
-    //         .name == "Stockists"
-    //     ) {
-    //       this.router.navigate(["/authentication/login"]);
-    //     } else {
-    //       this.router.navigate(["/authentication/employee-login"]);
-    //     }
-    //     localStorage.removeItem("biomech_user_token");
-    //     localStorage.removeItem("biomech_user_data");
-    //   }
-    // );
+    // data.append("fcm_id", this.firebaseFCMTokenValue);
+    // data.append("device_type", device_type);
+    // if (this.isStockistCode) {
+    //   data.append(
+    //     "stockist_code",
+    //     JSON.parse(localStorage.getItem("biomech_user_data"))?.client_company
+    //       ?.unique_code
+    //   );
+    // }
+    this.HttpService.verifyUserAPI(data, end_point).subscribe(
+      (res) => {
+        if (res.result) {
+          this.globalFunction.sendUserData(res);
+          localStorage.setItem("iyc_user_data", JSON.stringify(res.data));
+          this.checkUserLoggedInOrNot();
+        }
+      },
+      (err) => {
+        // if (
+        //   JSON.parse(localStorage.getItem("biomech_user_data")).user_type
+        //     .name == "Stockists"
+        // ) {
+        //   this.router.navigate(["/authentication/login"]);
+        // } else {
+        //   this.router.navigate(["/authentication/employee-login"]);
+        // }
+        this.router.navigate(["/authentication/login"]);
+        localStorage.removeItem("biomech_user_token");
+        localStorage.removeItem("biomech_user_data");
+      }
+    );
   }
+
+  checkUserLoggedInOrNot() {
+    if (localStorage.getItem('iyc_user_token')) {
+          if (localStorage.getItem('iyc_user_data')) {
+                // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name === 'Head Office') {
+                //       this.globalFunction.setGlobalPermissionData('ho_user');
+                //       this.router.navigate(['/ho-dashboard/home']);
+                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name === 'Business Manager') {
+                //       this.globalFunction.setGlobalPermissionData('bm_user');
+                //       this.router.navigate(['/dashboard/bm-dashboard']);
+                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name === 'Regional Business Manager') {
+                //       this.globalFunction.setGlobalPermissionData('rbm_user');
+                //       this.router.navigate(['/rbm-dashboard/home']);
+                // } else {
+                      // this.globalFunction.setGlobalPermissionData('stockist_user');
+                      this.router.navigate(['/dashboard/home']);
+                // }
+          }
+    }
+}
 
   verifyOTPFunction(form) {
     if (this.otpBoxValue.length < 6) {
@@ -153,50 +177,51 @@ export class Login1Component {
       return;
     }
     let data = new FormData();
-    if (this.isStockistCode) {
-      data.append("stockist_code", form.value.mobile);
-    } else {
+    // if (this.isStockistCode) {
+    //   data.append("stockist_code", form.value.mobile);
+    // } else {
       data.append("mobile", form.value.mobile);
-    }
+    // }
     var device_type = this.globalFunction.checkBrowserType();
     data.append("otp", this.otpBoxValue);
-    data.append("fcm_id", this.firebaseFCMTokenValue);
-    data.append("device_type", device_type);
+    // data.append("fcm_id", this.firebaseFCMTokenValue);
+    // data.append("device_type", device_type);
     this._apiCallLoader["verifyOTP"] = true;
-    var end_point =
-      this.router.url == "/authentication/employee-login"
-        ? "employee/employee-auth/verify-otp"
-        : "stockist/client-auth/verify-otp";
+    var end_point = "users/auth/verify-otp";
+      // this.router.url == "/authentication/employee-login"
+      //   ? "employee/employee-auth/verify-otp"
+      //   : "stockist/client-auth/verify-otp";
     this.HttpService.verifyOTPAPI(data, end_point).subscribe(
       (res) => {
         this._apiCallLoader["verifyOTP"] = false;
-        if (res.result) {
+        if (res.success) {
           this.message.success(res.message);
-          localStorage.setItem("biomech_user_token", res.token);
-          localStorage.setItem("biomech_user_data", JSON.stringify(res.data));
+          localStorage.setItem("iyc_user_token", res.token);
+          localStorage.setItem("iyc_user_data", JSON.stringify(res.data));
           setTimeout(() => {
-            if (
-              this.router.url == "/authentication/employee-login" &&
-              res.data.user_type.name === "Head Office"
-            ) {
-              this.globalFunction.setGlobalPermissionData("ho_user");
-              this.router.navigate(["/ho-dashboard/home"]);
-            } else if (
-              this.router.url == "/authentication/employee-login" &&
-              res.data.user_type.name === "Business Manager"
-            ) {
-              this.globalFunction.setGlobalPermissionData("bm_user");
-              this.router.navigate(["/dashboard/bm-dashboard"]);
-            } else if (
-              this.router.url == "/authentication/employee-login" &&
-              res.data.user_type.name === "Regional Business Manager"
-            ) {
-              this.globalFunction.setGlobalPermissionData("rbm_user");
-              this.router.navigate(["/rbm-dashboard/home"]);
-            } else {
-              this.globalFunction.setGlobalPermissionData("stockist_user");
-              this.router.navigate(["/dashboard/home"]);
-            }
+            // if (
+            //   this.router.url == "/authentication/employee-login" &&
+            //   res.data.user_type.name === "Head Office"
+            // ) {
+            //   this.globalFunction.setGlobalPermissionData("ho_user");
+            //   this.router.navigate(["/ho-dashboard/home"]);
+            // } else if (
+            //   this.router.url == "/authentication/employee-login" &&
+            //   res.data.user_type.name === "Business Manager"
+            // ) {
+            //   this.globalFunction.setGlobalPermissionData("bm_user");
+            //   this.router.navigate(["/dashboard/bm-dashboard"]);
+            // } else if (
+            //   this.router.url == "/authentication/employee-login" &&
+            //   res.data.user_type.name === "Regional Business Manager"
+            // ) {
+            //   this.globalFunction.setGlobalPermissionData("rbm_user");
+            //   this.router.navigate(["/rbm-dashboard/home"]);
+            // } else {
+            //   this.globalFunction.setGlobalPermissionData("stockist_user");
+            //   this.router.navigate(["/dashboard/home"]);
+            // }
+            this.router.navigate(["/dashboard/home"]);
           }, 0);
         }
       },

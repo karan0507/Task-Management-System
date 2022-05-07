@@ -29,7 +29,7 @@ export class CustomInterceptor implements HttpInterceptor {
        })
     if(check_status){
       if(!(req.url.includes("users/auth/send-otp") || req.url.includes("stockist/client-auth/verify-otp"))){
-      this.token = localStorage.getItem('biomech_user_token') ? localStorage.getItem('biomech_user_token') : ''
+      this.token = localStorage.getItem('iyc_user_token');
       if(this.token){
         req = req.clone({
           setHeaders: {
