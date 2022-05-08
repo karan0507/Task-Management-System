@@ -1,13 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NzMessageService } from 'ng-zorro-antd/message';
-import { GlobalService } from 'src/app/service/global.service';
-import { HttpService } from '../../service/http.service';
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { NzMessageService } from "ng-zorro-antd/message";
+import { GlobalService } from "src/app/service/global.service";
+import { HttpService } from "../../service/http.service";
 
 @Component({
-  selector: 'app-home-page',
-  templateUrl: './home-page.component.html',
-  styleUrls: ['./home-page.component.css']
+  selector: "app-home-page",
+  templateUrl: "./home-page.component.html",
+  styleUrls: ["./home-page.component.css"],
 })
 export class HomePageComponent implements OnInit {
   addEnroller : FormGroup
@@ -26,7 +26,12 @@ export class HomePageComponent implements OnInit {
   searchValue: any;
   globalAssembly: any;
 
-  constructor(private fb : FormBuilder, private message: NzMessageService,public globalfunction: GlobalService, private http: HttpService) { }
+  constructor(
+    private fb: FormBuilder,
+    private message: NzMessageService,
+    public globalfunction: GlobalService,
+    private http: HttpService
+  ) {}
 
   ngOnInit(): void {
     
@@ -87,41 +92,48 @@ export class HomePageComponent implements OnInit {
     })
 }
 
-getTableListEnroller(tableFilter?){
+// getTableListEnroller(tableFilter?){
   
-}
+// }
 
 
-refreshCheckedStatus(): void {
-  const listOfEnabledData = this.enrollerTableList.filter(({ disabled }) => !disabled);
-  this.checked = listOfEnabledData.every(({ id }) => this.setOfCheckedId.has(id));
-  this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
-}
+  getTableListEnroller(tableFilter?) {}
 
-onItemChecked(id: number, checked: boolean): void {
-  this.updateCheckedSet(id, checked);
-  this.refreshCheckedStatus();
-}
-
-onAllChecked(checked: boolean): void {
-  this.enrollerTableList
-        .filter(({ disabled }) => !disabled)
-        .forEach(({ id }) => this.updateCheckedSet(id, checked));
-  this.refreshCheckedStatus();
-}
-
-updateCheckedSet(id: number, checked: boolean): void {
-  if (checked) {
-        this.setOfCheckedId.add(id);
-  } else {
-        this.setOfCheckedId.delete(id);
+  refreshCheckedStatus(): void {
+    const listOfEnabledData = this.enrollerTableList.filter(
+      ({ disabled }) => !disabled
+    );
+    this.checked = listOfEnabledData.every(({ id }) =>
+      this.setOfCheckedId.has(id)
+    );
+    this.indeterminate =
+      listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) &&
+      !this.checked;
   }
-}
 
-resetFilter() {
-  this.searchValue = null;
-  this.getTableListEnroller();
-}
-export() {}
+  onItemChecked(id: number, checked: boolean): void {
+    this.updateCheckedSet(id, checked);
+    this.refreshCheckedStatus();
+  }
 
+  onAllChecked(checked: boolean): void {
+    this.enrollerTableList
+      .filter(({ disabled }) => !disabled)
+      .forEach(({ id }) => this.updateCheckedSet(id, checked));
+    this.refreshCheckedStatus();
+  }
+
+  updateCheckedSet(id: number, checked: boolean): void {
+    if (checked) {
+      this.setOfCheckedId.add(id);
+    } else {
+      this.setOfCheckedId.delete(id);
+    }
+  }
+
+  resetFilter() {
+    this.searchValue = null;
+    this.getTableListEnroller();
+  }
+  export() {}
 }

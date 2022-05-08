@@ -8,6 +8,15 @@
     text-align: left;
 }
 
+p{
+    color: #53535f
+}
 .h-unset{
 	min-height: unset !important;
 }
+
+.totalCount {
+    .ant-pagination-total-text {
+      margin-inline-end: auto;
+    }
+  }

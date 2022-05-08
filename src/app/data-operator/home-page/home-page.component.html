@@ -1,5 +1,6 @@
 <section>
     <nz-card nzTitle="Enrollers Vote Count">
+        <!-- <form nz-form [formGroup]="addEnroller" class="w-100"> -->
         <div class="row">
             <form nz-form [formGroup]="addEnroller" class="w-100">
                 <div class="col-md-6">
@@ -62,8 +63,8 @@
         <div class="row mb-3" style="justify-content: right;">
             <!-- <div class="col-md-4 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                <input (keyup.enter)="getTableListEnroller()" [(ngModel)]="searchValue" type="text" nz-input
-                    placeholder="Search text" />
+                    <input (keyup.enter)="getTableListEnroller()" [(ngModel)]="searchValue" type="text" nz-input
+                        placeholder="Search text" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
                     <button (click)="getTableListEnroller()" nz-button nzType="secondary" nzSearch>

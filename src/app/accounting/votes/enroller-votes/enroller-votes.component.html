@@ -1,5 +1,5 @@
 <section>
-    <nz-card nzTitle="Enrollers List">
+    <nz-card>
         <div class="row">
             <div class="col-md-4 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
@@ -29,34 +29,35 @@
                 <thead>
                     <tr>
                         <th>Sr. No</th>
-                        <th>Enroller Name</th>
+                        <th>Enroller</th>
+                        <th>Assembly</th>
+                        <th>Votes Count</th>
                         <th>Area</th>
-                        <th>Votes</th>
                         <th>Commission</th>
+                        <th>Commission Percentage</th>
                         <th>Credit At</th>
                         <th>Payment At</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let data of basicTable.data; index as i">
+                    <tr *ngFor="let data of enrollersDataList; index as i">
                         <td *ngIf="page === 1">{{ i + 1 }}</td>
                         <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
-                        <td>
-                            {{ data.user_data.first_name }} {{ data.user_data.last_name }}
-                        </td>
-                        <td>{{ data.user_data.emp_id }}</td>
-                        <td>{{ data.activation_date | date }}</td>
-                        <td>₹ {{ data.loan_amount_provided }}</td>
-                        <td>₹ {{ data.credit_utilization_amount }}</td>
+                        <td> {{ data.enroller }}  </td>
+                        <td>{{data.assembly}}</td>
+                        <td>{{ data.votes }}</td>
+                        <td>{{ data.area }}</td>
+                        <td>₹ {{ data.commision }}</td>
+                        <td> {{ data.commision_percentage }}%</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
-                        <td>₹ {{ data.outstanding_amount }}</td>
-                        <td><a class="link" (click)="showModal()">Block</a></td>
+                        <td>₹ {{ data.created_at }}</td>
+                        <td>{{data?.payment_at}}</td>
                     </tr>
                 </tbody>
             </nz-table>
             <ng-template #botTotalCount>
-                <div *ngIf="total_count && enrollersDataList[0]"
-                      class="font-weight-semibold text-body-color">Total Count: {{total_count}} </div>
+                <div *ngIf="enrollersDataList[0]"
+                      class="font-weight-semibold text-body-color">Total Count: {{enrollersDataList?.length}} </div>
           </ng-template>
         </div>
     </nz-card>

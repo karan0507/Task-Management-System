@@ -76,7 +76,9 @@ $tone-loop: (
 );
 
 // State Colors
-$brand-primary:             $blue !default;
+/*$brand-primary:             $blue !default;*/
+$brand-primary:             #4ba561 !default;
+
 $brand-secondary:           $purple !default;
 $brand-success:             $cyan !default;
 $brand-info:                $blue !default;

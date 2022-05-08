@@ -9,7 +9,12 @@ import { HttpService } from "src/app/service/http.service";
 })
 export class EnrollerVotesComponent implements OnInit {
   searchValue: any;
-  enrollersDataList: any = [];
+  enrollersDataList: any = [
+    {"enroller": "Karan Gandhi", "assembly":"85-RAMANUJGANJ (ST)","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+    {"enroller": "Shubham S", "assembly":"139-ABHANPUR","area": "200-RAIPUR RURAL", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+    {"enroller": "Sufiyan S", "assembly":"141-DHARSIWA","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+    {"enroller": "Ajmal M", "assembly":"80-SANJARI BALOD","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+  ];
   page = 1;
   globalPageSize = 30;
   total_count: any;

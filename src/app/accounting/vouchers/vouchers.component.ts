@@ -7,8 +7,15 @@ import { Component, OnInit } from "@angular/core";
 })
 export class VouchersComponent implements OnInit {
   searchValue: any;
-  vouchersDataList: any = [];
-  currentVoucherType = 1;
+  vouchersDataList: any = [
+    {id:'1',voucher_type:'Assembly',assembly:'138-RAIPUR CITY WEST',ledgerType:'Hotel Expense',groupType:'Cash',amount:'4250',date:new Date,remarks:'Remarks'},
+    {id:'2',voucher_type:'District',district:'199-RAIPUR CITY',ledgerType:'Travel',groupType:'Card',amount:'12100',date:new Date,remarks:'Remarks'},
+    {id:'3',voucher_type:'Enroller',assembly:'129-KHUJJI',ledgerType:'Food',groupType:'Card',amount:'950',date:new Date,remarks:'Remarks'},
+    {id:'4',voucher_type:'Assembly',assembly:'194-MOHLA-MANPUR-CHOWKI',ledgerType:'Travel',groupType:'Cheque',amount:'9050',date:new Date,remarks:'Remarks'},
+    {id:'5',voucher_type:'District',district:'199-RAIPUR CITY',ledgerType:'Travel',groupType:'Card',amount:'12100',date:new Date,remarks:'Remarks'},
+ 
+  ];
+  currentVoucherType : any;
   vouchers = [
     { id: 1, name: "Assembly" },
     { id: 2, name: "District" },
@@ -26,7 +33,9 @@ export class VouchersComponent implements OnInit {
   };
   constructor() {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.currentVoucherType = this.vouchers[0]
+  }
 
   getVouchersList(tableFilter?) {
     // this.api_calling_loader["listLoader"] = true;
@@ -56,4 +65,8 @@ export class VouchersComponent implements OnInit {
     this.getVouchersList();
   }
   export() {}
+
+  getVoucherType(){ 
+    return this.vouchersDataList?.filter(res=>res.voucher_type == this.currentVoucherType?.name)
+  }
 }

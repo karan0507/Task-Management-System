@@ -1,7 +1,16 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { PaymentListComponent } from './payment-list/payment-list.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  {
+    path:'',
+    component:PaymentListComponent,
+    data:{
+      parent:"Payment List",
+    }
+  }
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
