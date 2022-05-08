@@ -58,5 +58,15 @@ url = 'https://iycapi.dixitsir.com/'
     return this.http.get(this.url + `master/get-global-master/${data}`);
     // master/get-global-master/:modelname
   }
+public vouchersList(data){
+  return this.http.get(this.url + 'account/get-account-list' , {params: data})
+}
+
+public getGlobalUser(user){
+  return this.http.get(this.url + 'users/get-global-user/' + user)
+}
   // votes/add-enroller-votes
+  public addEditVoucher(data){
+    return this.http.post(this.url + 'account/add-account' ,  data)
+  }
 }

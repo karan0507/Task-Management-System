@@ -7,7 +7,7 @@
     
     <div class="d-flex justify-content-between my-3">
         <div>
-            <nz-radio-group [(ngModel)]="currentVoucherType">
+            <nz-radio-group [(ngModel)]="currentVoucherType" (ngModelChange)="getVouchersList()">
                 <label nz-radio-button *ngFor="let item  of vouchers" [nzValue]="item">{{item.name}}</label>
               </nz-radio-group>
         </div>
@@ -57,24 +57,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let data of getVoucherType(); index as i">
+                    <tr *ngFor="let data of vouchersDataList; index as i">
                         <td *ngIf="page === 1">{{ i + 1 }}</td>
                         <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
                         <!-- <td>  {{ data.voucher_type }} </td> -->
-                        <td ><span *ngIf="currentVoucherType?.name">{{ data.assembly ? data?.assembly : data?.district }}</span></td>
-                        <td>{{ data.ledgerType }}</td>
-                        <td> {{ data.groupType }}</td>
+                        <td ><span *ngIf="currentVoucherType?.name == 'Assembly'">{{data?.assembly?.name}}</span>
+                            <span *ngIf="currentVoucherType?.name == 'District'">{{data?.district?.name}}</span>
+                            <span *ngIf="currentVoucherType?.name == 'Enroller'">{{data?.enroller?.name}}</span>
+                            <span *ngIf="currentVoucherType?.name == 'Candidate'">{{data?.candidate?.first_name + data?.candidate?.last_name}}</span>
+                        </td>
+                        <td>{{ data.ledger_type?.name }}</td>
+                        <td> {{ data.expense_type?.name }}</td>
                         <td>₹ {{ data.amount }}</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
-                        <td> {{ data.date | date:'short'}}</td>
+                        <td> {{ data.expense_date}}</td>
                         <td>{{data?.remarks}}</td>
                         <td><a nz-button [routerLink]="['edit-vouchers']" [queryParams]="{id: data?.id}">Edit</a></td>
                     </tr>
                 </tbody>
             </nz-table>
             <ng-template #botTotalCount>
-                <div *ngIf="vouchersDataList && vouchersDataList[0]"
-                      class="font-weight-semibold text-body-color">Total Count: {{getVoucherType()?.length}} </div>
+                <div *ngIf="vouchersDataList[0]"
+                      class="font-weight-semibold text-body-color">Total Count: {{total_count}} </div>
           </ng-template>
         </div>
     </nz-card>
