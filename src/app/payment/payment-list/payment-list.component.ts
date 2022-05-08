@@ -13,7 +13,12 @@ export class PaymentListComponent implements OnInit {
 
   addEnroller : FormGroup
   enrollerslist : any = [{id:1,name:'Sufiyan'},{id:2,name:'Shubham'},{id:3,name:'Karan'}];
-  enrollerTableList : any = [{id:1, name:'shubham',vote:'3'},{id:2,name:'sufiyan',vote:'4'},{id:3,name:'',vote:''},{id:4,name:'',vote:''},{id:5,name:'',vote:''},{id:6,name:'',vote:''}];
+  enrollerTableList : any = [
+    {"id":"1","enroller": "Karan Gandhi", "assembly":"85-RAMANUJGANJ (ST)","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+    {"id":"2","enroller": "Shubham S", "assembly":"139-ABHANPUR","area": "200-RAIPUR RURAL", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+    {"id":"3","enroller": "Sufiyan S", "assembly":"141-DHARSIWA","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+    {"id":"4","enroller": "Ajmal M", "assembly":"80-SANJARI BALOD","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
+  ];
   total_count : any
   globalPageSize = 30;
   page = 1
@@ -62,6 +67,7 @@ refreshCheckedStatus(): void {
 }
 
 onItemChecked(id: number, checked: boolean): void {
+  console.log(id, this.setOfCheckedId);
   this.updateCheckedSet(id, checked);
   this.refreshCheckedStatus();
 }
@@ -78,13 +84,14 @@ updateCheckedSet(id: number, checked: boolean): void {
         this.setOfCheckedId.add(id);
   } else {
         this.setOfCheckedId.delete(id);
-  }
+  }  
 }
 
 resetFilter() {
   this.searchValue = null;
   this.getTableListEnroller();
 }
+
 export() {}
 
 }

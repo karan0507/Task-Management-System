@@ -47,7 +47,7 @@
                     <tr>
                         <th>Sr. No</th>
                         <!-- <th>Voucher Type</th> -->
-                        <th>{{currentVoucherType?.name ? currentVoucherType?.name : ''}}</th>
+                        <th><span *ngIf="currentVoucherType?.name">{{currentVoucherType?.name ? currentVoucherType?.name : ''}}</span></th>
                         <th>Ledger Type</th>
                         <th>Group Type</th>
                         <th>Amount</th>
@@ -57,11 +57,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let data of basicTable.data; index as i">
+                    <tr *ngFor="let data of getVoucherType(); index as i">
                         <td *ngIf="page === 1">{{ i + 1 }}</td>
                         <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
                         <!-- <td>  {{ data.voucher_type }} </td> -->
-                        <td >{{ data.enrollername }}</td>
+                        <td ><span *ngIf="currentVoucherType?.name">{{ data.assembly ? data?.assembly : data?.district }}</span></td>
                         <td>{{ data.ledgerType }}</td>
                         <td> {{ data.groupType }}</td>
                         <td>₹ {{ data.amount }}</td>
@@ -74,7 +74,7 @@
             </nz-table>
             <ng-template #botTotalCount>
                 <div *ngIf="vouchersDataList && vouchersDataList[0]"
-                      class="font-weight-semibold text-body-color">Total Count: {{vouchersDataList?.length}} </div>
+                      class="font-weight-semibold text-body-color">Total Count: {{getVoucherType()?.length}} </div>
           </ng-template>
         </div>
     </nz-card>
