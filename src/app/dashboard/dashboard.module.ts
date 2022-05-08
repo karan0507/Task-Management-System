@@ -12,6 +12,10 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
+import { NgChartjsModule } from 'ng-chartjs';
+import { NzBadgeModule } from 'ng-zorro-antd/badge';
+import { NzStatisticModule } from 'ng-zorro-antd/statistic';
+
 /** Assign all ng-zorro modules to this array*/
 const antdModule = [
     NzButtonModule,
@@ -20,7 +24,10 @@ const antdModule = [
     NzSelectModule,
     NzTableModule,
     NzIconModule,
-    NzAvatarModule
+    NzAvatarModule,
+    NgChartjsModule,
+    NzBadgeModule,
+    NzStatisticModule
 ]
 
 @NgModule({
