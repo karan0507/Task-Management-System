@@ -5,6 +5,7 @@ import { NzMessageService } from "ng-zorro-antd/message";
 import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "src/app/service/http.service";
 import * as moment from "moment";
+import { log } from "console";
 @Component({
   selector: "app-add-edit-vouchers",
   templateUrl: "./add-edit-vouchers.component.html",
@@ -62,7 +63,26 @@ export class AddEditVouchersComponent implements OnInit {
         this.currentEnrollerData = res?.data[0];
         console.log(this.voucherForm.get("voucherType").value)
 
-        const key_set = ["assembly", "enroller"]
+        const key_set = ["Assembly", "Enroller", "District", "Candidate", "HO"]
+
+        for (var i in key_set){
+
+          console.log(this.currentEnrollerData[key_set[i].toLowerCase()]?.id)
+          if (i == "HO"){
+            this.voucherForm.get("voucherType").patchValue(i);
+            return
+          }
+          if(this.currentEnrollerData[key_set[i].toLowerCase()]){
+            this.voucherForm.get("voucherType").patchValue("Assembly");
+            this.enrollerslist.push({
+              id: this.currentEnrollerData[key_set[i].toLowerCase()]?.id,
+              name: this.currentEnrollerData[key_set[i].toLowerCase()]?.name,
+            });
+            this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
+          }
+        }
+
+        
 
         // if (this.voucherForm.get("voucherType").value == "Assembly"){
         //   this.enrollerslist.push({
@@ -71,41 +91,41 @@ export class AddEditVouchersComponent implements OnInit {
         //   });
         //   this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
         // }
-        console.log(res?.data?.[0]);
-        if (this.currentEnrollerData?.assembly !== null) {
-          this.voucherForm.get("voucherType").patchValue("Assembly");
 
-          this.enrollerslist.push({
-            id: this.currentEnrollerData?.assembly?.id,
-            name: this.currentEnrollerData?.assembly?.name,
-          });
-          this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
-        } else if (this.currentEnrollerData?.enroller !== null) {
-          this.voucherForm.get("voucherType").patchValue("Enroller");
-          this.enrollerslist.push({
-            id: this.currentEnrollerData?.enroller?.id,
-            name: this.currentEnrollerData?.enroller?.name,
-          });
-          this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
+        // if (this.currentEnrollerData?.assembly !== null) {
+        //   this.voucherForm.get("voucherType").patchValue("Assembly");
 
-        } else if (this.currentEnrollerData?.district !== null) {
-          this.voucherForm.get("voucherType").patchValue("District");
-          this.enrollerslist.push({
-            id: this.currentEnrollerData?.district?.id,
-            name: this.currentEnrollerData?.district?.name,
-          });
-          this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
-        } else if (this.currentEnrollerData?.candidate !== null) {
-          this.voucherForm.get("voucherType").patchValue("Candidate");
-          this.enrollerslist.push({
-            id: this.currentEnrollerData?.candidate?.id,
-            name:  this.currentEnrollerData?.candidate?.first_name +
-            this.currentEnrollerData?.candidate?.last_name,
-          });
-          this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
-        } else {
-          this.voucherForm.get("voucherType").patchValue("HO");
-        }
+        //   this.enrollerslist.push({
+        //     id: this.currentEnrollerData?.assembly?.id,
+        //     name: this.currentEnrollerData?.assembly?.name,
+        //   });
+        //   this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
+        // } else if (this.currentEnrollerData?.enroller !== null) {
+        //   this.voucherForm.get("voucherType").patchValue("Enroller");
+        //   this.enrollerslist.push({
+        //     id: this.currentEnrollerData?.enroller?.id,
+        //     name: this.currentEnrollerData?.enroller?.name,
+        //   });
+        //   this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
+
+        // } else if (this.currentEnrollerData?.district !== null) {
+        //   this.voucherForm.get("voucherType").patchValue("District");
+        //   this.enrollerslist.push({
+        //     id: this.currentEnrollerData?.district?.id,
+        //     name: this.currentEnrollerData?.district?.name,
+        //   });
+        //   this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
+        // } else if (this.currentEnrollerData?.candidate !== null) {
+        //   this.voucherForm.get("voucherType").patchValue("Candidate");
+        //   this.enrollerslist.push({
+        //     id: this.currentEnrollerData?.candidate?.id,
+        //     name:  this.currentEnrollerData?.candidate?.first_name +
+        //     this.currentEnrollerData?.candidate?.last_name,
+        //   });
+        //   this.voucherForm.get("currentEnrollers").patchValue(this.enrollerslist[0]);
+        // } else {
+        //   this.voucherForm.get("voucherType").patchValue("HO");
+        // }
         this.ledgerTypeList.push({id:this.currentEnrollerData?.ledger_type?.id,name:this.currentEnrollerData?.ledger_type?.name})
         this.voucherForm.get('ledgerType').patchValue(this.ledgerTypeList[0])
         // this.voucherForm.get("ledgerType").patchValue(this.currentEnrollerData?.ledger_type);
