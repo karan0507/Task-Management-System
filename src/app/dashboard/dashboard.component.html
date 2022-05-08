@@ -27,18 +27,33 @@
 
 		<!-- <div class="col-lg-12"> -->
 			<div class="row">
-				<div class="col-lg-3">
+				<div class="col-lg-4">
 					<div>
 						<nz-card>
 							<!-- <p>Total Votes: 10000</p>
 							<p>Change in Votes: 10000</p>
 							<p>Total payment: 10000</p>
 							<p>Payment Done: 10000</p> -->
+							<h4 class="mb-4">Analytic</h4>
 
-							<nz-table [nzShowPagination]="false" [nzData]="defaultTable">
+							<nz-statistic [nzValue]="1949101 | number" [nzTitle]="'Total Votes'"></nz-statistic>
+
+							<nz-statistic [nzValue]="1949101 | number" class="mt-3" [nzTitle]="'changes in votes'"></nz-statistic>
+
+							<nz-statistic [nzValue]="1949101 | number" class="mt-3" [nzTitle]="'Total Payment'"></nz-statistic>
+
+							<nz-statistic [nzValue]="1949101 | number" class="mt-3" [nzTitle]="'Payment Done'"></nz-statistic>
+
+
+							<!-- <ng-template #prefixTpl><i nz-icon nzType="like"></i></ng-template> -->
+
+
+
+
+
+							<!-- <nz-table [nzShowPagination]="false" [nzData]="defaultTable">
 							  <tbody>
 							  	<tr>
-							  		<!-- <td [nzWidth]="'10px'"><nz-avatar [nzSize]="30" nzIcon="user"></nz-avatar></td> -->
 							    	<td class="font-weight-semibold"><i nz-icon nzType="node-index" nzTheme="outline"></i>  Total Votes</td>
 							    	<td>10000</td>
 							    </tr>
@@ -55,16 +70,90 @@
 							    	<td>928433</td>
 							    </tr>
 							  </tbody>
-							</nz-table>
+							</nz-table> -->
 						</nz-card>
 					</div>
+
+					<div class="map">
+						<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4760107.920586555!2d80.05180516648653!3d20.932950071950657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a261f16c67a8bad%3A0x5c23f412fb179d95!2sChhattisgarh!5e1!3m2!1sen!2sin!4v1651996764471!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+					</div>
+
+
+					<nz-card class="mt-3">
+            <h4 class="m-b-0">Best Performing</h4>
+            <div class="m-v-60 text-center" style="height: 200px">
+                <canvas ngChartjs 
+                    [data]="customersChartData" 
+                    [labels]="customersChartLabels" 
+                    [chartType]="customersChartType"
+                    [colors]="customersChartColors"
+                    [options]="customersChartOptions"
+                    [legend]="false">
+                </canvas>
+            </div>
+
+            <div class="row border-top p-t-25">
+                <div class="col-4">
+                    <div class="d-flex justify-content-center">
+                        <div class="media align-items-center">
+                            <nz-badge nzStatus="default" [nzColor]="'#00c9a7'"></nz-badge>
+                            <div class="m-l-5">
+                                <h4 class="m-b-0">350</h4>
+                                <p class="m-b-0 muted">PREMNAGAR</p>
+                            </div>    
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="d-flex justify-content-center">
+                        <div class="media align-items-center">
+                            <nz-badge nzStatus="default" [nzColor]="'#886cff'"></nz-badge>
+                            <div class="m-l-5">
+                                <h4 class="m-b-0">450</h4>
+                                <p class="m-b-0 muted">BHATGAON</p>
+                            </div>    
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="d-flex justify-content-center">
+                        <div class="media align-items-center">
+                            <nz-badge nzStatus="default" [nzColor]="'#ffc107'"></nz-badge>
+                            <div class="m-l-5">
+                                <h4 class="m-b-0">100</h4>
+                                <p class="m-b-0 muted">SITAPUR (ST)</p>
+                            </div>    
+                        </div>
+                    </div>
+                </div>
+            </div>
+        	</nz-card>
+
 				</div>
 
-				<div class="col-lg-9">
+				<div class="col-lg-8">
+
+					<div class="custom-graph">
+						<nz-card>
+	            <div class="d-flex justify-content-between align-items-center">
+	                <h4>Votes timeline</h4>
+	            </div>
+	            <div class="m-t-50" style="height: 300px">
+	                <canvas ngChartjs 
+	                    [datasets]="revenueChartData" 
+	                    [labels]="revenueChartLabels"
+	                    [options]="revenueChartOptions" 
+	                    [colors]="revenueChartColors" 
+	                    [legend]="false"
+	                    [chartType]="revenueChartType">
+	                </canvas>
+	            </div>
+	        	</nz-card>
+					</div>
 					<div class="row">
 						<div class="col-lg-6" *ngFor="let a_card_data of analyticCardDataset;">
 							<nz-card>
-								<h3 class="mb-4"><i nz-icon [nzType]="a_card_data.icon" class="pr-3" nzTheme="outline"></i>{{a_card_data.heading}}</h3>
+								<h4 class="mb-4"><i nz-icon [nzType]="a_card_data.icon" class="pr-3" nzTheme="outline"></i>{{a_card_data.heading}}</h4>
 								<nz-table #basicTable [nzShowPagination]="false" [nzData]="a_card_data?.table_data">
 								  <thead>
 								    <tr>
