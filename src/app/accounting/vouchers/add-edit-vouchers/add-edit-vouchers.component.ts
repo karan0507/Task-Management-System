@@ -21,6 +21,7 @@ export class AddEditVouchersComponent implements OnInit {
   api_calling_loader = {
     button1: false,
     button2: false,
+    cardLoader: false
   };
   constructor(
     private fb: FormBuilder,
@@ -55,23 +56,22 @@ export class AddEditVouchersComponent implements OnInit {
   }
 
   getEnrollerData() {
+    this.api_calling_loader['cardLoader'] = true
     let data = [];
     data["id"] = this.voucher_id;
     this.http.vouchersList(data).subscribe((res: any) => {
       if (res?.success) {
         this.currentEnrollerData = res?.data[0];
-        console.log(this.voucherForm.get("voucherType").value)
-
         const key_set = ["Assembly", "Enroller", "District", "Candidate", "HO"]
 
-        for (var i in key_set){
+        for (var i in key_set) {
 
           console.log(this.currentEnrollerData[key_set[i].toLowerCase()]?.id)
-          if (i == "HO"){
+          if (i == "HO") {
             this.voucherForm.get("voucherType").patchValue(i);
             return
           }
-          if(this.currentEnrollerData[key_set[i].toLowerCase()]){
+          if (this.currentEnrollerData[key_set[i].toLowerCase()]) {
             this.voucherForm.get("voucherType").patchValue("Assembly");
             this.enrollerslist.push({
               id: this.currentEnrollerData[key_set[i].toLowerCase()]?.id,
@@ -81,7 +81,7 @@ export class AddEditVouchersComponent implements OnInit {
           }
         }
 
-        
+
 
         // if (this.voucherForm.get("voucherType").value == "Assembly"){
         //   this.enrollerslist.push({
@@ -125,17 +125,23 @@ export class AddEditVouchersComponent implements OnInit {
         // } else {
         //   this.voucherForm.get("voucherType").patchValue("HO");
         // }
-        this.ledgerTypeList.push({id:this.currentEnrollerData?.ledger_type?.id,name:this.currentEnrollerData?.ledger_type?.name})
+        this.ledgerTypeList.push({ id: this.currentEnrollerData?.ledger_type?.id, name: this.currentEnrollerData?.ledger_type?.name })
         this.voucherForm.get('ledgerType').patchValue(this.ledgerTypeList[0])
         // this.voucherForm.get("ledgerType").patchValue(this.currentEnrollerData?.ledger_type);
         this.voucherForm.get("groupType").patchValue(this.currentEnrollerData?.expense_type);
-        this.groupList.push({id:this.currentEnrollerData?.expense_type?.id,name:this.currentEnrollerData?.expense_type?.name})
+        this.groupList.push({ id: this.currentEnrollerData?.expense_type?.id, name: this.currentEnrollerData?.expense_type?.name })
         this.voucherForm.get('groupType').patchValue(this.groupList[0])
         this.voucherForm.get("amount").patchValue(this.currentEnrollerData?.amount);
         this.voucherForm.get("date").patchValue(this.currentEnrollerData?.expense_date);
         this.voucherForm.get("remarks").patchValue(this.currentEnrollerData?.remarks);
+        this.api_calling_loader['cardLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_calling_loader['cardLoader'] = false
+
       }
     });
+
   }
 
   updateValidators(type) {

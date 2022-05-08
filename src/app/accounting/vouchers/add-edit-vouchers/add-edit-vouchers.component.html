@@ -1,5 +1,5 @@
 <section>
-    <nz-card>
+    <nz-card [nzLoading]="api_calling_loader['cardLoader']">
         <form nz-form [formGroup]="voucherForm" class="w-100">
             <div class="row">
                 <div class="col-md-6">
