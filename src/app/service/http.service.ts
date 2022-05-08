@@ -58,5 +58,10 @@ url = 'https://iycapi.dixitsir.com/'
     return this.http.get(this.url + `master/get-global-master/${data}`);
     // master/get-global-master/:modelname
   }
+
+  public paymentOnCommission(data){
+    return this.http.post(this.url + `votes/payment-enroller-votes`, data);
+    // votes/payment-enroller-votes
+  }
   // votes/add-enroller-votes
 }
