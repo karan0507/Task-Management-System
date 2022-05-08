@@ -5,7 +5,6 @@ import { NzMessageService } from "ng-zorro-antd/message";
 import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "src/app/service/http.service";
 import * as moment from "moment";
-import { log } from "console";
 @Component({
   selector: "app-add-edit-vouchers",
   templateUrl: "./add-edit-vouchers.component.html",
