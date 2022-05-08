@@ -3,11 +3,11 @@
         <div class="row">
             <div class="col-md-4 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                <input (keyup.enter)="getEnrollersVotersList()" [(ngModel)]="searchValue" type="text" nz-input
+                <input (keyup.enter)="listOfEnrollVoters()" [(ngModel)]="searchValue" type="text" nz-input
                     placeholder="Search text" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button (click)="getEnrollersVotersList()" nz-button nzType="secondary" nzSearch>
+                    <button (click)="listOfEnrollVoters()" nz-button nzType="secondary" nzSearch>
                         <i nz-icon nzType="search"></i>
                     </button>
                 </ng-template>
@@ -23,7 +23,7 @@
         </div>
         <div class="totalCount">
             <nz-table #basicTable [nzData]="enrollersDataList" [nzTotal]="total_count" [nzFrontPagination]="true"
-                [nzPageIndex]="page" [nzPageSize]="globalPageSize" (nzQueryParams)="getEnrollersVotersList($event)"
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" (nzQueryParams)="listOfEnrollVoters($event)"
                 [nzShowSizeChanger]="true" [nzShowTotal]="botTotalCount" 
                 [nzLoading]="api_calling_loader['listLoader']">
                 <thead>
@@ -43,15 +43,15 @@
                     <tr *ngFor="let data of enrollersDataList; index as i">
                         <td *ngIf="page === 1">{{ i + 1 }}</td>
                         <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
-                        <td> {{ data.enroller }}  </td>
-                        <td>{{data.assembly}}</td>
-                        <td>{{ data.votes }}</td>
+                        <td> {{ data.enroller?.name }}  </td>
+                        <td>{{data.assembly?.name}}</td>
+                        <td>{{ data.vote_count }}</td>
                         <td>{{ data.area }}</td>
-                        <td>₹ {{ data.commision }}</td>
-                        <td> {{ data.commision_percentage }}%</td>
+                        <td>₹ {{ data.commission }}</td>
+                        <td> {{ data.commission_percentage }}%</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
                         <td>₹ {{ data.created_at }}</td>
-                        <td>{{data?.payment_at}}</td>
+                        <td>{{data?.payment_recorded_at}}</td>
                     </tr>
                 </tbody>
             </nz-table>
