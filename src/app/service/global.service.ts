@@ -101,4 +101,39 @@ export class GlobalService {
      }
     })
   }
+
+  globalEncryptionFunction(data){
+    data = JSON.stringify(data)
+    var key = "JDKWIFKDOWR29201KFOW92028FUDISO2"
+    key = CryptoJS.enc.Utf8.parse(key);
+    var iv = CryptoJS.lib.WordArray.random(16);
+    var encrypted = CryptoJS.AES.encrypt(data, key, {
+        iv: iv
+    });
+    var encrypted_data = iv.concat(encrypted.ciphertext).toString(CryptoJS.enc.Base64);
+    return encrypted_data
+  }
+
+
+  globalDecryptFunction(encrypted_data){
+    var key = "JDKWIFKDOWR29201KFOW92028FUDISO2"
+    key = CryptoJS.enc.Utf8.parse(key);
+
+    var ciphertext = CryptoJS.enc.Base64.parse(encrypted_data);
+
+    // split IV and ciphertext
+    var iv = ciphertext.clone();
+    iv.sigBytes = 16;
+    iv.clamp();
+    ciphertext.words.splice(0, 4); // delete 4 words = 16 bytes
+    ciphertext.sigBytes -= 16;
+    
+    // decryption
+    var decrypted = CryptoJS.AES.decrypt({ciphertext: ciphertext}, key, {
+        iv: iv
+    });
+
+    var decrypted_data = decrypted.toString(CryptoJS.enc.Utf8);
+    return decrypted_data
+  }
 }
