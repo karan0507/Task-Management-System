@@ -65,6 +65,11 @@ export class HttpService {
   public getGlobalUser(user) {
     return this.http.get(this.url + 'users/get-global-user/' + user)
   }
+
+  public paymentOnCommission(data){
+    return this.http.post(this.url + `votes/payment-enroller-votes`, data);
+    // votes/payment-enroller-votes
+  }
   // votes/add-enroller-votes
   public addEditVoucher(data) {
     return this.http.post(this.url + 'account/add-account', data)

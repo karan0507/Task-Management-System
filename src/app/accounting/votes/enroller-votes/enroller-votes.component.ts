@@ -36,7 +36,7 @@ export class EnrollerVotesComponent implements OnInit {
       this.globalPageSize = 30;
     }
     let data = {
-      'is_payment_recorded': false,
+      'is_payment_recorded': true,
       'page': this.page,
       'size': this.globalPageSize,
       'search_parm': this.searchValue ? this.searchValue : ''

@@ -23,7 +23,7 @@
         </div>
         <div class="totalCount">
             <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="true"
-                [nzShowSizeChanger]="true" (nzQueryParams)="enrollerTableList[0] ? getTableListEnroller($event) : null"
+                [nzShowSizeChanger]="true" (nzQueryParams)="listOfEnrollVoters($event)"
                 [nzPageSize]="globalPageSize" [nzPageIndex]="page" #columnTable
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
                 [nzScroll]="{ x: (globalfunction.getDeviceType() == 'mobile' ? '1100px' : '')}">
@@ -51,15 +51,15 @@
                             (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
                         <td *ngIf="page === 1">{{ i + 1 }}</td>
                         <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
-                        <td> {{ data.enroller }} </td>
-                        <td>{{data.assembly}}</td>
-                        <td>{{ data.votes }}</td>
+                        <td> {{ data.enroller?.name }} </td>
+                        <td>{{data.assembly?.name}}</td>
+                        <td>{{ data.vote_count }}</td>
                         <td>{{ data.area }}</td>
-                        <td>₹ {{ data.commision }}</td>
-                        <td> {{ data.commision_percentage }}%</td>
+                        <td>₹ {{ data.commission }}</td>
+                        <td> {{ data.commission_percentage }}%</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
                         <td>₹ {{ data.created_at }}</td>
-                        <td>{{data?.payment_at}}</td>
+                        <td>{{data?.payment_recorded_at}}</td>
                         <td></td>
                     </tr>
                 </tbody>

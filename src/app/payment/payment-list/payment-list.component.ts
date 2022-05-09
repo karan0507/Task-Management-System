@@ -13,12 +13,7 @@ export class PaymentListComponent implements OnInit {
 
   addEnroller : FormGroup
   enrollerslist : any = [{id:1,name:'Sufiyan'},{id:2,name:'Shubham'},{id:3,name:'Karan'}];
-  enrollerTableList : any = [
-    {"id":"1","enroller": "Karan Gandhi", "assembly":"85-RAMANUJGANJ (ST)","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
-    {"id":"2","enroller": "Shubham S", "assembly":"139-ABHANPUR","area": "200-RAIPUR RURAL", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
-    {"id":"3","enroller": "Sufiyan S", "assembly":"141-DHARSIWA","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
-    {"id":"4","enroller": "Ajmal M", "assembly":"80-SANJARI BALOD","area": "RajGardh", "votes": 25, "commision": 120, "commision_percentage": 30, "created_at": "May 8th 10:23", "payment_at": "May 8th 11:40"},
-  ];
+  enrollerTableList : any = [{id:1,name:''}];
   total_count : any
   globalPageSize = 30;
   page = 1
@@ -35,6 +30,7 @@ export class PaymentListComponent implements OnInit {
   constructor(private fb : FormBuilder, private message: NzMessageService,public globalfunction: GlobalService, private http: HttpService) { }
 
   ngOnInit(): void {
+    this.listOfEnrollVoters();
     this.addEnroller = this.fb.group(
       {
         currentEnrollers : [null, [Validators.required]],
@@ -42,6 +38,32 @@ export class PaymentListComponent implements OnInit {
         area:[null,[Validators.required]]
       })
       // debugger
+  }
+
+  listOfEnrollVoters(e?){
+    if(this.api_call_loader['listLoader']){return;}
+    console.log(e);
+    if(e){
+      this.page = e.pageIndex;
+      this.globalPageSize = e.pageSize;
+    } else {
+      this.page = 1;
+      this.globalPageSize = 30;
+    }
+    let data = {
+      'is_payment_recorded': false,
+      'page': this.page,
+      'size': this.globalPageSize,
+      'search_parm': this.searchValue ? this.searchValue : ''
+    }
+    this.api_call_loader['listLoader'] = true;
+    this.http.enrollVoterList(data).subscribe((res: any)=>{
+      this.enrollerTableList = res?.data;
+      this.total_count = res?.total_count;
+      this.api_call_loader['listLoader'] = false;
+    }, error=>{
+      this.api_call_loader['listLoader'] = false;
+    })
   }
 
   saveEnrollerData(){
@@ -64,6 +86,7 @@ refreshCheckedStatus(): void {
   const listOfEnabledData = this.enrollerTableList.filter(({ disabled }) => !disabled);
   this.checked = listOfEnabledData.every(({ id }) => this.setOfCheckedId.has(id));
   this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
+  console.log(this.indeterminate);
 }
 
 onItemChecked(id: number, checked: boolean): void {
@@ -80,6 +103,7 @@ onAllChecked(checked: boolean): void {
 }
 
 updateCheckedSet(id: number, checked: boolean): void {
+  console.log(id);
   if (checked) {
         this.setOfCheckedId.add(id);
   } else {
@@ -88,8 +112,9 @@ updateCheckedSet(id: number, checked: boolean): void {
 }
 
 resetFilter() {
-  this.searchValue = null;
-  this.getTableListEnroller();
+  this.searchValue = '';
+  this.page = 1;
+  this.listOfEnrollVoters();
 }
 
 export() {}
