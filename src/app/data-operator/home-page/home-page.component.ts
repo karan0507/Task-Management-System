@@ -49,6 +49,7 @@ export class HomePageComponent implements OnInit {
 
   getAssemblyMaster(){
     let modelName = 'Assembly'
+    this.globalfunction.globalEncryptionFunction({"page": 10})
     this.http.getGlobalMaster(modelName).subscribe((res: any) => {
       this.globalAssembly = res?.data
     })
