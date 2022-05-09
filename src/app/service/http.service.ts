@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { HttpErrorResponse, HttpParams } from "@angular/common/http";
-import { ReplaySubject, fromEvent, Observable, merge, Observer} from "rxjs";
+import { ReplaySubject, fromEvent, Observable, merge, Observer } from "rxjs";
 import { map } from "rxjs/operators";
 // import { map } from "rxjs";
 
@@ -9,7 +9,7 @@ import { map } from "rxjs/operators";
   providedIn: 'root'
 })
 export class HttpService {
-url = 'https://iycapi.dixitsir.com/'
+  url = 'https://iycapi.dixitsir.com/'
   constructor(private http: HttpClient) { }
 
   public UserLoginSendOTP(data, end_point): any {
@@ -22,8 +22,8 @@ url = 'https://iycapi.dixitsir.com/'
     const headers = new HttpHeaders();
     return this.http.post(this.url + end_point, data, { headers: headers });
   }
-  
-  public  createOnline$() {
+
+  public createOnline$() {
     return merge<boolean>(
       fromEvent(window, 'offline').pipe(map(() => false)),
       fromEvent(window, 'online').pipe(map(() => true)),
@@ -31,13 +31,13 @@ url = 'https://iycapi.dixitsir.com/'
         sub.next(navigator.onLine);
         sub.complete();
       })
-      );
+    );
   }
 
   // verify User API
-  public verifyUserAPI(end_point): any{
+  public verifyUserAPI(end_point): any {
     return this.http.get(this.url + end_point);
-  } 
+  }
 
   // logout user
   public logoutUserAPI(end_point): any {
@@ -45,28 +45,32 @@ url = 'https://iycapi.dixitsir.com/'
     return this.http.get(this.url + end_point, { headers: headers });
   }
 
-  public enrollVoterList(toggle){
+  public enrollVoterList(toggle) {
     // votes/get-enroller-votes-list?is_payment_recorded=true
-    return this.http.get(this.url + `votes/get-enroller-votes-list`, {params: toggle});
+    return this.http.get(this.url + `votes/get-enroller-votes-list`, { params: toggle });
   }
 
-  public addVoterToList(data){
+  public addVoterToList(data) {
     return this.http.post(this.url + `votes/add-enroller-votes`, data);
   }
 
-  public getGlobalMaster(data){
+  public getGlobalMaster(data) {
     return this.http.get(this.url + `master/get-global-master/${data}`);
     // master/get-global-master/:modelname
   }
-public vouchersList(data){
-  return this.http.get(this.url + 'account/get-account-list' , {params: data})
-}
+  public vouchersList(data) {
+    return this.http.get(this.url + 'account/get-account-list', { params: data })
+  }
 
-public getGlobalUser(user){
-  return this.http.get(this.url + 'users/get-global-user/' + user)
-}
+  public getGlobalUser(user) {
+    return this.http.get(this.url + 'users/get-global-user/' + user)
+  }
   // votes/add-enroller-votes
-  public addEditVoucher(data){
-    return this.http.post(this.url + 'account/add-account' ,  data)
+  public addEditVoucher(data) {
+    return this.http.post(this.url + 'account/add-account', data)
+  }
+
+  public addEnroller(data) {
+    return this.http.post(this.url + 'users/add-enroller', data)
   }
 }

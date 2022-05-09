@@ -1,5 +1,11 @@
 <section>
-    <nz-card nzTitle="Enrollers Vote Count">
+    <ng-template #title>
+        <div class="d-flex justify-content-between">
+            <label>Add Enrollers Vote Count</label>
+            <button nz-button nzType="primary" routerLink="add-enroller">+ Add Enroller</button>
+        </div>
+    </ng-template>
+    <nz-card [nzTitle]="title">
         <!-- <form nz-form [formGroup]="addEnroller" class="w-100"> -->
         <div class="row">
             <form nz-form [formGroup]="addEnroller" class="w-100">

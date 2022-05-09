@@ -87,10 +87,11 @@
                     </nz-form-item>
                 </div>
             </div>
-            <button nz-button nzType="primary" nzGhost class="px-5 mx-4 float-right" [disabled]="voucherForm.valid ? false : true" [nzLoading]="api_calling_loader['button1']"
-            (click)="submitVoucher('addNew')">+ Add Another</button>
+            
             <button nz-button nzType="primary" class="px-5 mx-4 float-right" [disabled]="voucherForm.valid ? false : true" [nzLoading]="api_calling_loader['button2']"
             (click)="submitVoucher('save')">Submit</button>
+            <button nz-button nzType="primary" nzGhost class="px-5 mx-4 float-right" [disabled]="voucherForm.valid ? false : true" [nzLoading]="api_calling_loader['button1']"
+            (click)="submitVoucher('addNew')">+ Add Another</button>
         </form>
     </nz-card>
 </section>
