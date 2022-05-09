@@ -10,7 +10,7 @@ export const ROUTES: SideNavInterface[] = [
   },
   {
     path: "enroller",
-    title: "Enroller",
+    title: "Enroller List",
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "user",

@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -19,17 +20,17 @@ export class AddEnrollerComponent implements OnInit {
     button1: false
   }
   contoller = ['name', 'district', 'candidate', 'assembly', 'area', 'commission_per_vote', 'commission_percentage', 'mobile']
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router) { }
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router, private location : Location) { }
 
   ngOnInit(): void {
     this.addEnroller = this.fb.group({
       name: [null, [Validators.required, Validators.pattern("[a-zA-Z][a-zA-Z ]+")]],
-      district: [null, [Validators.required]],
+      district: [null],
       candidate: [null, [Validators.required]],
-      assembly: [null, [Validators.required]],
-      area: [null, [Validators.required]],
-      commission_per_vote: [null, [Validators.required]],
-      commission_percentage: [null, [Validators.required]],
+      assembly: [null],
+      area: [null],
+      commission_per_vote: [null],
+      commission_percentage: [null],
       mobile: [null, [Validators.required, Validators.pattern('^[7-9][0-9]{9}$')]],
     })
   }
@@ -59,18 +60,41 @@ export class AddEnrollerComponent implements OnInit {
   submitEnroller(type) {
     let data = {}
     for (let i in this.contoller) {
-     data[this.contoller[i]] = this.addEnroller.get(this.contoller[i]).value
+      if(this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value){
+        data[this.contoller[i]] = (this.addEnroller.get(this.contoller[i]).value).toString()
+      }else if(this.addEnroller.get(this.contoller[i]).value){
+        data[this.contoller[i]] = this.addEnroller.get(this.contoller[i]).value
+      }
     }
-    console.log(data);
-    
-    // if (type == 'save') {
-    //   this.http.addEnroller(data).subscribe((res: any) => {
-    //     if (res?.success) {
-
-    //     }
-    //   })
-    // } else {
-
-    // }
+    if (type == 'save') {
+      this.api_calling_loader['button2'] = true
+      this.http.addEnroller(data).subscribe((res: any) => {
+        if (res?.success) {
+          this.api_calling_loader['button2'] = false
+          this.message.success(res?.message)
+          this.location.back()
+          // this.router.navigateByUrl("/data-operator/home");
+        }else{
+          this.api_calling_loader['button2'] = false
+          this.message.error(res?.message)
+        }
+      },error=>{
+        this.api_calling_loader['button2'] = false
+      })
+    } else {
+      this.api_calling_loader['button1'] = true
+      this.http.addEnroller(data).subscribe((res: any) => {
+        if (res?.success) {
+          this.api_calling_loader['button1'] = false
+          this.message.success(res?.message)
+          this.addEnroller.reset()
+        }else{
+          this.api_calling_loader['button1'] = false
+          this.message.error(res?.message)
+        }
+      },error=>{
+        this.api_calling_loader['button1'] = false
+      })
+    }
   }
 }

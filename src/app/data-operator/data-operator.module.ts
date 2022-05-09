@@ -44,5 +44,6 @@ import { AddEnrollerComponent } from './add-enroller/add-enroller.component';
     NzFormModule,
     NzSelectModule,    
   ],
+  exports:[AddEnrollerComponent]
 })
 export class DataOperatorModule { }

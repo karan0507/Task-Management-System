@@ -42,7 +42,7 @@ const routes: Routes = [
             data:{
               title:'Add Enroller',
               parent:'Data Operator',
-              custom_url: "/add-enroller",
+              custom_url: "/enroller/add-enroller",
             }
           },
           {
@@ -51,7 +51,7 @@ const routes: Routes = [
             data:{
               title:'Edit Enroller',
               parent:'Data Operator',
-              custome_url:'/edit-enroller'
+              custom_url:'/enroller/edit-enroller'
             }
           }
         ]

@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
-import { AddEditEnrollerComponent } from "./add-edit-enroller/add-edit-enroller.component";
+import { AddEnrollerComponent } from "../data-operator/add-enroller/add-enroller.component";
 import { EnrollerListComponent } from "./enroller-list/enroller-list.component";
 
 const routes: Routes = [
@@ -8,7 +8,7 @@ const routes: Routes = [
     path: "",
     component: EnrollerListComponent,
     data: {
-      parent: "Enrollers",
+      parent: "Enroller List",
     },
   },
   {
@@ -16,18 +16,20 @@ const routes: Routes = [
     children: [
       {
         path: "add-enroller",
-        component: AddEditEnrollerComponent,
+        component: AddEnrollerComponent,
         data: {
           title: "Add Enrollers",
           parent: "Enrollers",
+          custom_url:'/enroller/add-enroller'
         },
       },
       {
         path: "edit-enroller",
-        component: AddEditEnrollerComponent,
+        component: AddEnrollerComponent,
         data: {
           title: "Edit Enroller",
           parent: "Enrollers",
+          custom_url:'/enroller/edit-enroller'
         },
       },
     ],

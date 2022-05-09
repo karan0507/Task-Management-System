@@ -19,23 +19,11 @@
             </div>
             <div class="col-md-6">
                 <nz-form-item>
-                    <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>District</nz-form-label>
-                    <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected district is not valid">
-                        <nz-select class="w-100" (nzFocus)="getMasterListData('district')" nzPlaceHolder="Select district"
-                            formControlName="district" nzShowSearch nzAllowClear>
-                            <nz-option *ngFor="let item of districtList" [nzValue]="item"
-                                [nzLabel]="item?.name"></nz-option>
-                        </nz-select>
-                    </nz-form-control>
-                </nz-form-item>
-            </div>
-            <div class="col-md-6">
-                <nz-form-item>
                     <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Candidate</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected candidate is not valid">
                         <nz-select class="w-100" (nzFocus)="getMasterListData('candidate')" nzPlaceHolder="Select candidate"
                             formControlName="candidate" nzShowSearch nzAllowClear>
-                            <nz-option *ngFor="let item of candidateList" [nzValue]="item"
+                            <nz-option *ngFor="let item of candidateList" [nzValue]="item?.id"
                                 [nzLabel]="item?.first_name + item?.last_name"></nz-option>
                         </nz-select>
                     </nz-form-control>
@@ -43,11 +31,11 @@
             </div>
             <div class="col-md-6">
                 <nz-form-item>
-                    <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Assembly</nz-form-label>
-                    <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected assembly is not valid">
-                        <nz-select class="w-100" (nzFocus)="getMasterListData('assembly')" nzPlaceHolder="Select assembly"
-                            formControlName="assembly" nzShowSearch nzAllowClear>
-                            <nz-option *ngFor="let item of assembly" [nzValue]="item"
+                    <nz-form-label [nzSm]="8" [nzXs]="14">District</nz-form-label>
+                    <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected district is not valid">
+                        <nz-select class="w-100" (nzFocus)="getMasterListData('district')" nzPlaceHolder="Select district"
+                            formControlName="district" nzShowSearch nzAllowClear>
+                            <nz-option *ngFor="let item of districtList" [nzValue]="item?.id"
                                 [nzLabel]="item?.name"></nz-option>
                         </nz-select>
                     </nz-form-control>
@@ -55,7 +43,19 @@
             </div>
             <div class="col-md-6">
                 <nz-form-item>
-                    <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Area</nz-form-label>
+                    <nz-form-label [nzSm]="8" [nzXs]="14">Assembly</nz-form-label>
+                    <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected assembly is not valid">
+                        <nz-select class="w-100" (nzFocus)="getMasterListData('assembly')" nzPlaceHolder="Select assembly"
+                            formControlName="assembly" nzMode="multiple"  [nzMaxTagCount]="2" nzShowSearch nzAllowClear>
+                            <nz-option *ngFor="let item of assembly" [nzValue]="item?.id"
+                                [nzLabel]="item?.name"></nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+            <div class="col-md-6">
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="14">Area</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please check area entered!">
                         <input nz-input type="text" formControlName="area" placeHolder="Enter area">                       
                     </nz-form-control>
@@ -63,20 +63,20 @@
             </div>
             <div class="col-md-6">
                 <nz-form-item>
-                    <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Commission Per Vote</nz-form-label>
+                    <nz-form-label [nzSm]="8" [nzXs]="14">Commission Per Vote</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please check commission entered!">
                         <input nz-input type="text" formControlName="commission_per_vote" placeHolder="Enter Commision per vote">                       
                     </nz-form-control>
                 </nz-form-item>
             </div>
-            <div class="col-md-6">
+            <!-- <div class="col-md-6">
                 <nz-form-item>
-                    <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Commision Percentage</nz-form-label>
+                    <nz-form-label [nzSm]="8" [nzXs]="14">Commision Percentage</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please check valid commission percentage">
                         <input nz-input type="text" formControlName="commission_percentage" placeHolder="Enter commission percentage">                       
                     </nz-form-control>
                 </nz-form-item>
-            </div>
+            </div> -->
         </div>
         <div class="d-flex justify-content-end">
             <button nz-button nzType="primary" class="px-5 mx-4 float-right" [disabled]="addEnroller.valid ? false : true" [nzLoading]="api_calling_loader['button2']"

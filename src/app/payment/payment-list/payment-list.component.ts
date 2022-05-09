@@ -26,6 +26,7 @@ export class PaymentListComponent implements OnInit {
     'listLoader':false
   }
   searchValue: any;
+  checkedEnrollerList: number[];
 
   constructor(private fb : FormBuilder, private message: NzMessageService,public globalfunction: GlobalService, private http: HttpService) { }
 
@@ -109,6 +110,7 @@ updateCheckedSet(id: number, checked: boolean): void {
   } else {
         this.setOfCheckedId.delete(id);
   }  
+  this.checkedEnrollerList = Array.from(this.setOfCheckedId)
 }
 
 resetFilter() {

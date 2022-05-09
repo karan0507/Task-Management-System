@@ -62,8 +62,8 @@ export class HttpService {
     return this.http.get(this.url + 'account/get-account-list', { params: data })
   }
 
-  public getGlobalUser(user) {
-    return this.http.get(this.url + 'users/get-global-user/' + user)
+  public getGlobalUser(user, data?) {
+    return this.http.get(this.url + 'users/get-global-user/' + user, {params: data})
   }
 
   public paymentOnCommission(data){
