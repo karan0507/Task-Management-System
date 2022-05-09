@@ -8,6 +8,7 @@ import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { ThemeConstantService } from './services/theme-constant.service';
 import { SearchPipe } from './pipes/search.pipe';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 @NgModule({
     exports: [
@@ -24,7 +25,8 @@ import { SearchPipe } from './pipes/search.pipe';
         CommonModule,
         NzIconModule,
         NzToolTipModule,
-        PerfectScrollbarModule
+        PerfectScrollbarModule,
+        // NgxPermissionsModule.forChild(),
     ],
     declarations: [
         SearchPipe

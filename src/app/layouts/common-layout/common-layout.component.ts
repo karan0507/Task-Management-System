@@ -117,16 +117,7 @@ export class CommonLayoutComponent  {
         this.http.verifyUserAPI(end_point).subscribe((res: any) => {
             if (res.success) {
                 this.globaldata.sendUserData(res);
-                // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists') {
-                //     this.generateDepotData(res.data.client_company.depot_mapping, false)
-                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Business Manager') {
-                //     this.generateDepotData(res.data.all_depots_mapped_data, false)
-                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Head Office') {
-                //     this.getDepotListForHOFunction(res.data)
-                // } else if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Regional Business Manager') {
-                //     this.generateDepotData(res.data.all_depots_mapped_data, false)
-                // }
-                localStorage.setItem('iyc_user_data', JSON.stringify(res.data))
+                localStorage.setItem("iyc_user_data", JSON.stringify(res));
             }
             else {
                 // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists') {

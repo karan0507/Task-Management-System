@@ -21,6 +21,7 @@ export class SideNavComponent{
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
+        console.log(this.menuItems);
     }
 
     closeMobileMenu(): void {

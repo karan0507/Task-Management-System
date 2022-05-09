@@ -18,6 +18,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { DataOperatorModule } from '../data-operator/data-operator.module';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 @NgModule({
   declarations: [EnrollerListComponent],
@@ -39,7 +40,8 @@ import { DataOperatorModule } from '../data-operator/data-operator.module';
     NzFormModule,
     NzSelectModule,
     NzToolTipModule,
-    DataOperatorModule
+    DataOperatorModule,
+    NgxPermissionsModule.forChild(),
   ]
 })
 export class EnrollerModule { }
