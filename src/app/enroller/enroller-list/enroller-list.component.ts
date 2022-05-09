@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalService } from 'src/app/service/global.service';
 import { HttpService } from 'src/app/service/http.service';
 
@@ -16,12 +17,12 @@ export class EnrollerListComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   checked: any
   indeterminate: any
-  checkedEnrollerList : any = []
+  checkedEnrollerList: any = []
   api_call_loader = {
     'table': false
   }
 
-  constructor(public globalfunction: GlobalService, private http: HttpService) { }
+  constructor(public globalfunction: GlobalService, private http: HttpService, private message: NzMessageService) { }
 
   ngOnInit(): void {
     this.getTableListEnroller()
@@ -46,6 +47,7 @@ export class EnrollerListComponent implements OnInit {
     })
 
   }
+  
   resetFilter() {
 
   }
@@ -53,12 +55,9 @@ export class EnrollerListComponent implements OnInit {
   getAssemblyName(data) {
     let names = []
     data.forEach(element => {
-       names.push(element?.name + ' ')
+      names.push(element?.name + ' ')
     });
     return names.toString()
-  }
-  export() {
-
   }
 
   refreshCheckedStatus(): void {
@@ -88,12 +87,12 @@ export class EnrollerListComponent implements OnInit {
       this.setOfCheckedId.delete(id);
     }
   }
-checkSelectedStatus(){
-  this.checkedEnrollerList = Array.from(this.setOfCheckedId);
-            if (this.checkedEnrollerList.length > 0) {
-                  return false
-            } else {
-                  return true
-            }
-}
+  checkSelectedStatus() {
+    this.checkedEnrollerList = Array.from(this.setOfCheckedId);
+    if (this.checkedEnrollerList.length > 0) {
+      return false
+    } else {
+      return true
+    }
+  }
 }

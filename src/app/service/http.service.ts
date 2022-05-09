@@ -78,4 +78,8 @@ export class HttpService {
   public addEnroller(data) {
     return this.http.post(this.url + 'users/add-enroller', data)
   }
+
+  public exportMaster(type){
+    return this.http.get(this.url + 'account/export/'+ type,{responseType: 'blob' })
+  }
 }

@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { NzMessageService } from "ng-zorro-antd/message";
+import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "src/app/service/http.service";
 
 @Component({
@@ -18,17 +19,17 @@ export class EnrollerVotesComponent implements OnInit {
     button: false,
     listLoader: false,
   };
-  constructor(private http: HttpService, private message: NzMessageService) {}
+  constructor(private http: HttpService, private message: NzMessageService, public global:GlobalService) { }
 
   ngOnInit(): void {
     this.listOfEnrollVoters();
   }
 
 
-  listOfEnrollVoters(e?){
-    if(this.api_calling_loader['listLoader']){return;}
+  listOfEnrollVoters(e?) {
+    if (this.api_calling_loader['listLoader']) { return; }
     console.log(e);
-    if(e){
+    if (e) {
       this.page = e.pageIndex;
       this.globalPageSize = e.pageSize;
     } else {
@@ -42,11 +43,11 @@ export class EnrollerVotesComponent implements OnInit {
       'search_parm': this.searchValue ? this.searchValue : ''
     }
     this.api_calling_loader['listLoader'] = true;
-    this.http.enrollVoterList(data).subscribe((res: any)=>{
+    this.http.enrollVoterList(data).subscribe((res: any) => {
       this.enrollersDataList = res?.data;
       this.total_count = res?.total_count;
       this.api_calling_loader['listLoader'] = false;
-    }, error=>{
+    }, error => {
       this.api_calling_loader['listLoader'] = false;
     })
   }
@@ -79,7 +80,5 @@ export class EnrollerVotesComponent implements OnInit {
     this.page = 1;
     this.listOfEnrollVoters();
   }
-  export(){
-    
-  }
+
 }
