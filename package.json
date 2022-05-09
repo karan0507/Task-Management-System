@@ -26,6 +26,7 @@
     "@codious/ngx-google-maps": "^2.0.2",
     "@fortawesome/fontawesome-free": "^5.15.1",
     "chart.js": "^2.9.4",
+    "crypto-js": "^4.1.1",
     "date-fns": "^2.16.1",
     "jquery": "^3.5.1",
     "ng-chartjs": "^0.2.1",

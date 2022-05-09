@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { ReplaySubject } from 'rxjs';
 import { HttpService } from './http.service';
+import * as CryptoJS from 'crypto-js';
 
 @Injectable({
   providedIn: 'root'
