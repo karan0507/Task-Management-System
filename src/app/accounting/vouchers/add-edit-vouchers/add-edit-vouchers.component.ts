@@ -23,6 +23,7 @@ export class AddEditVouchersComponent implements OnInit {
     button2: false,
     button4: false,
     button3: false,
+    button5:false,
     cardLoader: false
   };
   isLedgerType: boolean = false
@@ -161,14 +162,6 @@ export class AddEditVouchersComponent implements OnInit {
     }
   }
 
-  handleOk() {
-    if (this.isLedgerType) {
-
-    } else {
-
-    }
-  }
-
   getEnrollerList(type) {
     if (type == "User") {
       this.http
@@ -255,6 +248,38 @@ export class AddEditVouchersComponent implements OnInit {
     // this.modalInputData = null
     // this.isLedgerType = false;
     this.isModalOpen = false
-    
+
+  }
+
+
+  handleOk() {
+    this.api_calling_loader['button5'] = true
+    let data = {}
+    data['name'] = this.modalInputData
+    if (this.isLedgerType) {
+      this.http.addExpenseLedger('ledger',data).subscribe((res:any)=>{
+        if(res?.success){
+          this.message.success(res?.message)
+          this.modalInputData = null
+          this.api_calling_loader['button5'] = false
+          this.isModalOpen = false
+        }else{
+          this.message.error(res?.message)
+          this.api_calling_loader['button5'] = false
+        }
+      })   
+    } else {
+      this.http.addExpenseLedger('expense',data).subscribe((res:any)=>{
+        if(res?.success){
+          this.message.success(res?.message)
+          this.modalInputData = null
+          this.api_calling_loader['button5'] = false
+          this.isModalOpen = false
+        }else{
+          this.message.error(res?.message)
+          this.api_calling_loader['button5'] = false
+        }
+      })   
+    }
   }
 }

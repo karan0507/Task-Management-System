@@ -1,6 +1,43 @@
 <section>
+    <div class="d-flex justify-content-end mb-3">
+        <nz-select class=" mr-2" [(ngModel)]="_currEnroller" (nzFocus)="global.globalMasterUser('Enroller')"
+        (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Enroller">
+        <nz-option *ngFor="let item of global.enrollerData" [nzValue]="item?.id" [nzLabel]="item?.name">
+        </nz-option>
+    </nz-select>
+        <nz-select class="" (nzFocus)="global.globalMasterFilter('ZoneMaster')" [(ngModel)]="currentZone"
+        (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone" >
+        <nz-option *ngFor="let item of global.zoneData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+    </nz-select>
+    <nz-select class=" mx-2"
+        (nzFocus)="global.globalMasterFilter('LoksabhaMaster')"  [(ngModel)]="_currLoksabha"
+        (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha"
+       >
+        <nz-option *ngFor="let item of global.loksabhaList" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+    </nz-select>
+    <nz-select class=" " [(ngModel)]="_currDistrict"
+        (nzFocus)="global.globalMasterFilter('District')"
+        (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select District"
+        >
+        <nz-option *ngFor="let item of global.districtData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+    </nz-select>
+    <nz-select class=" mx-2" [(ngModel)]="_currAssembly"
+        (nzFocus)="global.globalMasterFilter('Assembly')"
+        (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Assembly"
+        >
+        <nz-option *ngFor="let item of global.assemblyData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+    </nz-select>
+    <nz-select class=" " [(ngModel)]="_currCandidate"
+        (nzFocus)="global.globalMasterUser('Candidate')"
+        (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate"
+        >
+        <nz-option *ngFor="let item of global.candidateData" [nzValue]="item?.id" [nzLabel]="item?.first_name + last_name">
+        </nz-option>
+    </nz-select>
+      
+    </div>
     <nz-card>
-        <div class="row">
+        <div class="row mb-3">
             <div class="col-md-4 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input (keyup.enter)="listOfEnrollVoters()" [(ngModel)]="searchValue" type="text" nz-input
@@ -16,7 +53,7 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-md-8 d-flex justify-content-end">
+            <div class="col-md-8 d-flex flex-wrap justify-content-end">
                 <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="global.export('EnrollerVoteCount')"> Export
                 </button>
             </div>

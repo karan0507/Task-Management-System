@@ -17,7 +17,7 @@
             </ng-template>
             <ng-template #footerModal>
                 <button nz-button nzType="link" class="border" (click)="handleCancel()">Cancel</button>
-                <button nz-button nzType="primary" class="mx-2" (click)="handleOk()">Submit</button>
+                <button nz-button nzType="primary" class="mx-2" [nzLoading]="api_calling_loader['button5']" (click)="handleOk()">Submit</button>
             </ng-template>
         </nz-modal>
     </section>

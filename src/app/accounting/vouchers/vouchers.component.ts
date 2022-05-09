@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core";
+import { ActivatedRoute, Router } from "@angular/router";
 import { NzMessageService } from "ng-zorro-antd/message";
 import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "src/app/service/http.service";
@@ -78,29 +79,78 @@ export class VouchersComponent implements OnInit {
     button: false,
     listLoader: false,
   };
-  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalService) {}
+
+  _currEnroller: any
+  _currDistrict: any
+  _currAssembly: any
+  _currCandidate: any
+  _currLedgerType: any
+  _currExpenseType: any
+  ledgerTypeList: any = []
+  groupList: any = []
+  constructor(private http: HttpService, private router: Router, private message: NzMessageService, public global: GlobalService, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.currentVoucherType = this.vouchers[0];
+    // this.currentVoucherType = this.vouchers[0]?.id;
+
+    this.route.queryParams.subscribe(params => {
+      if (params['voucherTab']) {
+        this.currentVoucherType = this.vouchers.find(res=>res.id == params['voucherTab'])
+      } else {
+        this.currentVoucherType = this.vouchers[0]
+      }
+    })
+  }
+  getFocusList(type) {
+    if (type == 'ledger') {
+      this.http.getGlobalMaster("LedgerType").subscribe((res: any) => {
+        if (res?.success) {
+          this.ledgerTypeList = res?.data;
+        }
+      });
+    } else {
+      this.http.getGlobalMaster("ExpenseType").subscribe((res: any) => {
+        if (res?.success) {
+          this.groupList = res?.data;
+        }
+      });
+    }
   }
 
   getVouchersList(tableFilter?) {
     this.api_calling_loader["listLoader"] = true;
     let data = {};
-   
+
     data["voucher_type"] = this.currentVoucherType?.name;
     if (tableFilter) {
-      this.page = tableFilter?.pageIndex;
-      this.globalPageSize = tableFilter?.pageSize;
-      data["page"] = tableFilter?.pageIndex;
-      data["limit"] = tableFilter?.pageSize;
+      this.page = tableFilter.pageIndex;
+      this.globalPageSize = tableFilter.pageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
     } else {
-      data["page"] = this.page;
-      data["limit"] = this.globalPageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
     }
     if (this.searchValue) {
-      data['page'] = 1
-      data["search"] = this.searchValue;
+      data['search'] = this.searchValue
+    }
+    if (this._currDistrict) {
+      data['district'] = this._currDistrict
+    }
+    if (this._currAssembly) {
+      data['assembly'] = this._currAssembly
+    }
+    if (this._currCandidate) {
+      data['candidate'] = this._currCandidate
+    }
+    if (this._currEnroller) {
+      data['enroller'] = this._currEnroller
+    }
+    if (this._currExpenseType) {
+      data['ledger_type'] = this._currExpenseType
+    }
+    if (this._currLedgerType) {
+      data['expense_type'] = this._currLedgerType
     }
     this.http.vouchersList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -115,7 +165,11 @@ export class VouchersComponent implements OnInit {
   }
 
   resetFilter() {
-    this.searchValue = null;
+    this._currEnroller = null
+    this._currDistrict = null
+    this._currAssembly = null
+    this._currCandidate = null
+    this.searchValue = null
     this.page = 1
     this.getVouchersList();
   }
@@ -124,5 +178,21 @@ export class VouchersComponent implements OnInit {
     return this.vouchersDataList?.filter(
       (res) => res.voucher_type == this.currentVoucherType?.name
     );
+  }
+
+  voucherTabChange() {
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { voucherTab: this.currentVoucherType?.id } });
+    this.getVouchersList()
+  }
+
+  deleteAccout(id){
+    this.http.deleteAccount(id).subscribe((res : any )=>{
+      if(res?.success){
+        this.message.success(res?.message)
+        this.getVouchersList()
+      }else{
+        this.message.error(res?.message)
+      }
+    })
   }
 }

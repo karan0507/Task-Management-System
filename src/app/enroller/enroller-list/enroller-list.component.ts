@@ -21,7 +21,11 @@ export class EnrollerListComponent implements OnInit {
   api_call_loader = {
     'table': false
   }
-
+  currentZone:any
+  _currLoksabha : any
+  _currDistrict : any
+  _currAssembly : any
+  _currCandidate : any
   constructor(public globalfunction: GlobalService, private http: HttpService, private message: NzMessageService) { }
 
   ngOnInit(): void {
@@ -33,11 +37,31 @@ export class EnrollerListComponent implements OnInit {
     if (tableFilter) {
       this.page = tableFilter.pageIndex;
       this.globalPageSize = tableFilter.pageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
     } else {
-      this.page = 1;
-      this.globalPageSize = 30;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
     }
-    this.http.getGlobalUser('Enroller').subscribe((res: any) => {
+    if(this.searchValue){
+      data['search'] = this.searchValue
+    }
+     if(this.currentZone){
+       data['zone'] = this.currentZone
+     }
+     if(this._currLoksabha){
+      data['loksabha'] = this._currLoksabha
+     }
+     if(this._currDistrict){
+      data['district'] = this._currDistrict
+     }
+     if(this._currAssembly){
+      data['assembly'] = this._currAssembly
+     }
+     if(this._currCandidate){
+      data['candidate'] = this._currCandidate
+     }
+    this.http.getGlobalUser('Enroller',data).subscribe((res: any) => {
       if (res?.success) {
         this.api_call_loader['listLoader'] = false
         this.enrollerTableList = res?.data
@@ -47,9 +71,16 @@ export class EnrollerListComponent implements OnInit {
     })
 
   }
-  
-  resetFilter() {
 
+  resetFilter() {
+    this._currLoksabha = null 
+    this._currDistrict = null
+    this._currAssembly = null
+    this._currCandidate = null
+    this.currentZone = null
+    this.searchValue = null
+    this.page = 1
+    this.getTableListEnroller()
   }
 
   getAssemblyName(data) {

@@ -19,6 +19,12 @@ export class EnrollerVotesComponent implements OnInit {
     button: false,
     listLoader: false,
   };
+  currentZone:any
+  _currEnroller: any
+  _currLoksabha : any
+  _currDistrict : any
+  _currAssembly : any
+  _currCandidate : any
   constructor(private http: HttpService, private message: NzMessageService, public global:GlobalService) { }
 
   ngOnInit(): void {
@@ -26,21 +32,38 @@ export class EnrollerVotesComponent implements OnInit {
   }
 
 
-  listOfEnrollVoters(e?) {
+  listOfEnrollVoters(tableFilter?) {
     if (this.api_calling_loader['listLoader']) { return; }
-    console.log(e);
-    if (e) {
-      this.page = e.pageIndex;
-      this.globalPageSize = e.pageSize;
+    let data = {}
+    if (tableFilter) {
+      this.page = tableFilter.pageIndex;
+      this.globalPageSize = tableFilter.pageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
     } else {
-      this.page = 1;
-      this.globalPageSize = 30;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
     }
-    let data = {
-      'is_payment_recorded': true,
-      'page': this.page,
-      'size': this.globalPageSize,
-      'search_parm': this.searchValue ? this.searchValue : ''
+    if(this.searchValue){
+      data['search'] = this.searchValue
+    }
+     if(this.currentZone){
+       data['zone'] = this.currentZone
+     }
+     if(this._currLoksabha){
+      data['loksabha'] = this._currLoksabha
+     }
+     if(this._currDistrict){
+      data['district'] = this._currDistrict
+     }
+     if(this._currAssembly){
+      data['assembly'] = this._currAssembly
+     }
+     if(this._currCandidate){
+      data['candidate'] = this._currCandidate
+     }
+     if (this._currEnroller) {
+      data['enroller'] = this._currEnroller
     }
     this.api_calling_loader['listLoader'] = true;
     this.http.enrollVoterList(data).subscribe((res: any) => {
@@ -76,8 +99,14 @@ export class EnrollerVotesComponent implements OnInit {
   // }
 
   resetFilter() {
-    this.searchValue = '';
-    this.page = 1;
+    this._currLoksabha = null 
+    this._currDistrict = null
+    this._currAssembly = null
+    this._currCandidate = null
+    this.currentZone = null
+    this.searchValue = null
+    this._currEnroller = null
+    this.page = 1
     this.listOfEnrollVoters();
   }
 

@@ -82,4 +82,12 @@ export class HttpService {
   public exportMaster(type){
     return this.http.get(this.url + 'account/export/'+ type,{responseType: 'blob' })
   }
+
+  public addExpenseLedger(type, data){
+    return this.http.post(this.url + 'account/add-'+ type + '-type', data)
+  }
+
+  public deleteAccount(id){
+    return this.http.delete(this.url + 'account/delete-account/'+id)
+  }
 }
