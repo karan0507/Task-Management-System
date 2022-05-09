@@ -15,6 +15,7 @@ import { NzAvatarModule } from 'ng-zorro-antd/avatar';
 import { NgChartjsModule } from 'ng-chartjs';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzStatisticModule } from 'ng-zorro-antd/statistic';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 /** Assign all ng-zorro modules to this array*/
 const antdModule = [
@@ -36,6 +37,7 @@ const antdModule = [
         FormsModule,
         ReactiveFormsModule,
         DashboardRoutingModule,
+        NgxPermissionsModule.forChild(),
         ...antdModule
     ],
     exports: [],

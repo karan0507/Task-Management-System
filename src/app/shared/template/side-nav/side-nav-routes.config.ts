@@ -6,6 +6,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "dashboard",
+    permission:'view_dashboard',
     submenu: [],
   },
   {
@@ -14,6 +15,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "user",
+    permission:'view_enroller',
     submenu: [],
   },
   // {
@@ -30,6 +32,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "",
+    permission:'data-operator',
     submenu: [],
   },
   {
@@ -38,6 +41,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "",
+    permission:['view_accounts' || 'view_enroller'],
     submenu: [
       {
         path: "accounts/votes",
@@ -45,6 +49,7 @@ export const ROUTES: SideNavInterface[] = [
         iconType: "nzIcon",
         iconTheme: "outline",
         icon: "",
+        permission:'view_accounts',
         submenu: [],
       },
       {
@@ -53,6 +58,7 @@ export const ROUTES: SideNavInterface[] = [
         iconType: "nzIcon",
         iconTheme: "outline",
         icon: "",
+        permission:'view_accounts',
         submenu: [],
       },
     ],
@@ -63,6 +69,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "dashboard",
+    permission:'view_payment',
     submenu: [],
   },
   // {

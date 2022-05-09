@@ -19,6 +19,7 @@ import { SignUp3Component } from './sign-up-3/sign-up-3.component';
 import { Error1Component } from './error-1/error-1.component';
 import { Error2Component } from './error-2/error-2.component';
 import { NgOtpInputModule } from 'ng-otp-input';
+import { NgxPermissionsModule } from 'ngx-permissions';
 // import { NgOtpInputModule } from 'ng-otp-input';
 
 const antdModule= [
@@ -39,6 +40,7 @@ const antdModule= [
         FormsModule,
         NzFormModule,
         NgOtpInputModule,
+        NgxPermissionsModule.forChild(),
         ...antdModule
     ],
     declarations: [

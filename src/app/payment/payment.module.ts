@@ -17,6 +17,7 @@ import { NzTableModule } from 'ng-zorro-antd/table';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 @NgModule({
   declarations: [PaymentListComponent],
@@ -38,6 +39,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
     ReactiveFormsModule,
     NzFormModule,
     NzSelectModule,   
+    NgxPermissionsModule.forChild(),
   ]
 })
 export class PaymentModule { }

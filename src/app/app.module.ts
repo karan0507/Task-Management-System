@@ -21,6 +21,7 @@ import { NzMessageModule, NzMessageService } from 'ng-zorro-antd/message';
 // import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CustomInterceptor } from './service/custom.interceptor';
+import { NgxPermissionsModule } from 'ngx-permissions';
 registerLocaleData(en);
 
 @NgModule({
@@ -38,6 +39,7 @@ registerLocaleData(en);
         SharedModule,
         NzMessageModule,
         NgChartjsModule,
+        NgxPermissionsModule.forRoot()
     ],
     providers: [
         { 
