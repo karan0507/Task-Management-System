@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { NzMessageService } from "ng-zorro-antd/message";
+import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "src/app/service/http.service";
 
 @Component({
@@ -77,7 +78,7 @@ export class VouchersComponent implements OnInit {
     button: false,
     listLoader: false,
   };
-  constructor(private http: HttpService, private message: NzMessageService) {}
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalService) {}
 
   ngOnInit(): void {
     this.currentVoucherType = this.vouchers[0];
@@ -86,9 +87,7 @@ export class VouchersComponent implements OnInit {
   getVouchersList(tableFilter?) {
     this.api_calling_loader["listLoader"] = true;
     let data = {};
-    if (this.searchValue) {
-      data["search"] = this.searchValue;
-    }
+   
     data["voucher_type"] = this.currentVoucherType?.name;
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -98,6 +97,10 @@ export class VouchersComponent implements OnInit {
     } else {
       data["page"] = this.page;
       data["limit"] = this.globalPageSize;
+    }
+    if (this.searchValue) {
+      data['page'] = 1
+      data["search"] = this.searchValue;
     }
     this.http.vouchersList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -113,9 +116,9 @@ export class VouchersComponent implements OnInit {
 
   resetFilter() {
     this.searchValue = null;
+    this.page = 1
     this.getVouchersList();
   }
-  export() {}
 
   getVoucherType() {
     return this.vouchersDataList?.filter(

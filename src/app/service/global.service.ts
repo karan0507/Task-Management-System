@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { ReplaySubject } from 'rxjs';
+import { HttpService } from './http.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GlobalService {
 
-  constructor() { }
+  constructor(public message : NzMessageService, public http : HttpService) { }
 
   public globalUserData = new ReplaySubject<any>();
   
@@ -53,5 +55,15 @@ export class GlobalService {
     }else{
       return 'IE'
     }
+  }
+  
+  export(type) {
+    const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+    this.http.exportMaster(type).subscribe((res: any) => {
+      this.message.success('File Exported');
+      this.message.remove(generateloader);
+    }, error => {
+      this.message.remove(generateloader);
+    })
   }
 }

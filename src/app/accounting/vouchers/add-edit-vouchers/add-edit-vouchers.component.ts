@@ -21,8 +21,13 @@ export class AddEditVouchersComponent implements OnInit {
   api_calling_loader = {
     button1: false,
     button2: false,
+    button4: false,
+    button3: false,
     cardLoader: false
   };
+  isLedgerType: boolean = false
+  isModalOpen: boolean = false;
+  modalInputData: any;
   constructor(
     private fb: FormBuilder,
     private http: HttpService,
@@ -156,6 +161,14 @@ export class AddEditVouchersComponent implements OnInit {
     }
   }
 
+  handleOk() {
+    if (this.isLedgerType) {
+
+    } else {
+
+    }
+  }
+
   getEnrollerList(type) {
     if (type == "User") {
       this.http
@@ -225,7 +238,7 @@ export class AddEditVouchersComponent implements OnInit {
       });
     } else {
       this.api_calling_loader["button1"] = true;
-      this.http.addEditVoucher(this.voucherForm.value).subscribe((res: any) => {
+      this.http.addEditVoucher(data).subscribe((res: any) => {
         if (res?.success) {
           this.api_calling_loader["button1"] = false;
           this.message.success(res?.message);
@@ -236,5 +249,12 @@ export class AddEditVouchersComponent implements OnInit {
         }
       });
     }
+  }
+
+  handleCancel() {
+    // this.modalInputData = null
+    // this.isLedgerType = false;
+    this.isModalOpen = false
+    
   }
 }
