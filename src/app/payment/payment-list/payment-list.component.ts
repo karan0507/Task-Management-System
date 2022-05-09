@@ -26,7 +26,7 @@ export class PaymentListComponent implements OnInit {
     'listLoader':false
   }
   searchValue: any;
-  checkedEnrollerList: number[];
+  checkedEnrollerList: any[] = [];
 
   constructor(private fb : FormBuilder, private message: NzMessageService,public globalfunction: GlobalService, private http: HttpService) { }
 
@@ -109,7 +109,19 @@ updateCheckedSet(id: number, checked: boolean): void {
         this.setOfCheckedId.add(id);
   } else {
         this.setOfCheckedId.delete(id);
-  }  
+  } 
+  this.totalPayableAmount = 0;
+  this.setOfCheckedId.forEach((ele)=>{
+    console.log(ele);
+    this.enrollerTableList.forEach(element => {
+      if(element.id == ele){
+        // storeData.push(element);
+        this.totalPayableAmount += element?.vote_count * 50;
+        // runningValue = runningValue + element?.vote_count * 50 ;
+        // totalSum = element?.vote_count + totalSum
+      }
+    });
+  })
   this.checkedEnrollerList = Array.from(this.setOfCheckedId)
 }
 
@@ -125,27 +137,13 @@ onClickShowCommissionTotal(){
   console.log(this.setOfCheckedId);
   // alert('Before selection');
   // alert('After selection');
-  const storeData = [];
-  let runningValue: any;
-  this.setOfCheckedId.forEach((ele)=>{
-    console.log(ele);
-    this.enrollerTableList.forEach(element => {
-      if(element.id == ele){
-        storeData.push(element);
-        this.totalPayableAmount += element?.vote_count * 50;
-        // runningValue = runningValue + element?.vote_count * 50 ;
-        // totalSum = element?.vote_count + totalSum
-      }
-    });
-  })
-  if(storeData.length == 0 ){
-    // if(!ele){
-      this.message.error('Plz Select Enroller Before proceeding for payment'); return;
-    // }
+  let data = {
+    'payement_votes': this.checkedEnrollerList.toString()
   }
-  console.log(this.totalPayableAmount);
-  console.log(storeData);
-  console.log(runningValue);
+  // return;
+  this.http.paymentOnCommission(data).subscribe((res)=>{
+    console.log(res);
+  })
 }
 
 export() {}
