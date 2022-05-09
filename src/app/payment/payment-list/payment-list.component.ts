@@ -141,8 +141,14 @@ onClickShowCommissionTotal(){
     'payement_votes': this.checkedEnrollerList.toString()
   }
   // return;
-  this.http.paymentOnCommission(data).subscribe((res)=>{
-    console.log(res);
+  this.http.paymentOnCommission(data).subscribe((res: any)=>{
+  if(res?.success){
+    // message
+    this.message.success(res?.message);
+    this.listOfEnrollVoters();
+  } else {
+    this.message.error(res?.message);
+  }
   })
 }
 
