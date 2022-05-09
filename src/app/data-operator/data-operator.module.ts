@@ -19,10 +19,11 @@ import { NzTableModule } from 'ng-zorro-antd/table';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { AddEnrollerComponent } from './add-enroller/add-enroller.component';
 // import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
-  declarations: [DataOperatorListComponent, AddEditOperatorComponent, HomePageComponent],
+  declarations: [DataOperatorListComponent, AddEditOperatorComponent, HomePageComponent, AddEnrollerComponent],
   imports: [
     CommonModule,
     // SharedModule,
@@ -43,5 +44,6 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
     NzFormModule,
     NzSelectModule,    
   ],
+  exports:[AddEnrollerComponent]
 })
 export class DataOperatorModule { }

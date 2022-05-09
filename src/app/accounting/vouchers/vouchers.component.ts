@@ -1,4 +1,6 @@
 import { Component, OnInit } from "@angular/core";
+import { NzMessageService } from "ng-zorro-antd/message";
+import { HttpService } from "src/app/service/http.service";
 
 @Component({
   selector: "app-vouchers",
@@ -8,14 +10,58 @@ import { Component, OnInit } from "@angular/core";
 export class VouchersComponent implements OnInit {
   searchValue: any;
   vouchersDataList: any = [
-    {id:'1',voucher_type:'Assembly',assembly:'138-RAIPUR CITY WEST',ledgerType:'Hotel Expense',groupType:'Cash',amount:'4250',date:new Date,remarks:'Remarks'},
-    {id:'2',voucher_type:'District',district:'199-RAIPUR CITY',ledgerType:'Travel',groupType:'Card',amount:'12100',date:new Date,remarks:'Remarks'},
-    {id:'3',voucher_type:'Enroller',assembly:'129-KHUJJI',ledgerType:'Food',groupType:'Card',amount:'950',date:new Date,remarks:'Remarks'},
-    {id:'4',voucher_type:'Assembly',assembly:'194-MOHLA-MANPUR-CHOWKI',ledgerType:'Travel',groupType:'Cheque',amount:'9050',date:new Date,remarks:'Remarks'},
-    {id:'5',voucher_type:'District',district:'199-RAIPUR CITY',ledgerType:'Travel',groupType:'Card',amount:'12100',date:new Date,remarks:'Remarks'},
- 
+    {
+      id: "1",
+      voucher_type: "Assembly",
+      assembly: "138-RAIPUR CITY WEST",
+      ledgerType: "Hotel Expense",
+      groupType: "Cash",
+      amount: "4250",
+      date: new Date(),
+      remarks: "Remarks",
+    },
+    {
+      id: "2",
+      voucher_type: "District",
+      district: "199-RAIPUR CITY",
+      ledgerType: "Travel",
+      groupType: "Card",
+      amount: "12100",
+      date: new Date(),
+      remarks: "Remarks",
+    },
+    {
+      id: "3",
+      voucher_type: "Enroller",
+      assembly: "129-KHUJJI",
+      ledgerType: "Food",
+      groupType: "Card",
+      amount: "950",
+      date: new Date(),
+      remarks: "Remarks",
+    },
+    {
+      id: "4",
+      voucher_type: "Assembly",
+      assembly: "194-MOHLA-MANPUR-CHOWKI",
+      ledgerType: "Travel",
+      groupType: "Cheque",
+      amount: "9050",
+      date: new Date(),
+      remarks: "Remarks",
+    },
+    {
+      id: "5",
+      voucher_type: "District",
+      district: "199-RAIPUR CITY",
+      ledgerType: "Travel",
+      groupType: "Card",
+      amount: "12100",
+      date: new Date(),
+      remarks: "Remarks",
+    },
   ];
-  currentVoucherType : any;
+  currentVoucherType: any;
   vouchers = [
     { id: 1, name: "Assembly" },
     { id: 2, name: "District" },
@@ -31,18 +77,19 @@ export class VouchersComponent implements OnInit {
     button: false,
     listLoader: false,
   };
-  constructor() {}
+  constructor(private http: HttpService, private message: NzMessageService) {}
 
   ngOnInit(): void {
-    this.currentVoucherType = this.vouchers[0]
+    this.currentVoucherType = this.vouchers[0];
   }
 
   getVouchersList(tableFilter?) {
-    // this.api_calling_loader["listLoader"] = true;
+    this.api_calling_loader["listLoader"] = true;
     let data = {};
     if (this.searchValue) {
       data["search"] = this.searchValue;
     }
+    data["voucher_type"] = this.currentVoucherType?.name;
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -52,12 +99,16 @@ export class VouchersComponent implements OnInit {
       data["page"] = this.page;
       data["limit"] = this.globalPageSize;
     }
-    // this.http.getEnrollersVotersList(data).subscribe((res: any) => {
-    //   if (res?.success) {
-    //   } else {
-    //     this.message.error(res?.message);
-    //   }
-    // });
+    this.http.vouchersList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.vouchersDataList = res?.data;
+        this.total_count = res?.total_count
+        this.api_calling_loader["listLoader"] = false;
+      } else {
+        this.message.error(res?.message);
+        this.api_calling_loader["listLoader"] = false;
+      }
+    });
   }
 
   resetFilter() {
@@ -66,7 +117,9 @@ export class VouchersComponent implements OnInit {
   }
   export() {}
 
-  getVoucherType(){ 
-    return this.vouchersDataList?.filter(res=>res.voucher_type == this.currentVoucherType?.name)
+  getVoucherType() {
+    return this.vouchersDataList?.filter(
+      (res) => res.voucher_type == this.currentVoucherType?.name
+    );
   }
 }

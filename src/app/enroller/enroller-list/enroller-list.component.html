@@ -1,1 +1,71 @@
-<p>enroller-list works!</p>
+<section>
+    <div class="d-flex justify-content-end">
+        <button nz-button nzType="primary" class="px-5 mb-3 float-right" [nzLoading]="api_call_loader['button']"
+            routerLink="add-enroller">+ Add Enroller</button>
+    </div>
+    <nz-card>
+        <div class="row mb-3">
+            <div class="col-md-4 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input (keyup.enter)="getTableListEnroller()" [(ngModel)]="searchValue" type="text" nz-input
+                        placeholder="Search text" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button (click)="getTableListEnroller()" nz-button nzType="secondary" nzSearch>
+                        <i nz-icon nzType="search"></i>
+                    </button>
+                </ng-template>
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="mx-3" (click)="resetFilter()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-md-8 d-flex justify-content-end">
+                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="export()"> Export
+                </button>
+            </div>
+        </div>
+        <div class="totalCount">
+            <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="true"
+                [nzShowSizeChanger]="true" (nzQueryParams)="enrollerTableList[0] ? getTableListEnroller($event) : null"
+                [nzPageSize]="globalPageSize" [nzPageIndex]="page" #columnTable
+                [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
+                [nzScroll]="{ x: (globalfunction.getDeviceType() == 'mobile' ? '1100px' : '')}">
+                <thead>
+                    <tr>
+                        <th nzWidth="3rem" [nzChecked]=" enrollerTableList[0] ? checked : false"
+                            [nzIndeterminate]=" enrollerTableList[0] ? indeterminate : false"
+                            (nzCheckedChange)="enrollerTableList[0] ? onAllChecked($event) : false">
+                        </th>
+                        <th>Sr. No</th>
+                        <th>Enroller Name</th>
+                        <th>Mobile</th>
+                        <th>Age</th>
+                        <th>Assembly</th>
+                        <th>Commission Per Vote</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of enrollerTableList; index as i">
+                        <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                            (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
+                        <td *ngIf="page === 1">{{ i + 1 }}</td>
+                        <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
+                        <td> {{ data?.name }} </td>
+                        <td>{{data?.mobile}}</td>
+                        <td>{{data?.age}}</td>
+                        <td><span nz-tooltip nzTooltipTitle="{{getAssemblyName(data?.assembly)}}">{{
+                                data?.assembly.length }}</span></td>
+                        <td> ₹{{ data.commission_per_vote ?  data.commission_per_vote  : '0'}}</td>
+                        <td><a nz-button [routerLink]="['edit-enroller']" nzSize="small" [queryParams]="{id: data?.id}">Edit</a></td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+        <ng-template #botTotalCount>
+            <div *ngIf="enrollerTableList[0]" class="font-weight-semibold text-body-color">Total Count:
+                {{enrollerTableList?.length }} </div>
+        </ng-template>
+    </nz-card>
+</section>

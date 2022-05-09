@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddEditEnrollerComponent } from './add-edit-enroller.component';
+import { AddEnrollerComponent } from './add-enroller.component';
 
-describe('AddEditEnrollerComponent', () => {
-  let component: AddEditEnrollerComponent;
-  let fixture: ComponentFixture<AddEditEnrollerComponent>;
+describe('AddEnrollerComponent', () => {
+  let component: AddEnrollerComponent;
+  let fixture: ComponentFixture<AddEnrollerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AddEditEnrollerComponent ]
+      declarations: [ AddEnrollerComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AddEditEnrollerComponent);
+    fixture = TestBed.createComponent(AddEnrollerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

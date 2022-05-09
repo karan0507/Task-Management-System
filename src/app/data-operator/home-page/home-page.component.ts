@@ -10,94 +10,102 @@ import { HttpService } from "../../service/http.service";
   styleUrls: ["./home-page.component.css"],
 })
 export class HomePageComponent implements OnInit {
-  addEnroller : FormGroup
+  addEnroller: FormGroup
   enrollerVoterlist;
-  enrollerTableList : any = [{id:1, name:'shubham',vote:'3'},{id:2,name:'sufiyan',vote:'4'},{id:3,name:'',vote:''},{id:4,name:'',vote:''},{id:5,name:'',vote:''},{id:6,name:'',vote:''}];
-  total_count : any
-  globalPageSize : any;
+  enrollerTableList: any = [];
+  total_count: any
+  globalPageSize: any;
   page = 1
-  checked : boolean = false;
+  checked: boolean = false;
   indeterminate: boolean = false;
   setOfCheckedId = new Set<number>();
   api_call_loader: any = {
     'onOk': false,
-    'listLoader':false
+    'listLoader': false
   }
   searchValue: any;
   globalAssembly: any;
-
+  controller = ['enroller', 'assembly', 'vote_count', 'area']
   constructor(
     private fb: FormBuilder,
     private message: NzMessageService,
     public globalfunction: GlobalService,
     private http: HttpService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    
+
     this.listOfEnrollVoters();
     this.addEnroller = this.fb.group(
       {
-        enroller : [null, [Validators.required]],
-        assembly : [null, [Validators.required]],
+        enroller: [null, [Validators.required]],
+        assembly: [null],
         // , [Validators.required]
-        vote_count:[null,[Validators.required, Validators.min(1)]],
-        area:[null,[Validators.required]]
+        vote_count: [null, [Validators.required, Validators.min(1)]],
+        area: [null]
       });
-      let modelName = 'Assembly'
-      this.http.getGlobalMaster(modelName).subscribe((res: any)=>{
-        console.log(res);
-        this.globalAssembly = res?.data
-      })
+   this.getAssemblyMaster()
   }
 
-  listOfEnrollVoters(){
+  getAssemblyMaster(){
+    let modelName = 'Assembly'
+    this.http.getGlobalMaster(modelName).subscribe((res: any) => {
+      this.globalAssembly = res?.data
+    })
+  }
+
+  listOfEnrollVoters() {
     this.api_call_loader['listLoader'] = true;
     let data = {
       'is_payment_recorded': false,
       'page': 1,
-      'size': 5
+      'limit': 5
     }
-    this.http.enrollVoterList(data).subscribe((res: any)=>{
-      this.enrollerVoterlist = res?.data;
+    this.http.enrollVoterList(data).subscribe((res: any) => {
+      this.enrollerTableList = res?.data;
       this.total_count = res?.total_count;
       this.api_call_loader['listLoader'] = false;
-    }, error=>{
+    }, error => {
       this.api_call_loader['listLoader'] = false;
     })
   }
 
 
-  saveEnrollerData(){
-    console.log(this.addEnroller.value);
+  saveEnrollerData() {
     // this.enrollerTableList.push({id:11, name:this.addEnroller.get('currentEnrollers').value,vote:this.addEnroller.get('no_of_votes').value,area:'Raipur', time:'09:pm',createdAt:'23:pm'})
-    this.api_call_loader['onOk']= true;
+    this.api_call_loader['onOk'] = true;
     const sendData = this.addEnroller.value;
-    let data = new FormData();
-    for (var i in sendData) {
-          data.append(i, sendData[i]);
+    let data = {}
+    for (var i in this.controller) {
+      if (this.addEnroller.get(this.controller[i]).value) {
+        if (this.controller[i] == "enroller") {
+          data[this.controller[i]] = this.addEnroller.get(this.controller[i]).value?.id
+        } else {
+          data[this.controller[i]] = this.addEnroller.get(this.controller[i]).value
+        }
       }
-    this.http.addVoterToList(data).subscribe((res: any)=>{
-      if(res?.success){
+    }
+    this.http.addVoterToList(data).subscribe((res: any) => {
+      if (res?.success) {
         this.message.success(res?.message);
-        this.api_call_loader['onOk']= false;
+        this.api_call_loader['onOk'] = false;
         this.listOfEnrollVoters();
         this.addEnroller.reset()
       } else {
         this.message.error(res?.message);
-        this.api_call_loader['onOk']= false;
+        this.api_call_loader['onOk'] = false;
       }
-    }, error=>{
-      this.api_call_loader['onOk']= false;
+    }, error => {
+      this.api_call_loader['onOk'] = false;
     })
-}
+  }
 
-// getTableListEnroller(tableFilter?){
-  
-// }
+  // getTableListEnroller(tableFilter?){
+
+  // }
 
 
-  getTableListEnroller(tableFilter?) {}
+  getTableListEnroller(tableFilter?) { }
 
   refreshCheckedStatus(): void {
     const listOfEnabledData = this.enrollerTableList.filter(
@@ -135,5 +143,22 @@ export class HomePageComponent implements OnInit {
     this.searchValue = null;
     this.getTableListEnroller();
   }
-  export() {}
+  export() { }
+
+  getMasterData(type) {
+    if (type == 'enroller') {
+      this.http.getGlobalUser('Enroller').subscribe((res: any) => {
+        if (res?.success) {
+          this.enrollerVoterlist = res?.data
+          // this.globalAssembly.push(this.addEnroller.get(''))
+        }
+      })
+    }
+  }
+
+  selectEnrollerMaster() {
+    let data = this.addEnroller.get('enroller').value?.assembly[0]
+    this.addEnroller.get('assembly').patchValue(data?.id)
+  }
+
 }
