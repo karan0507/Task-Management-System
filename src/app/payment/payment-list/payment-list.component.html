@@ -70,8 +70,7 @@
                 {{enrollerTableList?.length }} </div>
         </ng-template>
         <div class="d-flex justify-content-end" *ngIf="setOfCheckedId">
-            <button nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_call_loader['button']"
-            routerLink="add-vouchers">Pay Now {{setOfCheckedId?.id}}</button>
+            <button nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_call_loader['button']" (click)="onClickShowCommissionTotal()">Pay Now</button>
         </div>
     </nz-card>
 </section>

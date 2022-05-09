@@ -42,7 +42,7 @@ export class PaymentListComponent implements OnInit {
 
   listOfEnrollVoters(e?){
     if(this.api_call_loader['listLoader']){return;}
-    console.log(e);
+    this.enrollerTableList = [];
     if(e){
       this.page = e.pageIndex;
       this.globalPageSize = e.pageSize;
@@ -115,6 +115,35 @@ resetFilter() {
   this.searchValue = '';
   this.page = 1;
   this.listOfEnrollVoters();
+}
+
+totalPayableAmount: number = 0;
+
+onClickShowCommissionTotal(){
+  console.log(this.setOfCheckedId);
+  // alert('Before selection');
+  // alert('After selection');
+  const storeData = [];
+  let runningValue: any;
+  this.setOfCheckedId.forEach((ele)=>{
+    console.log(ele);
+    this.enrollerTableList.forEach(element => {
+      if(element.id == ele){
+        storeData.push(element);
+        this.totalPayableAmount += element?.vote_count * 50;
+        // runningValue = runningValue + element?.vote_count * 50 ;
+        // totalSum = element?.vote_count + totalSum
+      }
+    });
+  })
+  if(storeData.length == 0 ){
+    // if(!ele){
+      this.message.error('Plz Select Enroller Before proceeding for payment'); return;
+    // }
+  }
+  console.log(this.totalPayableAmount);
+  console.log(storeData);
+  console.log(runningValue);
 }
 
 export() {}
