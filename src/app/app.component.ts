@@ -15,11 +15,12 @@ export class AppComponent {
         {
           if(localStorage.getItem('iyc_user_data')){
             var permissions = JSON.parse(localStorage.getItem('iyc_user_data')).permissions;
-            permissions.push('')
+            console.log(permissions);
+            permissions.push('');
             this.permissionsService.loadPermissions(permissions);
           }
           console.log(this.permissionsService);
-          console.log(permissions);
+          // console.log(permissions);
           this.UserPermissionDataSubscription = this.HttpService.globalUserPermissionsData.subscribe((value) => {
             // value.push('')
             this.permissionsService.loadPermissions(value);

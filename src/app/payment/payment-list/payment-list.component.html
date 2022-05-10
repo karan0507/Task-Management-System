@@ -59,7 +59,7 @@
                         <td> {{ data.commission_percentage }}%</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
                         <td>{{ data.created_at |date: 'mediumDate' }}</td>
-                        <td>{{data?.payment_recorded_at}}</td>
+                        <td>{{data?.payment_recorded_at | date: 'mediumDate'}}</td>
                         <td></td>
                     </tr>
                 </tbody>

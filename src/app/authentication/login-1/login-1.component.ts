@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { NzMessageService } from "ng-zorro-antd/message";
+import { NgxPermissionsService } from "ngx-permissions";
 import { timer } from "rxjs";
 import { take, map } from "rxjs/operators";
 import { GlobalService } from "src/app/service/global.service";
@@ -37,7 +38,8 @@ export class Login1Component {
     private HttpService: HttpService,
     private message: NzMessageService,
     private router: Router,
-    private active_route: ActivatedRoute
+    private active_route: ActivatedRoute,
+    private permissionsService: NgxPermissionsService
   ) {}
 
   ngOnInit(): void {
@@ -171,6 +173,7 @@ export class Login1Component {
     }
 }
 
+UserPermissionDataSubscription : any
   verifyOTPFunction(form) {
     if (this.otpBoxValue.length < 6) {
       this.message.error("Please enter 6 digit OTP");
@@ -197,7 +200,7 @@ export class Login1Component {
         if (res.success) {
           this.message.success(res.message);
           localStorage.setItem("iyc_user_token", res.token);
-          localStorage.setItem("iyc_user_data", JSON.stringify(res.data));
+          localStorage.setItem("iyc_user_data", JSON.stringify(res));
           setTimeout(() => {
             // if (
             //   this.router.url == "/authentication/employee-login" &&
@@ -222,8 +225,20 @@ export class Login1Component {
             //   this.router.navigate(["/dashboard/home"]);
             // }
             // if(res.data?.user_type?.name == 'Superuser'){
-            if(res.data?.user_type?.name == 'Data Operator'){
-              this.router.navigate(["/dashboard/home"]);
+              if(localStorage.getItem('iyc_user_data')){
+                var permissions = JSON.parse(localStorage.getItem('iyc_user_data')).permissions;
+                permissions.push('')
+                this.permissionsService.loadPermissions(permissions);
+              }
+              console.log(this.permissionsService);
+              console.log(permissions);
+              this.UserPermissionDataSubscription = this.HttpService.globalUserPermissionsData.subscribe((value) => {
+                // value.push('')
+                this.permissionsService.loadPermissions(value);
+              });
+            if(res.data?.user_type?.name == 'Superuser'){
+              // this.router.navigate(["/dashboard/home"]);
+              this.router.navigate(["/data-operator/home"]);
             } else if(res.data?.user_type?.name == 'Data Operator'){
               this.router.navigate(["/data-operator/home"]);
             }  else if(res.data?.user_type?.name == 'Account Manager'){

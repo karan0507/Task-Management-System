@@ -87,7 +87,7 @@
                         <td><span nz-tooltip nzTooltipTitle="{{getAssemblyName(data?.assembly)}}">{{
                                 data?.assembly.length }}</span></td>
                         <td> ₹{{ data.commission_per_vote ? data.commission_per_vote : '0'}}</td>
-                        <td><a nz-button [routerLink]="['edit-enroller']" nzSize="small"
+                        <td><a *ngxPermissionsOnly="['edit_enroller']" nz-button [routerLink]="['edit-enroller']" nzSize="small"
                                 [queryParams]="{id: data?.id}">Edit</a></td>
                     </tr>
                 </tbody>
