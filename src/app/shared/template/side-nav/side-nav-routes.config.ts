@@ -41,7 +41,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "",
-    permission:['view_accounts' || 'view_enroller'],
+    permission:['view_accounts'],
     submenu: [
       {
         path: "accounts/votes",
