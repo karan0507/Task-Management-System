@@ -26,12 +26,14 @@
         </ul>
         <ul class="nav-right">
             <li>
-                <a (click)="quickViewToggle()">
+                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="quickViewToggle()"> Logout
+                </button>
+                <!-- <a (click)="quickViewToggle()">
                     <i nz-icon nzType="appstore" theme="outline"></i>
-                </a>
-                <nz-drawer [nzWidth]="280" nzTitle="Quick View" [nzClosable]="false" [nzVisible]="quickViewVisible" nzPlacement="right" (nzOnClose)="quickViewToggle()">
+                </a> -->
+                <!-- <nz-drawer [nzWidth]="280" nzTitle="Quick View" [nzClosable]="false" [nzVisible]="quickViewVisible" nzPlacement="right" (nzOnClose)="quickViewToggle()">
                     <app-quick-view></app-quick-view>
-                </nz-drawer>
+                </nz-drawer> -->
             </li>
         </ul>
     </div>
