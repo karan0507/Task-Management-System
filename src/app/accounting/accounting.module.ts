@@ -28,6 +28,7 @@ import { NzDatePickerModule } from "ng-zorro-antd/date-picker";
 import { NzRadioModule } from "ng-zorro-antd/radio";
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
+import { NgxPermissionsModule } from "ngx-permissions";
 
 @NgModule({
   declarations: [
@@ -63,7 +64,8 @@ import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
     NzDatePickerModule,
     NzRadioModule,
     NzModalModule,
-    NzPopconfirmModule
+    NzPopconfirmModule,
+    NgxPermissionsModule.forChild(),
   ],
 })
 export class AccountingModule {}
