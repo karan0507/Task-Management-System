@@ -9,8 +9,8 @@ import { map } from "rxjs/operators";
   providedIn: 'root'
 })
 export class HttpService {
-  // url = 'https://iycapi.dixitsir.com/'
-  url = 'http://localhost:8000/'
+  url = 'https://iycapi.dixitsir.com/'
+  // url = 'http://localhost:8000/'
   constructor(private http: HttpClient) { }
 
   public UserLoginSendOTP(data, end_point): any {
