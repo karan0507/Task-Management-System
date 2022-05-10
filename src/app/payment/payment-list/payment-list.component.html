@@ -1,13 +1,58 @@
 <section>
+    <div class="row mb-3">
+        <div  class=" col-12 d-flex">
+                <nz-select class="w-100 mx-2" (nzFocus)="globalfunction.globalMasterFilter('ZoneMaster')" [(ngModel)]="selectedFilter['zone']"
+                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone" >
+                    <nz-option *ngFor="let item of globalfunction.zoneData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                </nz-select>
+                <nz-select class="w-100 mx-2" (nzFocus)="globalfunction.globalMasterUser('Enroller')" [(ngModel)]="selectedFilter['enroller']"
+                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Enroller" >
+                    <nz-option *ngFor="let item of globalfunction.enrollerData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                </nz-select>
+                <nz-select class="w-100 mx-2"
+                    (nzFocus)="globalfunction.globalMasterFilter('LoksabhaMaster')"  [(ngModel)]="selectedFilter['loksabha']"
+                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha"
+                   >
+                    <nz-option *ngFor="let item of globalfunction.loksabhaList" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                </nz-select>
+                <nz-select class="w-100 mx-2" [(ngModel)]="selectedFilter['district']"
+                    (nzFocus)="globalfunction.globalMasterFilter('District')"
+                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select District"
+                    >
+                    <nz-option *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                </nz-select>
+                <nz-select class="w-100 mx-2" [(ngModel)]="selectedFilter['assembly']"
+                    (nzFocus)="globalfunction.globalMasterFilter('Assembly')"
+                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Assembly"
+                    >
+                    <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                </nz-select>
+                <nz-select class="w-100 mx-2" [(ngModel)]="selectedFilter['candidate']"
+                    (nzFocus)="globalfunction.globalMasterUser('Candidate')"
+                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate"
+                    >
+                    <nz-option *ngFor="let item of globalfunction.candidateData" [nzValue]="item?.id" [nzLabel]="item?.first_name + last_name">
+                    </nz-option>
+                </nz-select>
+            <!-- <nz-radio-group [(ngModel)]="currentVoucherType" (ngModelChange)="voucherTabChange()">
+                <label nz-radio-button *ngFor="let item  of vouchers" [nzValue]="item">{{item.name}}</label>
+            </nz-radio-group> -->
+        </div>
+        <!-- <div  class="col-md-3 col-12"  style="justify-content: right;">
+            <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="globalfunction.export('AccountVoucherExpense')" *ngxPermissionsOnly="['export_accounts']" > 
+                Export
+            </button>
+        </div> -->
+    </div>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-md-4 d-flex">
+            <div class="col-md-6 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input (keyup.enter)="getTableListEnroller()" [(ngModel)]="searchValue" type="text" nz-input
+                    <input (keyup.enter)="listOfEnrollVoters()" [(ngModel)]="searchValue" type="text" nz-input
                         placeholder="Search text" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button (click)="getTableListEnroller()" nz-button nzType="secondary" nzSearch>
+                    <button (click)="listOfEnrollVoters()" nz-button nzType="secondary" nzSearch>
                         <i nz-icon nzType="search"></i>
                     </button>
                 </ng-template>
@@ -16,9 +61,12 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-md-8 d-flex justify-content-end">
-                <button nz-button nz-tooltip nzTooltipTitle="Export" *ngxPermissionsOnly="['export_payment']" (click)="export()"> Export
+            <div class="col-md-6 d-flex justify-content-end">
+                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="globalfunction.export('EnrollerVoteCount')" *ngxPermissionsOnly="['export_accounts']" > 
+                    Export
                 </button>
+                <!-- <button nz-button nz-tooltip nzTooltipTitle="Export" *ngxPermissionsOnly="['export_payment']" (click)="export()"> Export
+                </button> -->
             </div>
         </div>
         <div class="totalCount">
