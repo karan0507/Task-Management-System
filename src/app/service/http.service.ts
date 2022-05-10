@@ -96,4 +96,8 @@ export class HttpService {
   public deleteAccount(id){
     return this.http.delete(this.url + 'account/delete-account/'+id)
   }
+
+  public logout(){
+    return this.http.get(this.url + 'users/auth/logout-user')
+  }
 }

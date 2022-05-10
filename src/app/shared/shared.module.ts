@@ -9,6 +9,7 @@ import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { ThemeConstantService } from './services/theme-constant.service';
 import { SearchPipe } from './pipes/search.pipe';
 import { NgxPermissionsModule } from 'ngx-permissions';
+import { NzModalModule } from 'ng-zorro-antd/modal';
 
 @NgModule({
     exports: [
@@ -26,6 +27,7 @@ import { NgxPermissionsModule } from 'ngx-permissions';
         NzIconModule,
         NzToolTipModule,
         PerfectScrollbarModule,
+        NzModalModule
         // NgxPermissionsModule.forChild(),
     ],
     declarations: [

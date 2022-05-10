@@ -7,9 +7,10 @@
 	    		<div class="col-lg-2" *ngFor="let a_data of globalStaticDataset | keyvalue">
 	    			<!-- <nz-form-label>Enroller</nz-form-label> -->
 	    			<span class="font-weight-semibold">{{a_data.key}}</span>
-	          <nz-select  class="w-100 mt-1" (nzFocus)="getGlobalFilters(a_data.key)" nzShowSearch nzAllowClear nzPlaceHolder="Search for enroller">
+	          <nz-select  class="w-100 mt-1" (nzFocus)="getGlobalFilters(a_data.key)" nzShowSearch nzAllowClear [nzPlaceHolder]="title">
 	            <nz-option *ngFor="let item of a_data.value" [nzValue]="item" [nzLabel]="item?.name"></nz-option>
 	        	</nz-select>
+				<ng-template #title>{{'Search for ' + a_data.key}}</ng-template>
 	        </div>
 
 	    	</div>
