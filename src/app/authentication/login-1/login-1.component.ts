@@ -222,8 +222,9 @@ export class Login1Component {
             //   this.router.navigate(["/dashboard/home"]);
             // }
             // if(res.data?.user_type?.name == 'Superuser'){
-            if(res.data?.user_type?.name == 'Data Operator'){
-              this.router.navigate(["/dashboard/home"]);
+            if(res.data?.user_type?.name == 'Superuser'){
+              // this.router.navigate(["/dashboard/home"]);
+              this.router.navigate(["/data-operator/home"]);
             } else if(res.data?.user_type?.name == 'Data Operator'){
               this.router.navigate(["/data-operator/home"]);
             }  else if(res.data?.user_type?.name == 'Account Manager'){

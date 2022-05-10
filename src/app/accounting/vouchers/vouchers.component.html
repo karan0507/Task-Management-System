@@ -103,7 +103,7 @@
                         <td> {{ data.expense_date}}</td>
                         <td>{{data?.remarks}}</td>
                         <td nzWidth="14rem"> <a *ngxPermissionsOnly="['edit_accounts']" nz-button  class="mr-3" [routerLink]="['edit-vouchers']" [queryParams]="{id: data?.id}">Edit</a>
-                            <button *ngxPermissionsOnly="['delete_accounts']" nz-button nz-popconfirm nzPopconfirmTitle="Are you sure you want to delete this account entry?"
+                            <button *ngxPermissionsOnly="['delete_account']" nz-button nz-popconfirm nzPopconfirmTitle="Are you sure you want to delete this account entry?"
                             nzPopconfirmPlacement="topLeft" (nzOnConfirm)="deleteAccout(data.id)">
                                 Delete
                             </button>   </td>
