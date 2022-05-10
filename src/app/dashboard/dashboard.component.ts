@@ -47,7 +47,7 @@ export class DashboardComponent implements OnInit {
         { "heading": "Best Performing Enrollers", "table_data": this.bestAssemblydata, 'icon': 'rise' },
 
     ]
-    constructor(private http:HttpService) { }
+    constructor(private http: HttpService) { }
 
     ngOnInit(): void { }
 
@@ -134,23 +134,25 @@ export class DashboardComponent implements OnInit {
 
     getGlobalFilters(type?) {
         console.log(type);
-        
-        if (type == 'Assembly' || type == 'District' || type == 'Loksabha' || type ==  'District') {
-            this.http.getGlobalMaster('Assembly').subscribe((res : any)=>{
-                if(res?.success){
+        if (type == 'Assembly' || type == 'District' || type == 'Loksabha' || type == 'District') {
+            this.http.getGlobalMaster(type).subscribe((res: any) => {
+                if (res?.success) {
                     this.globalStaticDataset[type] = res?.data
-                    console.log(this.globalStaticDataset[type].value);
-                    
+                    console.log(this.globalStaticDataset[type]);
                 }
             })
-        } else if ('Enrollers' || 'Candidates') { 
-            this.http.getGlobalUser('Enrollers').subscribe((res:any)=>{
-                if(res?.success){
+        } else if ('Enrollers' || 'Candidates') {
+            this.http.getGlobalUser(type).subscribe((res: any) => {
+                if (res?.success) {
                     this.globalStaticDataset[type] = res?.data
                     console.log(this.globalStaticDataset[type].value);
-                    
                 }
             })
         }
+    }
+
+    getArray(data){
+console.log(data);
+
     }
 }

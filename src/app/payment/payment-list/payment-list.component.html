@@ -17,7 +17,7 @@
                 </button>
             </div>
             <div class="col-md-8 d-flex justify-content-end">
-                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="export()"> Export
+                <button nz-button nz-tooltip nzTooltipTitle="Export" *ngxPermissionsOnly="['export_payment']" (click)="export()"> Export
                 </button>
             </div>
         </div>
@@ -59,7 +59,7 @@
                         <td> {{ data.commission_percentage }}%</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
                         <td>{{ data.created_at |date: 'mediumDate' }}</td>
-                        <td>{{data?.payment_recorded_at}}</td>
+                        <td>{{data?.payment_recorded_at | date: 'mediumDate'}}</td>
                         <td></td>
                     </tr>
                 </tbody>
@@ -77,7 +77,7 @@
         <!-- &#x20B9; {{cart_total}} ({{cart_Qty}} Units)  -->
         <h5 class="p-3 mb-0"> Total - &#x20B9; {{totalPayableAmount}}</h5>
         <!-- <button class="mr-4" nz-button nzType="default" nzDanger>Pay Now</button> -->
-        <button nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_call_loader['button']" [disabled]="checkedEnrollerList.length == 0" (click)="onClickShowCommissionTotal()">Pay Now</button>
+        <button *ngxPermissionsOnly="['add_payment']" nz-button nzType="primary" class="px-5 mx-4 float-right" [nzLoading]="api_call_loader['button']" [disabled]="checkedEnrollerList.length == 0" (click)="onClickShowCommissionTotal()">Pay Now</button>
     </div>
     <!-- (click)="viewCart()"  -->
 </section>

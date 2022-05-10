@@ -26,7 +26,7 @@ export class AddEnrollerComponent implements OnInit {
     this.addEnroller = this.fb.group({
       name: [null, [Validators.required, Validators.pattern("[a-zA-Z][a-zA-Z ]+")]],
       district: [null],
-      candidate: [null, [Validators.required]],
+      candidate: [null],
       assembly: [null],
       area: [null],
       commission_per_vote: [null],
