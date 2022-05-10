@@ -31,7 +31,7 @@ export const ROUTES: SideNavInterface[] = [
     title: "Data Operator Home page",
     iconType: "nzIcon",
     iconTheme: "outline",
-    icon: "",
+    icon: "fund-view",
     permission:'add_enroller_vote',
     submenu: [],
   },
