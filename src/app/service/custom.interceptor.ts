@@ -43,8 +43,8 @@ export class CustomInterceptor implements HttpInterceptor {
       takeUntil(this.onCancelPendingRequests()),
       map((event: HttpEvent<any>) => {
         if (event instanceof HttpResponse) {
-          if(event.body.result == 0){
-            this.message.error(event.body.errors[0]);
+          if(event.body.success == false){
+            this.message.error(event.body.message);
           }
         }
         return event;
@@ -57,11 +57,11 @@ export class CustomInterceptor implements HttpInterceptor {
           this.message.error("You don't have permission to access this");
         } else if (error.status == 401){
           // this.router.navigate(['/authentication/login']);
-          if(JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists'){
+          // if(JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists'){
             this.router.navigate(['/authentication/login']);
-          } else{
-            this.router.navigate(['/authentication/employee-login']);
-          }
+          // } else{
+          //   this.router.navigate(['/authentication/employee-login']);
+          // }
           this.message.error("Authorization failed, kindly login again");
         } else{
           this.message.error('Something Went Wrong');
