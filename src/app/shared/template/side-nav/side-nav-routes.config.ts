@@ -1,7 +1,7 @@
 import { SideNavInterface } from "../../interfaces/side-nav.type";
 export const ROUTES: SideNavInterface[] = [
   {
-    path: "",
+    path: "/dashboard/home",
     title: "Dashboard",
     iconType: "nzIcon",
     iconTheme: "outline",

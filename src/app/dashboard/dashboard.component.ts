@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { GlobalService } from '../service/global.service';
 import { HttpService } from '../service/http.service';
 
 @Component({
@@ -9,14 +10,21 @@ import { HttpService } from '../service/http.service';
 export class DashboardComponent implements OnInit {
     defaultTable = ['something']
     globalStaticDataset = {
-        "Enrollers": [],
-        "Candidates": [],
+        "Enroller": [],
+        "Candidate": [],
         "Zone": [],
         "Loksabha": [],
         "District": [],
         "Assembly": [],
-
     }
+
+
+    staticFiltersKeys = [{ 'model': "Enroller", 'type': 'user' }, 
+    { 'model': 'Candidate', 'type': 'user' },
+    { 'model': 'Zone', 'type': 'user' },
+    { 'model': 'Assembly', 'type': 'master' },
+    { 'model': 'Loksabha', 'type': 'master' },
+    { 'model': 'District', 'type': 'master' }]
 
     leastAssemblyData = [
         { 'name': 'Sufiyan', 'votes': 999, 'percentage': 30 },
@@ -47,14 +55,12 @@ export class DashboardComponent implements OnInit {
         { "heading": "Best Performing Enrollers", "table_data": this.bestAssemblydata, 'icon': 'rise' },
 
     ]
-    constructor(private http: HttpService) { }
+    constructor(private http: HttpService, public global : GlobalService) { }
 
     ngOnInit(): void { }
 
 
     enrollerslist: any = [{ id: 1, name: 'Sufiyan' }, { id: 2, name: 'Shubham' }, { id: 3, name: 'Karan' }];
-
-
 
     /// graph
     revenueChartFormat: string = 'revenueMonth';
@@ -84,6 +90,8 @@ export class DashboardComponent implements OnInit {
                     display: true,
                     fontColor: "black",
                     fontSize: 13,
+
+
                     padding: 10
                 }
             }],
@@ -132,27 +140,69 @@ export class DashboardComponent implements OnInit {
     }
     customersChartType = 'doughnut';
 
-    getGlobalFilters(type?) {
-        console.log(type);
-        if (type == 'Assembly' || type == 'District' || type == 'Loksabha' || type == 'District') {
-            this.http.getGlobalMaster(type).subscribe((res: any) => {
-                if (res?.success) {
-                    this.globalStaticDataset[type] = res?.data
-                    console.log(this.globalStaticDataset[type]);
-                }
+    // getGlobalFilters(type?) {
+    //     console.log(type);
+    //     if(this.globalStaticDataset[type][0]){
+    //         return
+    //     }else{
+    //         if (type == 'Assembly' || type == 'District' || type == 'Loksabha' || type == 'District') {
+    //             this.global.globalMasterFilter(type)
+    //         } else if ('Enrollers' || 'Candidates') {
+    //             this.global.globalMasterUser(type)
+    //         }
+    //     }
+       
+    // }
+
+
+
+    getGlobalFilters(type, model_name?, event?) {
+        var search_param : any
+        if (!event){
+            if(this.globalStaticDataset[type][0]){
+                return
+            }
+            search_param : null
+            
+        } else{
+            search_param = {
+                "search_param": event.target.value
+            }
+        }
+
+
+        // console.log(type);
+        // if(this.globalStaticDataset[type][0]){
+        //     return
+        // }else{
+        //     if (type == 'Assembly' || type == 'District' || type == 'Loksabha' || type == 'District') {
+        //         this.global.globalMasterFilter(type)
+        //     } else if ('Enrollers' || 'Candidates') {
+        //         this.global.globalMasterUser(type)
+        //     }
+        // }
+       
+    }
+
+
+    getStaticDataFunction(type, model_name, search_param){
+        if(model_name == "user"){
+            this.http.getGlobalUser(type, search_param).subscribe((res: any) => {
+                this.globalStaticDataset[type] = res.data
             })
-        } else if ('Enrollers' || 'Candidates') {
-            this.http.getGlobalUser(type).subscribe((res: any) => {
-                if (res?.success) {
-                    this.globalStaticDataset[type] = res?.data
-                    console.log(this.globalStaticDataset[type].value);
-                }
+        } else{
+            this.http.getGlobalMaster(type, search_param).subscribe((res: any) => {
+                this.globalStaticDataset[type] = res.data
             })
         }
     }
 
-    getArray(data){
-console.log(data);
+    getArray(data) {
+    }
 
+
+    verifyFunction(type){
+        // console.log(this.globalStaticDataset)
+        this.globalStaticDataset[type] = this.global[type]
     }
 }

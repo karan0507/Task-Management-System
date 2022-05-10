@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { ActivatedRoute } from "@angular/router";
 import { NzMessageService } from "ng-zorro-antd/message";
 import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "../../service/http.service";
@@ -11,11 +12,12 @@ import { HttpService } from "../../service/http.service";
 })
 export class HomePageComponent implements OnInit {
   addEnroller: FormGroup
-  enrollerVoterlist;
+  enrollerVoterlist : any =[];
   enrollerTableList: any = [];
   total_count: any
   globalPageSize: any;
   page = 1
+  debounce : any
   checked: boolean = false;
   indeterminate: boolean = false;
   setOfCheckedId = new Set<number>();
@@ -30,7 +32,8 @@ export class HomePageComponent implements OnInit {
     private fb: FormBuilder,
     private message: NzMessageService,
     public globalfunction: GlobalService,
-    private http: HttpService
+    private http: HttpService,
+    private ac:ActivatedRoute,
   ) { }
 
   ngOnInit(): void {
@@ -45,6 +48,13 @@ export class HomePageComponent implements OnInit {
         area: [null]
       });
    this.getAssemblyMaster()
+   this.ac.queryParams.subscribe((param : any)=>{
+    if(param['id'] && param['name']){
+      let enroller = {id : param['id'], name : param['name']}
+      this.globalfunction.enrollerData.push(enroller)
+      this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
+    }
+  })
   }
 
   getAssemblyMaster(){
@@ -144,22 +154,31 @@ export class HomePageComponent implements OnInit {
     this.searchValue = null;
     this.getTableListEnroller();
   }
-  export() { }
-
-  getMasterData(type) {
-    if (type == 'enroller') {
-      this.http.getGlobalUser('Enroller').subscribe((res: any) => {
-        if (res?.success) {
-          this.enrollerVoterlist = res?.data
-          // this.globalAssembly.push(this.addEnroller.get(''))
-        }
-      })
+ 
+  selectEnrollerMaster() {
+    if(this.addEnroller.get('enroller').value?.assembly[0]){
+      // this.globalfunction.assemblyData.unshift(this.addEnroller.get('enroller').value?.assembly[0])
+      this.globalfunction.assemblyData = []
+      this.globalfunction.assemblyData.push(this.addEnroller.get('enroller').value?.assembly[0])
+      this.addEnroller.get('assembly').patchValue(this.globalfunction.assemblyData[0])
+    }else{
+      this.globalfunction.assemblyData = []
+      this.addEnroller.get('assembly').patchValue(null)
     }
   }
 
-  selectEnrollerMaster() {
-    let data = this.addEnroller.get('enroller').value?.assembly[0]
-    this.addEnroller.get('assembly').patchValue(data?.id)
-  }
+
+  // searchStaticDataGlobalFunction(event){
+  //   clearTimeout(this.debounce);
+  //   this.debounce = setTimeout(() => {
+  //   console.log(event.target.value)
+  //   var  search_param = {
+  //     "search_param" : event.target.value,
+  //     "page": 1,
+  //     "limit": 10
+  //   }
+  //   this.globalfunction.globalMasterUser("Enroller", search_param)
+  //   }, 500);
+  // }
 
 }
