@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { NzModalService } from 'ng-zorro-antd/modal';
+import { HttpService } from 'src/app/service/http.service';
 import { ThemeConstantService } from '../../services/theme-constant.service';
 
 @Component({
@@ -13,7 +16,7 @@ export class HeaderComponent{
     isFolded : boolean;
     isExpand : boolean;
 
-    constructor( private themeService: ThemeConstantService) {}
+    constructor( private themeService: ThemeConstantService, private modal: NzModalService, private http: HttpService, private router: Router) {}
 
     ngOnInit(): void {
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
@@ -37,8 +40,27 @@ export class HeaderComponent{
     }
 
     quickViewToggle(): void {
-        this.quickViewVisible = !this.quickViewVisible;
+        // this.quickViewVisible = !this.quickViewVisible;
+        this.modal.confirm({
+            nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+            nzContent: 'You want to logout',
+            nzOkText: 'Yes, Logout',
+            nzOkType: 'primary',
+            nzOkDanger: true,
+            nzOnOk: () => this.onClickLogOut(),
+            nzCancelText: 'No',
+            nzOnCancel: () => this.modal.closeAll()
+        });
     }
+
+    onClickLogOut(){
+        this.http.logout().subscribe((res)=>{
+          this.modal.closeAll()
+          this.router.navigate(['/authentication/login']);
+          localStorage.removeItem("iyc_user_token");
+          localStorage.removeItem("iyc_user_data")
+        })
+      }
 
     notificationList = [
         {
