@@ -33,7 +33,7 @@
                               (ngSubmit)="submitForm(loginForm)">
                               <nz-form-item>
                                 <nz-form-control
-                                  [nzErrorTip]="router.url == '/authentication/employee-login' ? 'Please input your Mobile Number!' : 'Please input your Stockist ID or Mobile Number!'">
+                                  nzErrorTip="'Please input your Mobile Number!'">
                                   <nz-input-group [nzPrefix]="prefixUser">
                                     <input type="text" nz-input formControlName="mobile"
                                       placeholder="{{ router.url == '/authentication/employee-login' ? 'Enter your Mobile Number' : 'Enter Mobile Number'}}">

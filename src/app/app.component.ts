@@ -20,9 +20,9 @@ export class AppComponent {
           }
           console.log(this.permissionsService);
           console.log(permissions);
-        //   this.UserPermissionDataSubscription = this.HttpService.globalUserPermissionsData.subscribe((value) => {
-        //     value.push('')
-        //     this.permissionsService.loadPermissions(value);
-        //   });
+          this.UserPermissionDataSubscription = this.HttpService.globalUserPermissionsData.subscribe((value) => {
+            // value.push('')
+            this.permissionsService.loadPermissions(value);
+          });
         }
 }

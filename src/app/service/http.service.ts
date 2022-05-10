@@ -9,9 +9,14 @@ import { map } from "rxjs/operators";
   providedIn: 'root'
 })
 export class HttpService {
+  globalUserPermissionsData = new ReplaySubject<any>();
   url = 'https://iycapi.dixitsir.com/'
   // url = 'http://localhost:8000/'
   constructor(private http: HttpClient) { }
+
+  public setPermissionValue(data): any {
+    this.globalUserPermissionsData.next(data);
+  }
 
   public UserLoginSendOTP(data, end_point): any {
     const headers = new HttpHeaders();

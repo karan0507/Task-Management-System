@@ -32,7 +32,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "",
-    permission:'data-operator',
+    permission:'add_enroller_vote',
     submenu: [],
   },
   {
