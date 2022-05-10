@@ -16,7 +16,9 @@ export class AppComponent {
           if(localStorage.getItem('iyc_user_data')){
             var permissions = JSON.parse(localStorage.getItem('iyc_user_data')).permissions;
             console.log(permissions);
+            if(permissions){
             permissions.push('');
+            }
             this.permissionsService.loadPermissions(permissions);
           }
           console.log(this.permissionsService);
