@@ -33,6 +33,8 @@ export class AddEnrollerComponent implements OnInit {
       commission_percentage: [null],
       mobile: [null, [Validators.required, Validators.pattern('^[7-9][0-9]{9}$')]],
     })
+    console.log(this.router.url);
+    
   }
 
   getMasterListData(type) {
