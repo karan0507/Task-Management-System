@@ -44,7 +44,7 @@ export class HomePageComponent implements OnInit {
         enroller: [null, [Validators.required]],
         assembly: [null],
         // , [Validators.required]
-        vote_count: [null, [Validators.required, Validators.min(1)]],
+        vote_count: [null, [Validators.required, Validators.min(1), Validators.max(150)]],
         area: [null]
       });
 
