@@ -54,7 +54,7 @@
                 </button>
             </div>
             <div class="col-md-8 d-flex flex-wrap justify-content-end">
-                <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="global.export('EnrollerVoteCount')"> Export
+                <button *ngxPermissionsOnly="['export_accounts']" nz-button nz-tooltip nzTooltipTitle="Export" (click)="global.export('EnrollerVoteCount')"> Export
                 </button>
             </div>
         </div>
@@ -87,8 +87,8 @@
                         <td>₹ {{ data.commission }}</td>
                         <td> {{ data.commission_percentage }}%</td>
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
-                        <td>₹ {{ data.created_at }}</td>
-                        <td>{{data?.payment_recorded_at}}</td>
+                        <td>{{ data.created_at | date: 'short' }}</td>
+                        <td>{{data?.payment_recorded_at| date: 'short'}}</td>
                     </tr>
                 </tbody>
             </nz-table>

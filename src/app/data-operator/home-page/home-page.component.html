@@ -2,7 +2,7 @@
     <ng-template #title>
         <div class="d-flex justify-content-between">
             <label>Add Enrollers Vote Count</label>
-            <button nz-button nzType="primary" routerLink="add-enroller">+ Add Enroller</button>
+            <button *ngxPermissionsOnly="['add_enroller']" nz-button nzType="primary" routerLink="add-enroller">+ Add Enroller</button>
         </div>
     </ng-template>
     <nz-card [nzTitle]="title">
@@ -58,7 +58,7 @@
                     </nz-form-item>
                 </div>
                 <div class="col-md-12">
-                    <button nz-button nzType="primary" class="px-5 float-right"
+                    <button nz-button nzType="primary" class="px-5 float-right" *ngxPermissionsOnly="['add_enroller_vote']" 
                         [nzLoading]="api_call_loader['onOk']" [disabled]="addEnroller.invalid"
                         (click)="saveEnrollerData()">Submit</button>
                 </div>
@@ -72,7 +72,7 @@
     <ng-template #voteCount>
         <div class="d-flex justify-content-between">
             <label>Enrollers Voting List</label>
-            <button nz-button nz-tooltip class="py-1" nzSize="small" nzTooltipTitle="Export" (click)="export()"> Export
+            <button nz-button nz-tooltip class="py-1" nzSize="small" nzTooltipTitle="Export" *ngxPermissionsOnly="['export_enroller_vote']" (click)="export()"> Export
             </button>
         </div>
     </ng-template>

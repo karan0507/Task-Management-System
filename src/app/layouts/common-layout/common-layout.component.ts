@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { NgxPermissionsService } from 'ngx-permissions';
 import { Observable } from "rxjs";
 import { distinctUntilChanged, filter, map, startWith } from "rxjs/operators";
 import { GlobalService } from 'src/app/service/global.service';
@@ -24,7 +25,7 @@ export class CommonLayoutComponent  {
     showBreadCrumb: any;
     isSlash : boolean = false;
     constructor(private router: Router,  private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private globaldata: GlobalService, private message:NzMessageService,
-         private http: HttpService) {
+         private http: HttpService,private permissionsService: NgxPermissionsService) {
         this.router.events.pipe(
             filter(event => event instanceof NavigationEnd),
             map(() => {
@@ -103,6 +104,7 @@ export class CommonLayoutComponent  {
         }
         return newBreadcrumbs;
     }
+    UserPermissionDataSubscription : any
 
     VerifyUserFunction() {
         // var end_point = JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists' ? 'stockist/client-auth/verify-user' : 'employee/employee-auth/verify-user'
@@ -118,6 +120,17 @@ export class CommonLayoutComponent  {
             if (res.success) {
                 this.globaldata.sendUserData(res);
                 localStorage.setItem("iyc_user_data", JSON.stringify(res));
+                if(localStorage.getItem('iyc_user_data')){
+                    var permissions = JSON.parse(localStorage.getItem('iyc_user_data')).permissions;
+                    permissions.push('')
+                    this.permissionsService.loadPermissions(permissions);
+                  }
+                  console.log(this.permissionsService);
+                  console.log(permissions);
+                  this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
+                    // value.push('')
+                    this.permissionsService.loadPermissions(value);
+                  });
             }
             else {
                 // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name == 'Stockists') {

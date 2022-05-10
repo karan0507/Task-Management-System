@@ -221,7 +221,14 @@ export class Login1Component {
             //   this.globalFunction.setGlobalPermissionData("stockist_user");
             //   this.router.navigate(["/dashboard/home"]);
             // }
-            this.router.navigate(["/dashboard/home"]);
+            // if(res.data?.user_type?.name == 'Superuser'){
+            if(res.data?.user_type?.name == 'Data Operator'){
+              this.router.navigate(["/dashboard/home"]);
+            } else if(res.data?.user_type?.name == 'Data Operator'){
+              this.router.navigate(["/data-operator/home"]);
+            }  else if(res.data?.user_type?.name == 'Account Manager'){
+              this.router.navigate(["/accounts/vouchers"]);
+            }
           }, 0);
         }
       },

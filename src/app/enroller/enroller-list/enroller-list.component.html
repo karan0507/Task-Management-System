@@ -1,8 +1,8 @@
 <section>
     <div class="d-flex justify-content-end">
-        <button nz-button nzType="primary" class="px-5 mb-3 mx-3 float-right" [nzLoading]="api_call_loader['button']"
+        <button nz-button nzType="primary" class="px-5 mb-3 mx-3 float-right" [nzLoading]="api_call_loader['button']" *ngxPermissionsOnly="['add_enroller']"
             routerLink="add-enroller">+ Add Enroller</button>
-        <button nz-button nz-tooltip nzTooltipTitle="Export" (click)="globalfunction.export('Enroller')"> Export
+        <button  *ngxPermissionsOnly="['export_enroller']" nz-button nz-tooltip nzTooltipTitle="Export" (click)="globalfunction.export('Enroller')"> Export
         </button>
     </div>
     <nz-card>
