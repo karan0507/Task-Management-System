@@ -216,10 +216,10 @@ export class AddEditVouchersComponent implements OnInit {
       "YYYY-MM-DD"
     );
     data["remarks"] = this.voucherForm.get("remarks").value;
-
+    let temp = this.globalService.globalEncryptionFunction(data)
     if (type == "save") {
       this.api_calling_loader["button2"] = true;
-      this.http.addEditVoucher(data).subscribe((res: any) => {
+      this.http.addEditVoucher(temp).subscribe((res: any) => {
         if (res?.success) {
           this.api_calling_loader["button2"] = false;
           this.message.success(res?.message);
@@ -231,7 +231,7 @@ export class AddEditVouchersComponent implements OnInit {
       });
     } else {
       this.api_calling_loader["button1"] = true;
-      this.http.addEditVoucher(data).subscribe((res: any) => {
+      this.http.addEditVoucher(temp).subscribe((res: any) => {
         if (res?.success) {
           this.api_calling_loader["button1"] = false;
           this.message.success(res?.message);
@@ -256,8 +256,9 @@ export class AddEditVouchersComponent implements OnInit {
     this.api_calling_loader['button5'] = true
     let data = {}
     data['name'] = this.modalInputData
+    let temp = this.globalService.globalEncryptionFunction(data)
     if (this.isLedgerType) {
-      this.http.addExpenseLedger('ledger',data).subscribe((res:any)=>{
+      this.http.addExpenseLedger('ledger',temp).subscribe((res:any)=>{
         if(res?.success){
           this.message.success(res?.message)
           this.modalInputData = null
@@ -269,7 +270,7 @@ export class AddEditVouchersComponent implements OnInit {
         }
       })   
     } else {
-      this.http.addExpenseLedger('expense',data).subscribe((res:any)=>{
+      this.http.addExpenseLedger('expense',temp).subscribe((res:any)=>{
         if(res?.success){
           this.message.success(res?.message)
           this.modalInputData = null

@@ -12,12 +12,12 @@ import { HttpService } from "../../service/http.service";
 })
 export class HomePageComponent implements OnInit {
   addEnroller: FormGroup
-  enrollerVoterlist : any =[];
+  enrollerVoterlist: any = [];
   enrollerTableList: any = [];
   total_count: any
   globalPageSize: any;
   page = 1
-  debounce : any
+  debounce: any
   checked: boolean = false;
   indeterminate: boolean = false;
   setOfCheckedId = new Set<number>();
@@ -33,7 +33,7 @@ export class HomePageComponent implements OnInit {
     private message: NzMessageService,
     public globalfunction: GlobalService,
     private http: HttpService,
-    private ac:ActivatedRoute,
+    private ac: ActivatedRoute,
   ) { }
 
   ngOnInit(): void {
@@ -47,21 +47,13 @@ export class HomePageComponent implements OnInit {
         vote_count: [null, [Validators.required, Validators.min(1)]],
         area: [null]
       });
-   this.getAssemblyMaster()
-   this.ac.queryParams.subscribe((param : any)=>{
-    if(param['id'] && param['name']){
-      let enroller = {id : param['id'], name : param['name']}
-      this.globalfunction.enrollerData.push(enroller)
-      this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
-    }
-  })
-  }
 
-  getAssemblyMaster(){
-    let modelName = 'Assembly'
-    this.globalfunction.globalEncryptionFunction({"page": 10})
-    this.http.getGlobalMaster(modelName).subscribe((res: any) => {
-      this.globalAssembly = res?.data
+    this.ac.queryParams.subscribe((param: any) => {
+      if (param['id'] && param['name']) {
+        let enroller = { id: param['id'], name: param['name'] }
+        this.globalfunction.enrollerData.push(enroller)
+        this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
+      }
     })
   }
 
@@ -72,6 +64,7 @@ export class HomePageComponent implements OnInit {
       'page': 1,
       'limit': 5
     }
+    // let temp = this.globalfunction.globalEncryptionFunction(data)
     this.http.enrollVoterList(data).subscribe((res: any) => {
       this.enrollerTableList = res?.data;
       this.total_count = res?.total_count;
@@ -96,6 +89,7 @@ export class HomePageComponent implements OnInit {
         }
       }
     }
+    // let temp = this.globalfunction.globalEncryptionFunction(data)
     this.http.addVoterToList(data).subscribe((res: any) => {
       if (res?.success) {
         this.message.success(res?.message);
@@ -154,14 +148,14 @@ export class HomePageComponent implements OnInit {
     this.searchValue = null;
     this.getTableListEnroller();
   }
- 
+
   selectEnrollerMaster() {
-    if(this.addEnroller.get('enroller').value?.assembly[0]){
+    if (this.addEnroller.get('enroller').value?.assembly[0]) {
       // this.globalfunction.assemblyData.unshift(this.addEnroller.get('enroller').value?.assembly[0])
       this.globalfunction.assemblyData = []
       this.globalfunction.assemblyData.push(this.addEnroller.get('enroller').value?.assembly[0])
       this.addEnroller.get('assembly').patchValue(this.globalfunction.assemblyData[0])
-    }else{
+    } else {
       this.globalfunction.assemblyData = []
       this.addEnroller.get('assembly').patchValue(null)
     }

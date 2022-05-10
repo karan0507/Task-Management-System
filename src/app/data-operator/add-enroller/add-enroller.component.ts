@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalService } from 'src/app/service/global.service';
 import { HttpService } from 'src/app/service/http.service';
 
 @Component({
@@ -24,7 +25,7 @@ currenEnrollerId : any
   contoller = ['name', 'district', 'candidate', 'assembly', 'area', 'commission_per_vote', 'commission_percentage', 'mobile']
   
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
-    private ac:ActivatedRoute, private location: Location) { }
+    private ac:ActivatedRoute, private location: Location, private global : GlobalService) { }
 
   ngOnInit(): void {
     this.addEnroller = this.fb.group({
@@ -84,6 +85,9 @@ currenEnrollerId : any
 
   submitEnroller(type) {
     let data = {}
+    if(this.isEdit){
+      data['id'] = this.currenEnrollerId
+    }
     for (let i in this.contoller) {
       if (this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value) {
         data[this.contoller[i]] = (this.addEnroller.get(this.contoller[i]).value).toString()
@@ -93,6 +97,7 @@ currenEnrollerId : any
     }
     if (type == 'save') {
       this.api_calling_loader['button2'] = true
+      // data = this.global.globalEncryptionFunction(data)
       this.http.addEnroller(data).subscribe((res: any) => {
         if (res?.success) {
           this.api_calling_loader['button2'] = false

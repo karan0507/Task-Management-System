@@ -86,7 +86,7 @@ export class GlobalService {
     clearTimeout(this.debounce);
     this.debounce = setTimeout(() => {
     console.log(event.target.value)
-    var  search_param = {
+    let  search_param = {
       "search_param" : event.target.value,
       "page": 1,
       "limit": 10
@@ -101,6 +101,7 @@ export class GlobalService {
 
 
   globalMasterFilter(type, search_param?) {
+    // let temp = this.globalEncryptionFunction(search_param)
     this.http.getGlobalMaster(type, search_param).subscribe((res: any) => {
       if (res?.data) {
         if (type == 'Zone') {
@@ -118,6 +119,7 @@ export class GlobalService {
   }
 
   globalMasterUser(type,search_param?) {
+    // let temp = this.globalEncryptionFunction(search_param)
     this.http.getGlobalUser(type, search_param).subscribe((res: any) => {
       // return res?.data
      if(res?.success){
@@ -140,7 +142,10 @@ export class GlobalService {
         iv: iv
     });
     var encrypted_data = iv.concat(encrypted.ciphertext).toString(CryptoJS.enc.Base64);
-    return encrypted_data
+    var final_data = {
+      "enrypted_data": encrypted_data
+    }
+    return final_data
   }
 
 

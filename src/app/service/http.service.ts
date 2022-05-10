@@ -105,6 +105,10 @@ export class HttpService {
     return this.http.get(this.url + '', data)
   }
 
+  public editEnrollerData(id){
+    return this.http.put(this.url + 'users/edit-enroller/', id)
+  }
+
   public dashboardAPI1(){
     return this.http.get(this.url + '')
   }

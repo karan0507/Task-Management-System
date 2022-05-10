@@ -152,6 +152,7 @@ export class VouchersComponent implements OnInit {
     if (this._currLedgerType) {
       data['expense_type'] = this._currLedgerType
     }
+    // let temp = this.global.globalEncryptionFunction(data)
     this.http.vouchersList(data).subscribe((res: any) => {
       if (res?.success) {
         this.vouchersDataList = res?.data;
