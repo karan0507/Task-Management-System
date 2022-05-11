@@ -48,7 +48,7 @@ export class Login1Component {
     //   password: [null, [Validators.required]],
     // });
     this.loginForm = this.fb.group({
-        mobile: [null, [Validators.required, Validators.pattern('^[A-Z]{2}[0-9]{4}$')]],
+        mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
     });
 
     this.loginForm.controls['mobile'].valueChanges.subscribe(value => {

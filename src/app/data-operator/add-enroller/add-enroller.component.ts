@@ -36,7 +36,7 @@ currenEnrollerId : any
       area: [null],
       commission_per_vote: [null],
       commission_percentage: [null],
-      mobile: [null, [Validators.required, Validators.pattern('^[7-9][0-9]{9}$')]],
+      mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
     })
     this.ac.queryParams.subscribe((params : any)=>{
       if(params['id']){
