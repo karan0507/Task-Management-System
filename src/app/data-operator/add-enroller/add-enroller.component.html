@@ -45,7 +45,8 @@
                 <nz-form-item>
                     <nz-form-label [nzSm]="8" [nzXs]="14">Assembly</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected assembly is not valid">
-                        <nz-select class="w-100" (nzFocus)="getMasterListData('assembly')" (keyup)="global.searchStaticDataGlobalFunction('Assembly','master',$event)" nzPlaceHolder="Select assembly"
+                        <nz-select class="w-100" (nzFocus)="getMasterListData('assembly')" (keyup)="global.searchStaticDataGlobalFunction('Assembly','master',$event)" nzServerSearch (nzOnSearch)="onSearch($event)"
+                        nzPlaceHolder="Select assembly"
                             formControlName="assembly" nzMode="multiple" nzShowSearch nzAllowClear>
                             <nz-option *ngFor="let item of assembly" [nzValue]="item?.id"
                                 [nzLabel]="item?.name"></nz-option>

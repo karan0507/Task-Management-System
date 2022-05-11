@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { BehaviorSubject } from 'rxjs';
 import { GlobalService } from 'src/app/service/global.service';
 import { HttpService } from 'src/app/service/http.service';
 
@@ -20,6 +21,11 @@ export class AddEnrollerComponent implements OnInit {
     button2: false,
     button1: false
   }
+
+  searchChange$ = new BehaviorSubject('');
+  optionList: string[] = [];
+  selectedUser?: string;
+  isLoading = false;
   isEdit : boolean = false;
 currenEnrollerId : any
   contoller = ['name', 'district', 'candidate', 'assembly', 'area', 'commission_per_vote', 'commission_percentage', 'mobile']
@@ -143,4 +149,10 @@ currenEnrollerId : any
       })
     }
   }
+
+  onSearch(value: string): void {
+    this.isLoading = true;
+    this.searchChange$.next(value);
+  }
+
 }

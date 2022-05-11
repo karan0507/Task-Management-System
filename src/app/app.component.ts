@@ -18,8 +18,9 @@ export class AppComponent {
             console.log(permissions);
             if(permissions){
             permissions.push('');
-            }
             this.permissionsService.loadPermissions(permissions);
+            }
+            
           }
           console.log(this.permissionsService);
           // console.log(permissions);

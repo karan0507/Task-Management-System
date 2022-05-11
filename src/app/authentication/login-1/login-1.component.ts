@@ -2,11 +2,11 @@ import { Component } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { NzMessageService } from "ng-zorro-antd/message";
-import { NgxPermissionsService } from "ngx-permissions";
 import { timer } from "rxjs";
 import { take, map } from "rxjs/operators";
 import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "src/app/service/http.service";
+import { NgxPermissionsService } from 'ngx-permissions';
 // import * as timer from 'rxjs';
 
 @Component({
@@ -48,18 +48,18 @@ export class Login1Component {
     //   password: [null, [Validators.required]],
     // });
     this.loginForm = this.fb.group({
-        mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+        mobile: [null, [Validators.required, Validators.pattern('^[A-Z]{2}[0-9]{4}$')]],
     });
 
     this.loginForm.controls['mobile'].valueChanges.subscribe(value => {
         // console.log(value)
         let isnum = /^[A-Z]{2}/.test(value);
         if (isnum) {
-            this.loginForm.get('mobile').setValidators([Validators.required,Validators.pattern('^[6-9][0-9]{9}$')]);
+            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[A-Z]{2}[0-9]{4}$')]);
             this.loginForm.get('mobile').updateValueAndValidity({ emitEvent: false });
             this.isStockistCode = true
         } else {
-            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]);
+            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[7-9][0-9]{9}$')]);
             this.loginForm.get('mobile').updateValueAndValidity({ emitEvent: false });
             this.isStockistCode = false
         }
@@ -173,7 +173,6 @@ export class Login1Component {
     }
 }
 
-UserPermissionDataSubscription : any
   verifyOTPFunction(form) {
     if (this.otpBoxValue.length < 6) {
       this.message.error("Please enter 6 digit OTP");
@@ -225,21 +224,14 @@ UserPermissionDataSubscription : any
             //   this.router.navigate(["/dashboard/home"]);
             // }
             // if(res.data?.user_type?.name == 'Superuser'){
-              if(localStorage.getItem('iyc_user_data')){
-                var permissions = JSON.parse(localStorage.getItem('iyc_user_data')).permissions;
-                permissions.push('')
-                this.permissionsService.loadPermissions(permissions);
-              }
-              console.log(this.permissionsService);
-              console.log(permissions);
-              this.UserPermissionDataSubscription = this.HttpService.globalUserPermissionsData.subscribe((value) => {
-                // value.push('')
-                this.permissionsService.loadPermissions(value);
-              });
+
+            var permissions = res.permissions
+            permissions.push('');
+            this.permissionsService.loadPermissions(permissions);
+            
             if(res.data?.user_type?.name == 'Superuser'){
-              // this.router.navigate(["/dashboard/home"]);
-              this.router.navigate(["/data-operator/home"]);
-            } else if(res.data?.user_type?.name == 'Data Operator'){
+              this.router.navigate(["/dashboard/home"]);
+            } else if(res.data?.user_type?.name == 'Data Operator' || res.data?.user_type?.name == 'Supervisor'){
               this.router.navigate(["/data-operator/home"]);
             }  else if(res.data?.user_type?.name == 'Account Manager'){
               this.router.navigate(["/accounts/vouchers"]);
