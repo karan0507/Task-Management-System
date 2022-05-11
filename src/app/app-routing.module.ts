@@ -6,6 +6,7 @@ import { CommonLayoutComponent } from "./layouts/common-layout/common-layout.com
 
 import { FullLayout_ROUTES } from "./shared/routes/full-layout.routes";
 import { CommonLayout_ROUTES } from "./shared/routes/common-layout.routes";
+import { Error1Component } from './authentication/error-1/error-1.component';
 
 const appRoutes: Routes = [
     {
@@ -22,7 +23,11 @@ const appRoutes: Routes = [
         path: '', 
         component: FullLayoutComponent, 
         children: FullLayout_ROUTES
-    }
+    },
+    {
+        path:'**',
+        component: Error1Component
+    },
 ];
 
 @NgModule({
