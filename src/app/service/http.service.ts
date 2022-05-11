@@ -60,8 +60,8 @@ export class HttpService {
     return this.http.post(this.url + `votes/add-enroller-votes`, data);
   }
 
-  public getGlobalMaster(data) {
-    return this.http.get(this.url + `master/get-global-master/${data}`);
+  public getGlobalMaster(data, search_param?) {
+    return this.http.get(this.url + `master/get-global-master/${data}`, {params: search_param});
     // master/get-global-master/:modelname
   }
   public vouchersList(data) {
@@ -99,5 +99,33 @@ export class HttpService {
 
   public logout(){
     return this.http.get(this.url + 'users/auth/logout-user')
+  }
+
+  public getEnrollerData(data){
+    return this.http.get(this.url + 'users/get-global-user/Enroller', data)
+  }
+
+  public editEnrollerData(data){
+    return this.http.put(this.url + 'users/edit-enroller/' , data)
+  }
+
+  public dashboardAPI1(){
+    return this.http.get(this.url + '')
+  }
+
+  public dashboardAPI2(){
+    return this.http.get(this.url + '')
+  }
+
+  public dashboardAPI3(){
+    return this.http.get(this.url + '')
+  }
+  
+  public dashboardAPI4(){
+    return this.http.get(this.url + '')
+  }
+
+  public dashboardAPI5(){
+    return this.http.get(this.url + '')
   }
 }

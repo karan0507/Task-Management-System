@@ -1,8 +1,9 @@
 <section>
     <div class="d-flex justify-content-end">
-        <button nz-button nzType="primary" class="px-5 mb-3 mx-3 float-right" [nzLoading]="api_call_loader['button']" *ngxPermissionsOnly="['add_enroller']"
-            routerLink="add-enroller">+ Add Enroller</button>
-        <button  *ngxPermissionsOnly="['export_enroller']" nz-button nz-tooltip nzTooltipTitle="Export" (click)="globalfunction.export('Enroller')"> Export
+        <button nz-button nzType="primary" class="px-5 mb-3 mx-3 float-right" [nzLoading]="api_call_loader['button']"
+            *ngxPermissionsOnly="['add_enroller']" routerLink="add-enroller">+ Add Enroller</button>
+        <button *ngxPermissionsOnly="['export_enroller']" nz-button nz-tooltip nzTooltipTitle="Export"
+            (click)="globalfunction.export('Enroller')"> Export
         </button>
     </div>
     <nz-card>
@@ -23,33 +24,40 @@
                 </button>
             </div>
             <div class="col-md-8 d-flex justify-content-end">
-                <nz-select class="w-100" (nzFocus)="globalfunction.globalMasterFilter('ZoneMaster')" [(ngModel)]="currentZone"
-                    (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone" >
-                    <nz-option *ngFor="let item of globalfunction.zoneData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                <nz-select class="w-100" (nzFocus)="currentZone ? false : globalfunction.globalMasterFilter('ZoneMaster')"
+                    [(ngModel)]="currentZone"
+                    (keyup)="globalfunction.searchStaticDataGlobalFunction('ZoneMaster','master',$event)"
+                    (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone">
+                    <nz-option *ngFor="let item of globalfunction.zoneData" [nzValue]="item?.id" [nzLabel]="item?.name">
+                    </nz-option>
                 </nz-select>
-                <nz-select class="w-100 mx-2"
-                    (nzFocus)="globalfunction.globalMasterFilter('LoksabhaMaster')"  [(ngModel)]="_currLoksabha"
-                    (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha"
-                   >
-                    <nz-option *ngFor="let item of globalfunction.loksabhaList" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                <nz-select class="w-100 mx-2" (nzFocus)="_currLoksabha ? false : globalfunction.globalMasterFilter('LoksabhaMaster')"
+                    [(ngModel)]="_currLoksabha" (ngModelChange)="getTableListEnroller()" 
+                    (keyup)="globalfunction.searchStaticDataGlobalFunction('LoksabhaMaster','master',$event)"
+                     nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha">
+                    <nz-option *ngFor="let item of globalfunction.loksabhaList" [nzValue]="item?.id"
+                        [nzLabel]="item?.name"></nz-option>
                 </nz-select>
                 <nz-select class="w-100 " [(ngModel)]="_currDistrict"
-                    (nzFocus)="globalfunction.globalMasterFilter('District')"
-                    (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select District"
-                    >
-                    <nz-option *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                    (nzFocus)="_currDistrict ? false: globalfunction.globalMasterFilter('District')" (keyup)="globalfunction.searchStaticDataGlobalFunction('District','master',$event)"
+                     (ngModelChange)="getTableListEnroller()"
+                    nzShowSearch nzAllowClear nzPlaceHolder="Select District">
+                    <nz-option *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id"
+                        [nzLabel]="item?.name"></nz-option>
                 </nz-select>
-                <nz-select class="w-100 mx-2" [(ngModel)]="_currAssembly"
-                    (nzFocus)="globalfunction.globalMasterFilter('Assembly')"
-                    (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select Assembly"
-                    >
-                    <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                <nz-select class="w-100 mx-2" 
+                (nzFocus)="globalfunction.assemblyData.length >=1 ? false : globalfunction.globalMasterFilter('Assembly')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Assembly','master',$event)"
+                    (ngModelChange)="getTableListEnroller()"  [(ngModel)]="_currAssembly"
+                    nzShowSearch nzAllowClear nzPlaceHolder="Select aAssembly">
+                    <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item?.id"
+                        [nzLabel]="item?.name"></nz-option>
                 </nz-select>
                 <nz-select class="w-100 " [(ngModel)]="_currCandidate"
-                    (nzFocus)="globalfunction.globalMasterUser('Candidate')"
-                    (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate"
-                    >
-                    <nz-option *ngFor="let item of globalfunction.candidateData" [nzValue]="item?.id" [nzLabel]="item?.first_name + last_name">
+                    (nzFocus)="_currCandidate? false : globalfunction.globalMasterUser('Candidate')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Candidate','user',$event)"
+                     (ngModelChange)="getTableListEnroller()"
+                    nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate">
+                    <nz-option *ngFor="let item of globalfunction.candidateData" [nzValue]="item?.id"
+                        [nzLabel]="item?.first_name + last_name">
                     </nz-option>
                 </nz-select>
             </div>
@@ -87,8 +95,8 @@
                         <td><span nz-tooltip nzTooltipTitle="{{getAssemblyName(data?.assembly)}}">{{
                                 data?.assembly.length }}</span></td>
                         <td> ₹{{ data.commission_per_vote ? data.commission_per_vote : '0'}}</td>
-                        <td><a *ngxPermissionsOnly="['edit_enroller']" nz-button [routerLink]="['edit-enroller']" nzSize="small"
-                                [queryParams]="{id: data?.id}">Edit</a></td>
+                        <td><a *ngxPermissionsOnly="['edit_enroller']" nz-button [routerLink]="['edit-enroller']"
+                                nzSize="small" [queryParams]="{id: data?.id}">Edit</a></td>
                     </tr>
                 </tbody>
             </nz-table>

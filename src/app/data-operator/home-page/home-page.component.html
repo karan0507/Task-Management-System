@@ -6,8 +6,6 @@
         </div>
     </ng-template>
     <nz-card [nzTitle]="title">
-        <!-- <form nz-form [formGroup]="addEnroller" class="w-100"> -->
-
         <form nz-form [formGroup]="addEnroller" class="w-100">
             <div class="row">
                 <div class="col-md-6">
@@ -15,10 +13,10 @@
                         <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Select Enroller
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="The input is not valid Enroller!">
-                            <nz-select class="w-100" (nzFocus)="getMasterData('enroller')" (ngModelChange)="selectEnrollerMaster()" nzShowSearch nzAllowClear
+                            <nz-select class="w-100" (nzFocus)="globalfunction.enrollerData[0] ? false :  globalfunction.globalMasterUser('Enroller')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Enroller','user',$event)" (ngModelChange)="selectEnrollerMaster()" nzShowSearch nzAllowClear
                                 nzPlaceHolder="Select Enroler" formControlName="enroller">
-                                <nz-option *ngFor="let item of enrollerVoterlist" [nzValue]="item"
-                                    [nzLabel]="item?.name"></nz-option>
+                                <nz-option *ngFor="let item of globalfunction.enrollerData" [nzValue]="item"
+                                    [nzLabel]="item?.name + (item?.mobile ? ' ' + item?.mobile : '')"></nz-option>
                             </nz-select>
                         </nz-form-control>
                     </nz-form-item>
@@ -38,9 +36,9 @@
                         <nz-form-label [nzSm]="8" [nzXs]="24">Select Assembly
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Plz select Valid Assembly!">
-                            <nz-select class="w-100" nzShowSearch  (nzFocus)="getAssemblyMaster()"  [nzMaxTagCount]="2" nzAllowClear nzPlaceHolder="Select Assembly"
+                            <nz-select class="w-100" nzShowSearch  (nzFocus)="globalfunction.assemblyData[0] ? false : globalfunction.globalMasterFilter('Assembly')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Assembly','master',$event)" [nzMaxTagCount]="2" nzAllowClear nzPlaceHolder="Select Assembly"
                                 formControlName="assembly">
-                                <nz-option *ngFor="let item of globalAssembly" [nzValue]="item?.id"
+                                <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item"
                                     [nzLabel]="item?.name"></nz-option>
                             </nz-select>
                         </nz-form-control>
@@ -64,16 +62,16 @@
                 </div>
             </div>
         </form>
-
     </nz-card>
 </section>
 
 <section>
     <ng-template #voteCount>
         <div class="d-flex justify-content-between">
-            <label>Enrollers Voting List</label>
-            <button nz-button nz-tooltip class="py-1" nzSize="small" nzTooltipTitle="Export" *ngxPermissionsOnly="['export_enroller_vote']" (click)="export()"> Export
-            </button>
+            <label>Last 5 Enrollers Voting Done
+            </label>
+            <!-- <button nz-button nz-tooltip class="py-1" nzSize="small" nzTooltipTitle="Export" *ngxPermissionsOnly="['export_enroller_vote']" (click)="globalfunction.export('xlxs')"> Export
+            </button> -->
         </div>
     </ng-template>
     <nz-card [nzTitle]="voteCount">
@@ -116,7 +114,7 @@
             </nz-table>
         </div>
         <ng-template #botTotalCount>
-            <div *ngIf="total_count && enrollerVoterlist[0]" class="font-weight-semibold text-body-color">Total Count:
+            <div *ngIf="total_count && globalfunction.enrollerData" class="font-weight-semibold text-body-color">Total Count:
                 {{total_count}} </div>
         </ng-template>
     </nz-card>

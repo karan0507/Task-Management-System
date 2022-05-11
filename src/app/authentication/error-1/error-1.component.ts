@@ -8,14 +8,20 @@ import { Router } from '@angular/router';
 export class Error1Component {
     constructor(private router: Router){}
     onClickRedirectToAssignedRouter(){
-        const res = JSON.parse(localStorage.getItem('iyc_user_data'))
+        let res = JSON.parse(localStorage.getItem('iyc_user_data'))
         // if(!JSON.parse(localStorage.getItem('iyc_user_data')){
         //     this.router.navigate(["/authentication/login"]);
         // }
-        console.log(res);
+        console.log(res?.permissions.length == 0);
+        if(res?.permissions.length == 0){
+              localStorage.removeItem("iyc_user_data");
+              res = null;
+              // this.router.navigate(["/authentication/login"]);
+              // return;
+        }
         if(!res){
-              this.router.navigate(["/authentication/login"]);
-              return;
+          this.router.navigate(["/authentication/login"]);
+          return;
         }
         if(res.data?.user_type?.name == 'Superuser'){
           this.router.navigate(["/data-operator/home"]);

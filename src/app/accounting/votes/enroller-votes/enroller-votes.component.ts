@@ -65,6 +65,7 @@ export class EnrollerVotesComponent implements OnInit {
      if (this._currEnroller) {
       data['enroller'] = this._currEnroller
     }
+    // let temp = this.global.globalEncryptionFunction(data)
     this.api_calling_loader['listLoader'] = true;
     this.http.enrollVoterList(data).subscribe((res: any) => {
       this.enrollersDataList = res?.data;

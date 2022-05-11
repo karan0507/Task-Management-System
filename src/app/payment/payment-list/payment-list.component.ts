@@ -21,6 +21,14 @@ export class PaymentListComponent implements OnInit {
   indeterminate: boolean = false;
   setOfCheckedId = new Set<number>();
   finalPayble : any
+  selectedFilter = {
+    'enroller': null,
+    'zone': null,
+    'loksabha ': null,
+    'district': null,
+    'assembly': null,
+    'candidate': null,
+  }
   api_call_loader: any = {
     'button': false,
     'listLoader':false
@@ -57,6 +65,15 @@ export class PaymentListComponent implements OnInit {
       'size': this.globalPageSize,
       'search_parm': this.searchValue ? this.searchValue : ''
     }
+
+    const filter = this.selectedFilter;
+    for (var i in filter) {
+        if (filter[i]) {
+          data[i] =  filter[i];
+      }
+    }
+
+    // let temp = this.globalfunction.globalEncryptionFunction(data)
     this.api_call_loader['listLoader'] = true;
     this.http.enrollVoterList(data).subscribe((res: any)=>{
       this.enrollerTableList = res?.data;
@@ -141,6 +158,7 @@ onClickShowCommissionTotal(){
     'payement_votes': this.checkedEnrollerList.toString()
   }
   // return;
+  // let temp = this.globalfunction.globalEncryptionFunction(data)
   this.http.paymentOnCommission(data).subscribe((res: any)=>{
   if(res?.success){
     // message

@@ -13,7 +13,7 @@
                 <nz-form-item>
                     <nz-form-label [nzSm]="8" [nzXs]="14" nzRequired>Mobile</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Please enter valid mobile number!">
-                        <input nz-input type="text" maxlength="10" formControlName="mobile" placeHolder="Enter Mobile Number">                       
+                        <input nz-input type="text" maxlength="10" formControlName="mobile" [disabled]="isEdit" placeHolder="Enter Mobile Number">                       
                     </nz-form-control>
                 </nz-form-item>
             </div>
