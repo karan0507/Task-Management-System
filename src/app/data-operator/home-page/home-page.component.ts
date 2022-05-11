@@ -82,7 +82,7 @@ export class HomePageComponent implements OnInit {
     let data = {}
     for (var i in this.controller) {
       if (this.addEnroller.get(this.controller[i]).value) {
-        if (this.controller[i] == "enroller") {
+        if (this.controller[i] == "enroller" || this.controller[i] == 'assembly') {
           data[this.controller[i]] = this.addEnroller.get(this.controller[i]).value?.id
         } else {
           data[this.controller[i]] = this.addEnroller.get(this.controller[i]).value

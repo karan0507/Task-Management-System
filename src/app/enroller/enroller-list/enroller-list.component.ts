@@ -34,6 +34,7 @@ export class EnrollerListComponent implements OnInit {
 
   getTableListEnroller(tableFilter?) {
     this.api_call_loader['listLoader'] = true
+    this.enrollerTableList = []
     let data = {}
     if (tableFilter) {
       this.page = tableFilter.pageIndex;
@@ -45,7 +46,8 @@ export class EnrollerListComponent implements OnInit {
       data['limit'] = this.globalPageSize
     }
     if(this.searchValue){
-      data['search'] = this.searchValue
+      data['page'] = 1
+      data['search_param'] = this.searchValue
     }
      if(this.currentZone){
        data['zone'] = this.currentZone
@@ -68,6 +70,9 @@ export class EnrollerListComponent implements OnInit {
       if (res?.success) {
         this.api_call_loader['listLoader'] = false
         this.enrollerTableList = res?.data
+        this.total_count = res?.total_count
+        console.log(this.total_count);
+        
       } else {
         this.api_call_loader['listLoader'] = false
       }
@@ -83,6 +88,7 @@ export class EnrollerListComponent implements OnInit {
     this.currentZone = null
     this.searchValue = null
     this.page = 1
+    this.globalPageSize = 30
     this.getTableListEnroller()
   }
 

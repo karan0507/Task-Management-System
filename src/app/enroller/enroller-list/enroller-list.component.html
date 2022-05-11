@@ -63,7 +63,7 @@
             </div>
         </div>
         <div class="totalCount">
-            <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="true"
+            <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" (nzQueryParams)="enrollerTableList[0] ? getTableListEnroller($event) : null"
                 [nzPageSize]="globalPageSize" [nzPageIndex]="page" #columnTable
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"

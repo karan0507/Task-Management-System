@@ -6,7 +6,11 @@ import { Router } from '@angular/router';
 })
 
 export class Error1Component {
-    constructor(private router: Router){}
+    constructor(private router: Router){
+      if(!JSON.parse(localStorage.getItem('iyc_user_data'))){
+        this.router.navigate(["/authentication/login"]);
+      }
+    }
     onClickRedirectToAssignedRouter(){
         let res = JSON.parse(localStorage.getItem('iyc_user_data'))
         // if(!JSON.parse(localStorage.getItem('iyc_user_data')){
