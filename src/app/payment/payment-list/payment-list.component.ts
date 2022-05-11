@@ -73,6 +73,7 @@ export class PaymentListComponent implements OnInit {
       }
     }
 
+    // let temp = this.globalfunction.globalEncryptionFunction(data)
     this.api_call_loader['listLoader'] = true;
     this.http.enrollVoterList(data).subscribe((res: any)=>{
       this.enrollerTableList = res?.data;
@@ -157,6 +158,7 @@ onClickShowCommissionTotal(){
     'payement_votes': this.checkedEnrollerList.toString()
   }
   // return;
+  // let temp = this.globalfunction.globalEncryptionFunction(data)
   this.http.paymentOnCommission(data).subscribe((res: any)=>{
   if(res?.success){
     // message

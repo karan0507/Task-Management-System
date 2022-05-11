@@ -15,6 +15,8 @@ export class GlobalService {
   candidateData: any = []
   loksabhaList: any = []
   enrollerData : any = []
+  debounce :any
+
   constructor(public message: NzMessageService, public http: HttpService) { }
 
   public globalUserData = new ReplaySubject<any>();
@@ -74,17 +76,43 @@ export class GlobalService {
         this.message.error("No Report to download");
       }
       this.message.remove(generateloader);
+      var downloadURL = window.URL.createObjectURL(res);
+            var link = document.createElement('a');
+            link.href = downloadURL;
+            link.download = '' + '.' + '';
+            link.click();
     }, error => {
       this.message.remove(generateloader);
     })
   }
 
-
   downloadFile(type, data){
     saveAs(data, `${type}.xlsx`);
   }
-  globalMasterFilter(type) {
-    this.http.getGlobalMaster(type).subscribe((res: any) => {
+
+  searchStaticDataGlobalFunction(type,user,event){
+    console.log(this.debounce);
+    
+    clearTimeout(this.debounce);
+    this.debounce = setTimeout(() => {
+    console.log(event.target.value)
+    let  search_param = {
+      "search_param" : event.target.value,
+      "page": 1,
+      "limit": 10
+    }
+    if(user == 'user'){
+      this.globalMasterUser(type, search_param)
+    } else if(user == 'master'){
+      this.globalMasterFilter(type,search_param)
+    }   
+    }, 500);
+  }
+
+
+  globalMasterFilter(type, search_param?) {
+    // let temp = this.globalEncryptionFunction(search_param)
+    this.http.getGlobalMaster(type, search_param).subscribe((res: any) => {
       if (res?.data) {
         if (type == 'Zone') {
           this.zoneData = res?.data
@@ -99,14 +127,16 @@ export class GlobalService {
     })
   }
 
-  globalMasterUser(type) {
-    this.http.getGlobalUser(type).subscribe((res: any) => {
+  globalMasterUser(type,search_param?) {
+    // let temp = this.globalEncryptionFunction(search_param)
+    this.http.getGlobalUser(type, search_param).subscribe((res: any) => {
       // return res?.data
      if(res?.success){
       if (type == 'Candidate') { 
         this.candidateData = res?.data
       } else if (type == 'Enroller') {
         this.enrollerData = res?.data
+        console.log(this.enrollerData)
        }
      }
     })
@@ -121,7 +151,10 @@ export class GlobalService {
         iv: iv
     });
     var encrypted_data = iv.concat(encrypted.ciphertext).toString(CryptoJS.enc.Base64);
-    return encrypted_data
+    var final_data = {
+      "enrypted_data": encrypted_data
+    }
+    return final_data
   }
 
 

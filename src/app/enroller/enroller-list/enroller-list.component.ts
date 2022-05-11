@@ -31,6 +31,7 @@ export class EnrollerListComponent implements OnInit {
   ngOnInit(): void {
     this.getTableListEnroller()
   }
+
   getTableListEnroller(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
@@ -61,6 +62,8 @@ export class EnrollerListComponent implements OnInit {
      if(this._currCandidate){
       data['candidate'] = this._currCandidate
      }
+
+    // data = this.globalfunction.globalEncryptionFunction(data)
     this.http.getGlobalUser('Enroller',data).subscribe((res: any) => {
       if (res?.success) {
         this.api_call_loader['listLoader'] = false

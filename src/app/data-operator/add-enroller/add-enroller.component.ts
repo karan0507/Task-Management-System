@@ -1,8 +1,9 @@
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalService } from 'src/app/service/global.service';
 import { HttpService } from 'src/app/service/http.service';
 
 @Component({
@@ -19,8 +20,12 @@ export class AddEnrollerComponent implements OnInit {
     button2: false,
     button1: false
   }
+  isEdit : boolean = false;
+currenEnrollerId : any
   contoller = ['name', 'district', 'candidate', 'assembly', 'area', 'commission_per_vote', 'commission_percentage', 'mobile']
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router, private location : Location) { }
+  
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
+    private ac:ActivatedRoute, private location: Location, private global : GlobalService) { }
 
   ngOnInit(): void {
     this.addEnroller = this.fb.group({
@@ -33,8 +38,27 @@ export class AddEnrollerComponent implements OnInit {
       commission_percentage: [null],
       mobile: [null, [Validators.required, Validators.pattern('^[7-9][0-9]{9}$')]],
     })
-    console.log(this.router.url);
-    
+    this.ac.queryParams.subscribe((params : any)=>{
+      if(params['id']){
+        this.isEdit = true
+        this.currenEnrollerId = params['id']
+        this.getEnrollerData()
+      }
+    })
+  }
+
+  getEnrollerData(){
+    this.http.getEnrollerData(this.currenEnrollerId).subscribe((res:any)=>{
+      if(res?.success){
+        for (let i in this.contoller) {
+          if (this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value) {
+            this.addEnroller.get(this.contoller[i]).patchValue((this.addEnroller.get(this.contoller[i]).value).toString())
+          } else if (this.addEnroller.get(this.contoller[i]).value) {
+            this.addEnroller.get(this.contoller[i]).patchValue(this.addEnroller.get(this.contoller[i]).value)
+          }
+        }
+      }
+    })
   }
 
   getMasterListData(type) {
@@ -61,26 +85,36 @@ export class AddEnrollerComponent implements OnInit {
 
   submitEnroller(type) {
     let data = {}
+    if(this.isEdit){
+      data['id'] = this.currenEnrollerId
+    }
     for (let i in this.contoller) {
-      if(this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value){
+      if (this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value) {
         data[this.contoller[i]] = (this.addEnroller.get(this.contoller[i]).value).toString()
-      }else if(this.addEnroller.get(this.contoller[i]).value){
+      } else if (this.addEnroller.get(this.contoller[i]).value) {
         data[this.contoller[i]] = this.addEnroller.get(this.contoller[i]).value
       }
     }
     if (type == 'save') {
       this.api_calling_loader['button2'] = true
+      // data = this.global.globalEncryptionFunction(data)
       this.http.addEnroller(data).subscribe((res: any) => {
         if (res?.success) {
           this.api_calling_loader['button2'] = false
           this.message.success(res?.message)
-          this.location.back()
+          // this.location.back()
+          let url = this.router.url
+          if (url == '/data-operator/home/add-enroller') {
+            this.router.navigate(["/data-operator/home"], { queryParams: { id: res?.data?.id, name:res?.data?.name } })
+          } else if (url == '/enroller/add-enroller') {
+            this.router.navigateByUrl("/enroller")
+          }
           // this.router.navigateByUrl("/data-operator/home");
-        }else{
+        } else {
           this.api_calling_loader['button2'] = false
           this.message.error(res?.message)
         }
-      },error=>{
+      }, error => {
         this.api_calling_loader['button2'] = false
       })
     } else {
@@ -90,11 +124,11 @@ export class AddEnrollerComponent implements OnInit {
           this.api_calling_loader['button1'] = false
           this.message.success(res?.message)
           this.addEnroller.reset()
-        }else{
+        } else {
           this.api_calling_loader['button1'] = false
           this.message.error(res?.message)
         }
-      },error=>{
+      }, error => {
         this.api_calling_loader['button1'] = false
       })
     }
