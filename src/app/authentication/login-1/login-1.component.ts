@@ -55,11 +55,11 @@ export class Login1Component {
         // console.log(value)
         let isnum = /^[A-Z]{2}/.test(value);
         if (isnum) {
-            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[A-Z]{2}[0-9]{4}$')]);
+            this.loginForm.get('mobile').setValidators([Validators.required,Validators.pattern('^[6-9][0-9]{9}$')]);
             this.loginForm.get('mobile').updateValueAndValidity({ emitEvent: false });
             this.isStockistCode = true
         } else {
-            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[7-9][0-9]{9}$')]);
+            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]);
             this.loginForm.get('mobile').updateValueAndValidity({ emitEvent: false });
             this.isStockistCode = false
         }
