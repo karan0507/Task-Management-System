@@ -23,9 +23,9 @@ export class AddEnrollerComponent implements OnInit {
   isEdit : boolean = false;
 currenEnrollerId : any
   contoller = ['name', 'district', 'candidate', 'assembly', 'area', 'commission_per_vote', 'commission_percentage', 'mobile']
-  
+  userType : boolean;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
-    private ac:ActivatedRoute, private location: Location, private global : GlobalService) { }
+    private ac:ActivatedRoute, private location: Location, public global : GlobalService) { }
 
   ngOnInit(): void {
     this.addEnroller = this.fb.group({
@@ -45,6 +45,12 @@ currenEnrollerId : any
         this.getEnrollerData()
       }
     })
+
+    var permissions = JSON.parse(localStorage.getItem('iyc_user_data')).data?.user_type?.name;
+    if(JSON.parse(localStorage.getItem('iyc_user_data')).data?.user_type?.name == 'Data Operator'){
+      this.userType = false
+    }else{ this.userType = true}
+    console.log(permissions);
   }
 
   getEnrollerData(){
