@@ -48,8 +48,11 @@ currenEnrollerId : any
   }
 
   getEnrollerData(){
-    this.http.getEnrollerData(this.currenEnrollerId).subscribe((res:any)=>{
+    let data={ id : this.currenEnrollerId}
+    this.http.getEnrollerData(data).subscribe((res:any)=>{
       if(res?.success){
+        console.log(res);
+        
         for (let i in this.contoller) {
           if (this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value) {
             this.addEnroller.get(this.contoller[i]).patchValue((this.addEnroller.get(this.contoller[i]).value).toString())
@@ -98,7 +101,8 @@ currenEnrollerId : any
     if (type == 'save') {
       this.api_calling_loader['button2'] = true
       // data = this.global.globalEncryptionFunction(data)
-      this.http.addEnroller(data).subscribe((res: any) => {
+      let temp = this.isEdit ? this.http.editEnrollerData(data) : this.http.addEnroller(data)
+      .subscribe((res: any) => {
         if (res?.success) {
           this.api_calling_loader['button2'] = false
           this.message.success(res?.message)

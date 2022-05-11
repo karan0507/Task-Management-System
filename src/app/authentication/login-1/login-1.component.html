@@ -35,7 +35,7 @@
                                 <nz-form-control
                                   nzErrorTip="'Please input your Mobile Number!'">
                                   <nz-input-group [nzPrefix]="prefixUser">
-                                    <input type="text" nz-input formControlName="mobile"
+                                    <input type="text" nz-input formControlName="mobile" maxlength="10"
                                       placeholder="{{ router.url == '/authentication/employee-login' ? 'Enter your Mobile Number' : 'Enter Mobile Number'}}">
                                   </nz-input-group>
                                 </nz-form-control>

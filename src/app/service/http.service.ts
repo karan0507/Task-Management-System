@@ -102,11 +102,11 @@ export class HttpService {
   }
 
   public getEnrollerData(data){
-    return this.http.get(this.url + '', data)
+    return this.http.get(this.url + 'users/get-global-user/Enroller', data)
   }
 
-  public editEnrollerData(id){
-    return this.http.put(this.url + 'users/edit-enroller/', id)
+  public editEnrollerData(data){
+    return this.http.put(this.url + 'users/edit-enroller/' , data)
   }
 
   public dashboardAPI1(){
