@@ -59,7 +59,7 @@ export class Login1Component {
             this.loginForm.get('mobile').updateValueAndValidity({ emitEvent: false });
             this.isStockistCode = true
         } else {
-            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[7-9][0-9]{9}$')]);
+            this.loginForm.get('mobile').setValidators([Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]);
             this.loginForm.get('mobile').updateValueAndValidity({ emitEvent: false });
             this.isStockistCode = false
         }
