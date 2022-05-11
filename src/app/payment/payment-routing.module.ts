@@ -12,7 +12,7 @@ const routes: Routes = [
       parent:"Payment List",
       permissions: {
         only: 'view_payment',
-        redirectTo: 'authentication/error-1'
+        redirectTo: 'authentication/login'
     }
     }
   }

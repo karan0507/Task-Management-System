@@ -64,7 +64,12 @@ export class Login1Component {
             this.isStockistCode = false
         }
     });
-    this.checkUserLoggedInOrNot();
+    // if(){
+    //   this.checkUserLoggedInOrNot();
+    // }
+    if(localStorage.getItem('iyc_user_data')){
+      this.VerifyUserFunction()
+    }
   }
 
   //     submitForm(): void {
@@ -134,7 +139,7 @@ export class Login1Component {
         if (res.result) {
           this.globalFunction.sendUserData(res);
           localStorage.setItem("iyc_user_data", JSON.stringify(res.data));
-          this.checkUserLoggedInOrNot();
+          this.checkUserLoggedInOrNot(res);
         }
       },
       (err) => {
@@ -153,7 +158,7 @@ export class Login1Component {
     );
   }
 
-  checkUserLoggedInOrNot() {
+  checkUserLoggedInOrNot(res?) {
     if (localStorage.getItem('iyc_user_token')) {
           if (localStorage.getItem('iyc_user_data')) {
                 // if (JSON.parse(localStorage.getItem('biomech_user_data')).user_type.name === 'Head Office') {
@@ -167,7 +172,14 @@ export class Login1Component {
                 //       this.router.navigate(['/rbm-dashboard/home']);
                 // } else {
                       // this.globalFunction.setGlobalPermissionData('stockist_user');
-                      this.router.navigate(['/dashboard/home']);
+                      
+                      if(res.data?.user_type?.name == 'Superuser'){
+                        this.router.navigate(["/dashboard/home"]);
+                      } else if(res.data?.user_type?.name == 'Data Operator' || res.data?.user_type?.name == 'Supervisor'){
+                        this.router.navigate(["/data-operator/home"]);
+                      }  else if(res.data?.user_type?.name == 'Account Manager'){
+                        this.router.navigate(["/accounts/vouchers"]);
+                      }
                 // }
           }
     }

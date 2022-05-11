@@ -51,8 +51,9 @@ export class HomePageComponent implements OnInit {
     this.ac.queryParams.subscribe((param: any) => {
       if (param['id'] && param['name']) {
         let enroller = { id: param['id'], name: param['name'] }
-        this.globalfunction.enrollerData.push(enroller)
+        this.globalfunction.enrollerData.unshift(enroller)
         this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
+        // this. 
       }
     })
   }

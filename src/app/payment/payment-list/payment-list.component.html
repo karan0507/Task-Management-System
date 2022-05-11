@@ -1,35 +1,35 @@
 <section>
     <div class="row mb-3">
-        <div  class=" col-12 d-flex">
-                <nz-select class="w-100 mx-2" (nzFocus)="globalfunction.globalMasterFilter('ZoneMaster')" [(ngModel)]="selectedFilter['zone']"
-                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone" >
+        <div  class=" col-12 d-flex flex-wrap">
+                <nz-select class="w-md-auto mb-0 mb-md-3 mx-2" (nzFocus)="globalfunction.globalMasterFilter('ZoneMaster')" [(ngModel)]="selectedFilter['zone']"
+                    (ngModelChange)="listOfEnrollVoters()" (keyup)="globalfunction.searchStaticDataGlobalFunction('ZoneMaster','master',$event)" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone" >
                     <nz-option *ngFor="let item of globalfunction.zoneData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
                 </nz-select>
-                <nz-select class="w-100 mx-2" (nzFocus)="globalfunction.globalMasterUser('Enroller')" [(ngModel)]="selectedFilter['enroller']"
-                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Enroller" >
-                    <nz-option *ngFor="let item of globalfunction.enrollerData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                <nz-select class="mb-0 mb-md-3 mx-2" (nzFocus)="globalfunction.globalMasterUser('Enroller')" [(ngModel)]="selectedFilter['enroller']"
+                    (ngModelChange)="listOfEnrollVoters()" (keyup)="globalfunction.searchStaticDataGlobalFunction('Enroller','user',$event)" nzShowSearch nzAllowClear nzPlaceHolder="Select Enroller" >
+                    <nz-option *ngFor="let item of globalfunction.enrollerData" [nzValue]="item?.id" [nzLabel]="item?.name + ' ' + item?.mobile"></nz-option>
                 </nz-select>
-                <nz-select class="w-100 mx-2"
+                <nz-select class="mb-0 mb-md-3 mx-2"
                     (nzFocus)="globalfunction.globalMasterFilter('LoksabhaMaster')"  [(ngModel)]="selectedFilter['loksabha']"
-                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha"
+                    (ngModelChange)="listOfEnrollVoters()" (keyup)="globalfunction.searchStaticDataGlobalFunction('LoksabhaMaster','master',$event)" nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha"
                    >
                     <nz-option *ngFor="let item of globalfunction.loksabhaList" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
                 </nz-select>
-                <nz-select class="w-100 mx-2" [(ngModel)]="selectedFilter['district']"
+                <nz-select class="mx-2" [(ngModel)]="selectedFilter['district']"
                     (nzFocus)="globalfunction.globalMasterFilter('District')"
-                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select District"
+                    (ngModelChange)="listOfEnrollVoters()" (keyup)="globalfunction.searchStaticDataGlobalFunction('District','master',$event)" nzShowSearch nzAllowClear nzPlaceHolder="Select District"
                     >
                     <nz-option *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
                 </nz-select>
-                <nz-select class="w-100 mx-2" [(ngModel)]="selectedFilter['assembly']"
+                <nz-select class="mt-md-0 mt-3 mx-2" [(ngModel)]="selectedFilter['assembly']"
                     (nzFocus)="globalfunction.globalMasterFilter('Assembly')"
-                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Assembly"
+                    (ngModelChange)="listOfEnrollVoters()" (keyup)="globalfunction.searchStaticDataGlobalFunction('Assembly','master',$event)" nzShowSearch nzAllowClear nzPlaceHolder="Select Assembly"
                     >
                     <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
                 </nz-select>
-                <nz-select class="w-100 mx-2" [(ngModel)]="selectedFilter['candidate']"
+                <nz-select class="mt-md-0 mt-3 mx-2" [(ngModel)]="selectedFilter['candidate']"
                     (nzFocus)="globalfunction.globalMasterUser('Candidate')"
-                    (ngModelChange)="listOfEnrollVoters()" nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate"
+                    (ngModelChange)="listOfEnrollVoters()" (keyup)="globalfunction.searchStaticDataGlobalFunction('Candidate','master',$event)" nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate"
                     >
                     <nz-option *ngFor="let item of globalfunction.candidateData" [nzValue]="item?.id" [nzLabel]="item?.first_name + last_name">
                     </nz-option>
@@ -70,11 +70,11 @@
             </div>
         </div>
         <div class="totalCount">
-            <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="true"
+            <nz-table [nzData]="enrollerTableList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" (nzQueryParams)="listOfEnrollVoters($event)"
                 [nzPageSize]="globalPageSize" [nzPageIndex]="page" #columnTable
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
-                [nzScroll]="{ x: (globalfunction.getDeviceType() == 'mobile' ? '1100px' : '')}">
+                [nzScroll]="{ x: (globalfunction.getDeviceType() == 'mobile' ? '1100px' : '1040')}">
                 <thead>
                     <tr>
                         <th nzWidth="3rem" [nzChecked]=" enrollerTableList[0] ? checked : false"
@@ -87,7 +87,7 @@
                         <th>Votes Count</th>
                         <th>Area</th>
                         <th>Commission</th>
-                        <th>Commission Percentage</th>
+                        <!-- <th>Commission Percentage</th> -->
                         <th>Credit At</th>
                         <th>Payment At</th>
                         <th>Action</th>
@@ -104,7 +104,7 @@
                         <td>{{ data.vote_count }}</td>
                         <td>{{ data.area }}</td>
                         <td>₹ {{ data.commission }}</td>
-                        <td> {{ data.commission_percentage }}%</td>
+                        <!-- <td> {{ data.commission_percentage }}%</td> -->
                         <!-- <td>₹ {{ data.closing_credit_balance }}</td> -->
                         <td>{{ data.created_at |date: 'mediumDate' }}</td>
                         <td>{{data?.payment_recorded_at | date: 'mediumDate'}}</td>

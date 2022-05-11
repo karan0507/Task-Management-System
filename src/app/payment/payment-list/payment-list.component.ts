@@ -61,8 +61,8 @@ export class PaymentListComponent implements OnInit {
     }
     let data = {
       'is_payment_recorded': false,
-      'page': this.page,
-      'size': this.globalPageSize,
+      'page': 1,
+      'limit': this.globalPageSize,
       'search_parm': this.searchValue ? this.searchValue : ''
     }
 
@@ -143,8 +143,17 @@ updateCheckedSet(id: number, checked: boolean): void {
 }
 
 resetFilter() {
+  this.selectedFilter = {
+    'enroller': null,
+    'zone': null,
+    'loksabha ': null,
+    'district': null,
+    'assembly': null,
+    'candidate': null,
+  }
   this.searchValue = '';
   this.page = 1;
+
   this.listOfEnrollVoters();
 }
 

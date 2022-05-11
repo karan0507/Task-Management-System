@@ -62,11 +62,11 @@
                                 <p *ngIf="!isStockistCode">Type the 6-digit verification code sent on your registered Mobile No <br
                                   *ngIf="globalFunction.getDeviceType() == 'mobile' ? true : false"> {{formatedMobileString}} </p>
                     
-                            <div class="otp_container mt-4">
+                            <div class="otp_container my-3">
                               <ng-otp-input (onInputChange)="onInputChange($event)"
                                 [config]="{length : 6, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
                             </div>
-                            <button nz-button class="login-form-button font-size-16 font-weight-semibold mt-5"
+                            <button nz-button class="login-form-button font-size-16 font-weight-semibold mt-3"
                               [nzLoading]="_apiCallLoader['verifyOTP']" (click)="verifyOTPFunction(loginForm)" [nzType]="'primary'"
                               nzBlock nzSize="large">Verify</button>
                     

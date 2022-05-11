@@ -114,14 +114,20 @@ export class GlobalService {
     // let temp = this.globalEncryptionFunction(search_param)
     this.http.getGlobalMaster(type, search_param).subscribe((res: any) => {
       if (res?.data) {
-        if (type == 'Zone') {
+        console.log(type);
+        
+        if (type == 'ZoneMaster') {
           this.zoneData = res?.data
+          console.log(this.zoneData);
+          
         } else if (type == 'District') {
           this.districtData = res?.data
-        } else if ('Assmebly') {
+        } else if (type == 'Assmebly') {
           this.assemblyData = res?.data
-        } else if ('Loksabha') {
+        } else if (type == 'LoksabhaMaster') {          
           this.loksabhaList = res?.data
+          console.log(this.loksabhaList);
+
         }
       }
     })

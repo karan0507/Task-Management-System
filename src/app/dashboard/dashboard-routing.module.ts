@@ -13,7 +13,7 @@ const routes: Routes = [
             headerDisplay: "none",
             permissions: {
                 only: 'view_dashboard',
-                redirectTo: 'authentication/error-1'
+                redirectTo: 'authentication/login'
             }
         }
     }

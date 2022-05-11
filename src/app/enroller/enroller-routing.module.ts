@@ -13,7 +13,7 @@ const routes: Routes = [
       parent: "Enroller List",
       permissions: {
         only: 'view_enroller',
-        redirectTo: 'authentication/error-1'
+        redirectTo: 'authentication/login'
     }
     },
   },
@@ -30,7 +30,7 @@ const routes: Routes = [
           custom_url:'/enroller/add-enroller',
           permissions: {
             only: 'add_enroller',
-            redirectTo: 'authentication/error-1'
+            redirectTo: 'authentication/login'
         }
         },
       },
@@ -44,7 +44,7 @@ const routes: Routes = [
           custom_url:'/enroller/edit-enroller',
           permissions: {
             only: 'edit_enroller',
-            redirectTo: 'authentication/error-1'
+            redirectTo: 'authentication/login'
         }
         },
       },
