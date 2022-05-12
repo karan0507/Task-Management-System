@@ -8,7 +8,7 @@
     </div>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-md-4 d-flex">
+            <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input (keyup.enter)="getTableListEnroller()" [(ngModel)]="searchValue" type="text" nz-input
                         placeholder="Search text" />
@@ -23,7 +23,8 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-md-8 d-flex justify-content-end">
+            <div class="col-md-8 mb-3"></div>
+            <div class="col-md-12 d-flex justify-content-end">
                 <nz-select class="w-100" (nzFocus)="currentZone ? false : globalfunction.globalMasterFilter('ZoneMaster')"
                 [(ngModel)]="currentZone"
                 (keyup)="globalfunction.searchStaticDataGlobalFunction('ZoneMaster','master',$event)"
@@ -48,7 +49,7 @@
             <nz-select class="w-100 mx-2" 
             (nzFocus)="globalfunction.assemblyData.length >=1 ? false : globalfunction.globalMasterFilter('Assembly')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Assembly','master',$event)"
                 (ngModelChange)="getTableListEnroller()"  [(ngModel)]="_currAssembly"
-                nzShowSearch nzAllowClear nzPlaceHolder="Select aAssembly">
+                nzShowSearch nzAllowClear nzPlaceHolder="Select Assembly">
                 <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item?.id"
                     [nzLabel]="item?.name"></nz-option>
             </nz-select>
