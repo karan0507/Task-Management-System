@@ -21,6 +21,7 @@ import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { AddEnrollerComponent } from './add-enroller/add-enroller.component';
 import { NgxPermissionsModule } from 'ngx-permissions';
+import { NgOtpInputModule } from 'ng-otp-input';
 // import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
@@ -43,7 +44,8 @@ import { NgxPermissionsModule } from 'ngx-permissions';
     FormsModule,
     ReactiveFormsModule,
     NzFormModule,
-    NzSelectModule,    
+    NzSelectModule,
+    NgOtpInputModule,    
     NgxPermissionsModule.forChild(),
   ],
   exports:[AddEnrollerComponent]

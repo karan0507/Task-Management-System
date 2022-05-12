@@ -4,6 +4,8 @@ import { ActivatedRoute } from "@angular/router";
 import { NzMessageService } from "ng-zorro-antd/message";
 import { GlobalService } from "src/app/service/global.service";
 import { HttpService } from "../../service/http.service";
+import { timer } from "rxjs";
+import { take, map } from "rxjs/operators";
 
 @Component({
   selector: "app-home-page",
@@ -23,11 +25,16 @@ export class HomePageComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   api_call_loader: any = {
     'onOk': false,
-    'listLoader': false
+    'listLoader': false,
+    'verifyOTP': false
   }
   searchValue: any;
   globalAssembly: any;
   controller = ['enroller', 'assembly', 'vote_count', 'area']
+  otpBoxValue: any;
+  count_value = 60;
+  realCountertimer: any;
+
   constructor(
     private fb: FormBuilder,
     private message: NzMessageService,
@@ -163,17 +170,35 @@ export class HomePageComponent implements OnInit {
   }
 
 
-  // searchStaticDataGlobalFunction(event){
-  //   clearTimeout(this.debounce);
-  //   this.debounce = setTimeout(() => {
-  //   console.log(event.target.value)
-  //   var  search_param = {
-  //     "search_param" : event.target.value,
-  //     "page": 1,
-  //     "limit": 10
-  //   }
-  //   this.globalfunction.globalMasterUser("Enroller", search_param)
-  //   }, 500);
-  // }
+  onInputChange(event) {
+    this.otpBoxValue = event;
+  }
+
+  getEnrollerOtp() {
+    let data = { }
+    data['mobile'] = this.addEnroller.get('enroller').value?.mobile
+    this.http.getOtpForEnroller(data).subscribe((res : any)=>{
+      if(res?.success){
+        this.setTimerFromStart();
+        this.message.success(res?.message)
+      }
+    })
+  }
+
+  verifyOTPFunction(event) {
+
+  }
+
+  setTimerFromStart() {
+    this.count_value = 60;
+    timer(0, 1000)
+      .pipe(
+        take(this.count_value),
+        map(() => --this.count_value)
+      )
+      .subscribe((value) => {
+        this.realCountertimer = value;
+      });
+  }
 
 }

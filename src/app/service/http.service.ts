@@ -109,6 +109,14 @@ export class HttpService {
     return this.http.put(this.url + 'users/edit-enroller/' , data)
   }
 
+  public getOtpForEnroller(data){
+    return this.http.post(this.url + 'users/iyc/send-otp', data)
+  }
+
+  public verifyOtpForEnroller(data){
+    return this.http.post(this.url + 'users/iyc/verify-otp', data)
+  }
+
   public dashboardAPI1(){
     return this.http.get(this.url + '')
   }

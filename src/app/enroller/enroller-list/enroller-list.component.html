@@ -23,43 +23,44 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-md-8 d-flex flex-wrap justify-content-end">
-                <nz-select class="" (nzFocus)="currentZone ? false : globalfunction.globalMasterFilter('ZoneMaster')"
-                    [(ngModel)]="currentZone"
-                    (keyup)="globalfunction.searchStaticDataGlobalFunction('ZoneMaster','master',$event)"
-                    (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone">
-                    <nz-option *ngFor="let item of globalfunction.zoneData" [nzValue]="item?.id" [nzLabel]="item?.name">
-                    </nz-option>
-                </nz-select>
-                <nz-select class=" mx-2" (nzFocus)="_currLoksabha ? false : globalfunction.globalMasterFilter('LoksabhaMaster')"
-                    [(ngModel)]="_currLoksabha" (ngModelChange)="getTableListEnroller()" 
-                    (keyup)="globalfunction.searchStaticDataGlobalFunction('LoksabhaMaster','master',$event)"
-                     nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha">
-                    <nz-option *ngFor="let item of globalfunction.loksabhaList" [nzValue]="item?.id"
-                        [nzLabel]="item?.name"></nz-option>
-                </nz-select>
-                <nz-select class=" " [(ngModel)]="_currDistrict"
-                    (nzFocus)="_currDistrict ? false: globalfunction.globalMasterFilter('District')" (keyup)="globalfunction.searchStaticDataGlobalFunction('District','master',$event)"
-                     (ngModelChange)="getTableListEnroller()"
-                    nzShowSearch nzAllowClear nzPlaceHolder="Select District">
-                    <nz-option *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id"
-                        [nzLabel]="item?.name"></nz-option>
-                </nz-select>
-                <nz-select class="mt-3 mx-2" 
-                (nzFocus)="globalfunction.assemblyData.length >=1 ? false : globalfunction.globalMasterFilter('Assembly')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Assembly','master',$event)"
-                    (ngModelChange)="getTableListEnroller()"  [(ngModel)]="_currAssembly"
-                    nzShowSearch nzAllowClear nzPlaceHolder="Select aAssembly">
-                    <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item?.id"
-                        [nzLabel]="item?.name"></nz-option>
-                </nz-select>
-                <nz-select class="mt-3" [(ngModel)]="_currCandidate"
-                    (nzFocus)="_currCandidate? false : globalfunction.globalMasterUser('Candidate')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Candidate','user',$event)"
-                     (ngModelChange)="getTableListEnroller()"
-                    nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate">
-                    <nz-option *ngFor="let item of globalfunction.candidateData" [nzValue]="item?.id"
-                        [nzLabel]="item?.first_name + last_name">
-                    </nz-option>
-                </nz-select>
+            <div class="col-md-8 d-flex justify-content-end">
+                <nz-select class="w-100" (nzFocus)="currentZone ? false : globalfunction.globalMasterFilter('ZoneMaster')"
+                [(ngModel)]="currentZone"
+                (keyup)="globalfunction.searchStaticDataGlobalFunction('ZoneMaster','master',$event)"
+                (ngModelChange)="getTableListEnroller()" nzShowSearch nzAllowClear nzPlaceHolder="Select Zone">
+                <nz-option *ngFor="let item of globalfunction.zoneData" [nzValue]="item?.id" [nzLabel]="item?.name">
+                </nz-option>
+            </nz-select>
+            <nz-select class="w-100 mx-2" (nzFocus)="_currLoksabha ? false : globalfunction.globalMasterFilter('LoksabhaMaster')"
+                [(ngModel)]="_currLoksabha" (ngModelChange)="getTableListEnroller()" 
+                (keyup)="globalfunction.searchStaticDataGlobalFunction('LoksabhaMaster','master',$event)"
+                 nzShowSearch nzAllowClear nzPlaceHolder="Select Loksabha">
+                <nz-option *ngFor="let item of globalfunction.loksabhaList" [nzValue]="item?.id"
+                    [nzLabel]="item?.name"></nz-option>
+            </nz-select>
+            <nz-select class="w-100 " [(ngModel)]="_currDistrict"
+                (nzFocus)="_currDistrict ? false: globalfunction.globalMasterFilter('District')" (keyup)="globalfunction.searchStaticDataGlobalFunction('District','master',$event)"
+                 (ngModelChange)="getTableListEnroller()"
+                nzShowSearch nzAllowClear nzPlaceHolder="Select District">
+                <nz-option *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id"
+                    [nzLabel]="item?.name"></nz-option>
+            </nz-select>
+            <nz-select class="w-100 mx-2" 
+            (nzFocus)="globalfunction.assemblyData.length >=1 ? false : globalfunction.globalMasterFilter('Assembly')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Assembly','master',$event)"
+                (ngModelChange)="getTableListEnroller()"  [(ngModel)]="_currAssembly"
+                nzShowSearch nzAllowClear nzPlaceHolder="Select aAssembly">
+                <nz-option *ngFor="let item of globalfunction.assemblyData" [nzValue]="item?.id"
+                    [nzLabel]="item?.name"></nz-option>
+            </nz-select>
+            <nz-select class="w-100 " [(ngModel)]="_currCandidate"
+                (nzFocus)="_currCandidate? false : globalfunction.globalMasterUser('Candidate')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Candidate','user',$event)"
+                 (ngModelChange)="getTableListEnroller()"
+                nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate">
+                <nz-option *ngFor="let item of globalfunction.candidateData" [nzValue]="item?.id"
+                    [nzLabel]="item?.first_name + last_name">
+                </nz-option>
+            </nz-select>
+
             </div>
         </div>
         <div class="totalCount">
