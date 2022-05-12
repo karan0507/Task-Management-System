@@ -39,7 +39,6 @@ export class AddEditVouchersComponent implements OnInit {
   ) {
     this.ac_route.queryParams.subscribe((params) => {
       if (params.id) {
-        console.log(params);
         this.voucher_id = params.id;
         this.isEdit = true;
         this.getEnrollerData();
@@ -72,7 +71,7 @@ export class AddEditVouchersComponent implements OnInit {
 
         for (var i in key_set) {
 
-          console.log(this.currentEnrollerData[key_set[i].toLowerCase()]?.id)
+          // console.log(this.currentEnrollerData[key_set[i].toLowerCase()]?.id)
           if (i == "HO") {
             this.voucherForm.get("voucherType").patchValue(i);
             return

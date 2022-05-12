@@ -104,11 +104,9 @@ refreshCheckedStatus(): void {
   const listOfEnabledData = this.enrollerTableList.filter(({ disabled }) => !disabled);
   this.checked = listOfEnabledData.every(({ id }) => this.setOfCheckedId.has(id));
   this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
-  console.log(this.indeterminate);
 }
 
 onItemChecked(id: number, checked: boolean): void {
-  console.log(id, this.setOfCheckedId);
   this.updateCheckedSet(id, checked);
   this.refreshCheckedStatus();
 }
@@ -121,7 +119,6 @@ onAllChecked(checked: boolean): void {
 }
 
 updateCheckedSet(id: number, checked: boolean): void {
-  console.log(id);
   if (checked) {
         this.setOfCheckedId.add(id);
   } else {
@@ -129,7 +126,6 @@ updateCheckedSet(id: number, checked: boolean): void {
   } 
   this.totalPayableAmount = 0;
   this.setOfCheckedId.forEach((ele)=>{
-    console.log(ele);
     this.enrollerTableList.forEach(element => {
       if(element.id == ele){
         // storeData.push(element);
@@ -160,7 +156,6 @@ resetFilter() {
 totalPayableAmount: number = 0;
 
 onClickShowCommissionTotal(){
-  console.log(this.setOfCheckedId);
   // alert('Before selection');
   // alert('After selection');
   let data = {

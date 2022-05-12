@@ -16,7 +16,7 @@ export class Error1Component {
         // if(!JSON.parse(localStorage.getItem('iyc_user_data')){
         //     this.router.navigate(["/authentication/login"]);
         // }
-        console.log(res?.permissions.length == 0);
+        // console.log(res?.permissions.length == 0);
         if(res?.permissions.length == 0){
               localStorage.removeItem("iyc_user_data");
               res = null;

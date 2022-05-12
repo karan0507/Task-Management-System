@@ -71,7 +71,7 @@ export class EnrollerListComponent implements OnInit {
         this.api_call_loader['listLoader'] = false
         this.enrollerTableList = res?.data
         this.total_count = res?.total_count
-        console.log(this.total_count);
+        // console.log(this.total_count);
         
       } else {
         this.api_call_loader['listLoader'] = false
@@ -104,11 +104,11 @@ export class EnrollerListComponent implements OnInit {
     const listOfEnabledData = this.enrollerTableList.filter(({ disabled }) => !disabled);
     this.checked = listOfEnabledData.every(({ id }) => this.setOfCheckedId.has(id));
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
-    console.log(this.indeterminate);
+    // console.log(this.indeterminate);
   }
 
   onItemChecked(id: number, checked: boolean): void {
-    console.log(id, this.setOfCheckedId);
+    // console.log(id, this.setOfCheckedId);
     this.updateCheckedSet(id, checked);
     this.refreshCheckedStatus();
   }

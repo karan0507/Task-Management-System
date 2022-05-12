@@ -24,7 +24,7 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3"></div>
-            <div class="col-md-12 d-flex justify-content-end">
+            <div class="col-md-12 d-flex mb -3 justify-content-end">
                 <nz-select class="w-100" (nzFocus)="currentZone ? false : globalfunction.globalMasterFilter('ZoneMaster')"
                 [(ngModel)]="currentZone"
                 (keyup)="globalfunction.searchStaticDataGlobalFunction('ZoneMaster','master',$event)"
@@ -58,7 +58,7 @@
                  (ngModelChange)="getTableListEnroller()"
                 nzShowSearch nzAllowClear nzPlaceHolder="Select Candidate">
                 <nz-option *ngFor="let item of globalfunction.candidateData" [nzValue]="item?.id"
-                    [nzLabel]="item?.first_name + last_name">
+                    [nzLabel]="item?.first_name + ' ' + item?.last_name">
                 </nz-option>
             </nz-select>
 
@@ -79,7 +79,7 @@
                         <th>Sr. No</th>
                         <th>Enroller Name</th>
                         <th>Mobile</th>
-                        <th>Age</th>
+                        <!-- <th>Age</th> -->
                         <th>Assembly</th>
                         <th>Commission Per Vote</th>
                         <th>Action</th>
@@ -93,7 +93,7 @@
                         <td *ngIf="page > 1">{{ (page - 1) * size + (i + 1) }}</td>
                         <td> {{ data?.name }} </td>
                         <td>{{data?.mobile}}</td>
-                        <td>{{data?.age}}</td>
+                        <!-- <td>{{data?.age}}</td> -->
                         <td><span nz-tooltip nzTooltipTitle="{{getAssemblyName(data?.assembly)}}">{{
                                 data?.assembly.length }}</span></td>
                         <td> ₹{{ data.commission_per_vote ? data.commission_per_vote : '0'}}</td>

@@ -125,8 +125,8 @@ export class CommonLayoutComponent  {
                     permissions.push('')
                     this.permissionsService.loadPermissions(permissions);
                   }
-                  console.log(this.permissionsService);
-                  console.log(permissions);
+                //   console.log(this.permissionsService);
+                //   console.log(permissions);
                   this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
                     // value.push('')
                     this.permissionsService.loadPermissions(value);

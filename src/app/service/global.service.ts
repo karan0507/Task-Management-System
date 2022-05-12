@@ -91,11 +91,8 @@ export class GlobalService {
   }
 
   searchStaticDataGlobalFunction(type,user,event){
-    console.log(this.debounce);
-    
     clearTimeout(this.debounce);
     this.debounce = setTimeout(() => {
-    console.log(event.target.value)
     let  search_param = {
       "search_param" : event.target.value,
       "page": 1,
@@ -114,19 +111,14 @@ export class GlobalService {
     // let temp = this.globalEncryptionFunction(search_param)
     this.http.getGlobalMaster(type, search_param).subscribe((res: any) => {
       if (res?.data) {
-        console.log(type);
-        
         if (type == 'ZoneMaster') {
-          this.zoneData = res?.data
-          console.log(this.zoneData);
-          
+          this.zoneData = res?.data          
         } else if (type == 'District') {
           this.districtData = res?.data
         } else if (type == 'Assmebly') {
           this.assemblyData = res?.data
         } else if (type == 'LoksabhaMaster') {          
           this.loksabhaList = res?.data
-          console.log(this.loksabhaList);
 
         }
       }
@@ -142,7 +134,6 @@ export class GlobalService {
         this.candidateData = res?.data
       } else if (type == 'Enroller') {
         this.enrollerData = res?.data
-        console.log(this.enrollerData)
        }
      }
     })

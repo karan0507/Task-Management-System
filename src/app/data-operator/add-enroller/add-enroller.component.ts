@@ -56,15 +56,13 @@ currenEnrollerId : any
     if(JSON.parse(localStorage.getItem('iyc_user_data')).data?.user_type?.name == 'Data Operator'){
       this.userType = false
     }else{ this.userType = true}
-    console.log(permissions);
+    // console.log(permissions);
   }
 
   getEnrollerData(){
     let data={ id : this.currenEnrollerId}
     this.http.getEnrollerData(data).subscribe((res:any)=>{
       if(res?.success){
-        console.log(res);
-        
         for (let i in this.contoller) {
           if (this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value) {
             this.addEnroller.get(this.contoller[i]).patchValue((this.addEnroller.get(this.contoller[i]).value).toString())
