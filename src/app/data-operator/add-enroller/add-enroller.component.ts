@@ -121,6 +121,7 @@ currenEnrollerId : any
           if (url == '/data-operator/home/add-enroller') {
             this.router.navigate(["/data-operator/home"], { queryParams: { id: res?.data?.id, name:res?.data?.name } })
           } else if (url == '/enroller/add-enroller') {
+            this.message.error(res?.message)
             this.router.navigateByUrl("/enroller")
           }
           // this.router.navigateByUrl("/data-operator/home");

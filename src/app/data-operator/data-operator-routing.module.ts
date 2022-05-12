@@ -25,6 +25,7 @@ const routes: Routes = [
         data:{
           title:"Home Page",
           parent:"Data Operator",
+          custom_url:'/data-operator/home',
           permissions: {
             only: 'add_enroller_vote',
             redirectTo: 'authentication/login'
@@ -69,6 +70,9 @@ const routes: Routes = [
     children:[
       {
         path:'home',
+        data:{
+          custom_url:'/data-operator/home'
+        },
         children:[
           {
             path:'add-enroller',
