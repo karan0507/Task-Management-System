@@ -10,8 +10,22 @@ import { map } from "rxjs/operators";
 })
 export class HttpService {
   globalUserPermissionsData = new ReplaySubject<any>();
-  url = 'https://iycapi.dixitsir.com/'
+  // https://api.chatiyc.com/admin
+  // url = 'https://iycapi.dixitsir.com/'
   // url = 'http://localhost:8000/'
+
+  url = this.valueFunction()
+
+      valueFunction(){
+      var dynamic_url;
+
+      if (location.origin == 'https://apifront.chatiyc.com') {
+            dynamic_url = 'https://api.chatiyc.com/admin/'
+      } else if(location.origin == 'http://iycfront.dixitsir.com'){
+            dynamic_url = 'https://iycapi.dixitsir.com/'
+      }
+      return dynamic_url
+      }
   constructor(private http: HttpClient) { }
 
   public setPermissionValue(data): any {
