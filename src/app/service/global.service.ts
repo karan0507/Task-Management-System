@@ -90,11 +90,11 @@ export class GlobalService {
     saveAs(data, `${type}.xlsx`);
   }
 
-  searchStaticDataGlobalFunction(type,user,event){
+  searchStaticDataGlobalFunction(type,user,event, isEvent?){
     clearTimeout(this.debounce);
     this.debounce = setTimeout(() => {
     let  search_param = {
-      "search_param" : event.target.value,
+      "search_param" : (isEvent == 'string' ? event : event.target.value),
       "page": 1,
       "limit": 10
     }

@@ -117,7 +117,9 @@ export class HttpService {
   }
 
   public getEnrollerData(data){
-    return this.http.get(this.url + 'users/get-global-user/Enroller', data)
+    console.log(data);
+    
+    return this.http.get(this.url + 'users/get-global-user/Enroller', {params:data})
   }
 
   public editEnrollerData(data){

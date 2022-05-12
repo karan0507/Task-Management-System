@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { NgxPermissionsGuard } from 'ngx-permissions';
+import { AddEditOperatorComponent } from './add-edit-operator/add-edit-operator.component';
 import { AddEnrollerComponent } from './add-enroller/add-enroller.component';
 import { DataOperatorListComponent } from './data-operator-list/data-operator-list.component';
 import { HomePageComponent } from './home-page/home-page.component';
@@ -31,7 +32,34 @@ const routes: Routes = [
         },
       }
     ]
-  },{
+  },
+  
+  {
+    path:'',
+    children:[
+      {
+        path:'home029302931201',
+        canActivate: [NgxPermissionsGuard],
+        component:AddEditOperatorComponent,
+        data:{
+          title:"Home Page",
+          parent:"Data Operator",
+          permissions: {
+            only: 'add_enroller_vote',
+            redirectTo: 'authentication/login'
+        }
+        },
+      }
+    ]
+  }
+  ,
+  
+  
+  
+  
+  
+  
+  {
     path:'',
     data:{
       title:"Home Page",
