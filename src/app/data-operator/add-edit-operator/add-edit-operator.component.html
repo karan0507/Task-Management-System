@@ -17,25 +17,42 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="The input is not valid Enroller!">
                                     <div class="d-flex flex-wrap">
-                                        <nz-select class="mb-0 mb-md-3"
-                                            (nzFocus)="globalfunction.globalMasterUser('Enroller')"
-                                            (keyup)="globalfunction.searchStaticDataGlobalFunction('Enroller','user',$event)"
-                                            (ngModelChange)="selectEnrollerMaster()" nzShowSearch nzAllowClear
-                                            nzPlaceHolder="Select Enroler" formControlName="enroller">
-                                            <nz-option *ngFor="let item of globalfunction.enrollerData" [nzValue]="item"
-                                                [nzLabel]="item?.name + (item?.mobile ? ' ' + item?.mobile : '')">
-                                            </nz-option>
-                                        </nz-select>
-                                        <button nz-button nzType="primary" nz-tooltip
-                                            class="mx-3 py-1 align-self-center" nzSize="small"
-                                            [disabled]="addEnroller.get('enroller').value && !isOtpSent && !isOtpVerified ? false : true"
-                                            (click)="getEnrollerOtp()"> Send otp
-                                        </button>
-                                        <div class="mx-3">
-                                            <span class="text-dark font-size-12" *ngIf="realCountertimer === 0">Didn’t receive an OTP?<a class="text-primary"
-                                                (click)="getEnrollerOtp(loginForm)"> Resend OTP</a></span>
-                                            <span class="text-dark font-size-12" *ngIf="realCountertimer !== 0">Can try Resend in<a class="text-dark">
-                                                {{realCountertimer}}sec</a></span>
+                                        <div class="d-flex w-100">
+                                            <nz-select class="mb-0 mb-md-3"
+                                                (nzFocus)="globalfunction.globalMasterUser('Enroller')"
+                                                (keyup)="globalfunction.searchStaticDataGlobalFunction('Enroller','user',$event)"
+                                                (ngModelChange)="selectEnrollerMaster()" nzShowSearch nzAllowClear
+                                                nzPlaceHolder="Select Enroler" formControlName="enroller">
+                                                <nz-option nzCustomContent *ngFor="let item of globalfunction.enrollerData" [nzValue]="item"
+                                                    [nzLabel]="item?.name + (item?.mobile ? ' ' + item?.mobile : '')">
+
+
+                                                    <i *ngIf="item?.is_data_pulled" nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i>
+                                                    {{item?.name + (item?.mobile ? ' ' + item?.mobile : '')}}
+                                                </nz-option>
+                                            </nz-select>
+                                            <div class="d-flex pt-2" *ngIf="addEnroller.get('enroller').value?.is_data_pulled">
+                                                <i nz-icon nzType="check-circle" class="text-success px-3 pt-1" nzTheme="fill"></i> Synced
+                                            </div>
+                                        </div>
+
+                                        <ng-template #customTemplateicon>
+                                            <i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i>
+                                        </ng-template>
+
+                                        <div class="d-flex align-items-center" *ngIf="!addEnroller.get('enroller').value?.is_data_pulled">
+                                            <button nz-button nzType="primary" nz-tooltip
+                                                class="mx-3 py-1 align-self-center" nzSize="small"
+                                                [disabled]="addEnroller.get('enroller').value && !isOtpSent && !isOtpVerified ? false : true"
+                                                (click)="getEnrollerOtp()"> Send otp
+                                            </button>
+                                            <div class="mx-3">
+                                                <span class="text-dark font-size-12" *ngIf="realCountertimer === 0">Didn’t receive an OTP?<a class="text-primary"
+                                                    (click)="getEnrollerOtp(loginForm)"> Resend OTP</a></span>
+                                                <span class="text-dark font-size-12" *ngIf="realCountertimer !== 0">Can try Resend in<a class="text-dark">
+                                                    {{realCountertimer}}sec</a></span>
+                                              </div>
+
                                           </div>
                                     </div>
                                 </nz-form-control>

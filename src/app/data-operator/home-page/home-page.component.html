@@ -12,7 +12,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSm]="12" [nzXs]="18" nzRequired>Select Enroller/सदस्य चुनिए
                         </nz-form-label>
-                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="The input is not valid Enroller!">
+                        <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="The input is not valid Enroller!" nzHasFeedback>
                             <nz-select class="w-100" (nzFocus)="globalfunction.enrollerData[0] ? false :  globalfunction.globalMasterUser('Enroller')" (keyup)="globalfunction.searchStaticDataGlobalFunction('Enroller','user',$event)" (ngModelChange)="selectEnrollerMaster()" nzShowSearch nzAllowClear
                                 nzPlaceHolder="Select Enroler" formControlName="enroller">
                                 <nz-option *ngFor="let item of globalfunction.enrollerData" [nzValue]="item"
