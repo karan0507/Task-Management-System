@@ -18,7 +18,7 @@
                                 <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="The input is not valid Enroller!">
                                     <div class="d-flex flex-wrap">
                                         <nz-select class="mb-0 mb-md-3"
-                                            (nzFocus)="globalfunction.enrollerData[0] ? false :  globalfunction.globalMasterUser('Enroller')"
+                                            (nzFocus)="globalfunction.globalMasterUser('Enroller')"
                                             (keyup)="globalfunction.searchStaticDataGlobalFunction('Enroller','user',$event)"
                                             (ngModelChange)="selectEnrollerMaster()" nzShowSearch nzAllowClear
                                             nzPlaceHolder="Select Enroler" formControlName="enroller">
@@ -28,13 +28,13 @@
                                         </nz-select>
                                         <button nz-button nzType="primary" nz-tooltip
                                             class="mx-3 py-1 align-self-center" nzSize="small"
-                                            [disabled]="addEnroller.get('enroller').value ? false : true"
+                                            [disabled]="addEnroller.get('enroller').value && !isOtpSent && !isOtpVerified ? false : true"
                                             (click)="getEnrollerOtp()"> Send otp
                                         </button>
                                         <div class="mx-3">
-                                            <span class="text-dark" *ngIf="realCountertimer === 0">Didn’t receive an OTP?<a class="text-primary"
+                                            <span class="text-dark font-size-12" *ngIf="realCountertimer === 0">Didn’t receive an OTP?<a class="text-primary"
                                                 (click)="getEnrollerOtp(loginForm)"> Resend OTP</a></span>
-                                            <span class="text-dark" *ngIf="realCountertimer !== 0">Can try Resend in<a class="text-dark">
+                                            <span class="text-dark font-size-12" *ngIf="realCountertimer !== 0">Can try Resend in<a class="text-dark">
                                                 {{realCountertimer}}sec</a></span>
                                           </div>
                                     </div>
@@ -58,7 +58,7 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Plz select Valid Assembly!">
                                     <nz-select class="w-100" nzShowSearch
-                                        (nzFocus)="globalfunction.assemblyData[0] ? false : globalfunction.globalMasterFilter('Assembly')"
+                                        (nzFocus)="globalfunction.globalMasterFilter('Assembly')"
                                         (keyup)="globalfunction.searchStaticDataGlobalFunction('Assembly','master',$event)"
                                         [nzMaxTagCount]="2" nzAllowClear nzPlaceHolder="Select Assembly"
                                         formControlName="assembly">
@@ -82,7 +82,7 @@
                     </div>
                 </form>
             </div>
-            <div class="col-md-5">
+            <div class="col-md-5" *ngIf="otpMethods['isOtpSectionHide']">
                 <h5>Enter OTP:</h5>
                 <div class="d-flex">
                     <div class="otp_container my-3">
@@ -96,7 +96,7 @@
                
             </div>
             <div class="col-md-12 mt-3">
-                <button nz-button nzType="primary" class="px-5 float-right" *ngxPermissionsOnly="['add_enroller_vote']"
+                <button nz-button nzType="primary" ngIf="isOtpVerified" class="px-5 float-right" *ngxPermissionsOnly="['add_enroller_vote']"
                     [nzLoading]="api_call_loader['onOk']" [disabled]="addEnroller.invalid"
                     (click)="saveEnrollerData()">Submit</button>
             </div>

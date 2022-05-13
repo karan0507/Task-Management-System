@@ -64,12 +64,20 @@ currenEnrollerId : any
     this.http.getEnrollerData(data).subscribe((res:any)=>{
       if(res?.success){
         for (let i in this.contoller) {
+          console.log(this.contoller[i], (res?.data[0][this.contoller[i]]));
+          
           if (this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value) {
-            this.addEnroller.get(this.contoller[i]).patchValue((this.addEnroller.get(this.contoller[i]).value).toString())
-          } else if (this.addEnroller.get(this.contoller[i]).value) {
-            this.addEnroller.get(this.contoller[i]).patchValue(this.addEnroller.get(this.contoller[i]).value)
+            this.addEnroller.get(this.contoller[i]).patchValue((this.addEnroller.get(this.contoller[i]).value))
+          } else if (res?.data[0][this.contoller[i]]) {
+            console.log('In add controller');
+            
+            this.addEnroller.get(this.contoller[i]).patchValue(res?.data[0][this.contoller[i]])
           }
+         
+          
         }
+        console.log(this.addEnroller.value);
+        
       }
     })
   }
@@ -98,12 +106,9 @@ currenEnrollerId : any
 
   submitEnroller(type) {
     let data = {}
-    if(this.isEdit){
-      data['id'] = this.currenEnrollerId
-    }
     for (let i in this.contoller) {
       if (this.contoller[i] == 'assembly' && this.addEnroller.get(this.contoller[i]).value) {
-        data[this.contoller[i]] = (this.addEnroller.get(this.contoller[i]).value).toString()
+        data[this.contoller[i]] = (this.addEnroller.get(this.contoller[i]).value.toString())
       } else if (this.addEnroller.get(this.contoller[i]).value) {
         data[this.contoller[i]] = this.addEnroller.get(this.contoller[i]).value
       }
@@ -111,23 +116,33 @@ currenEnrollerId : any
     if (type == 'save') {
       this.api_calling_loader['button2'] = true
       // data = this.global.globalEncryptionFunction(data)
-      let temp = this.isEdit ? this.http.editEnrollerData(data) : this.http.addEnroller(data)
-      .subscribe((res: any) => {
+      let temp = this.isEdit ? this.http.editEnrollerData(this.currenEnrollerId, data) : this.http.addEnroller(data)
+      temp.subscribe((res: any) => {
         if (res?.success) {
           this.api_calling_loader['button2'] = false
           this.message.success(res?.message)
           // this.location.back()
-          let url = this.router.url
+          let url = (this.router.url.split("?")[0]).toString()
+          console.log(url,'');
+          
           if (url == '/data-operator/home/add-enroller') {
             this.router.navigate(["/data-operator/home"], { queryParams: { id: res?.data?.id, name:res?.data?.name } })
-          } else if (url == '/enroller/add-enroller') {
-            this.message.error(res?.message)
+          }else  if (url == '/data-operator/home/edit-enroller') {
+            this.router.navigate(["/data-operator/home"], { queryParams: { id: res?.data?.id, name:res?.data?.name } })
+          } else if (url == '/enroller/enroller-list') {
+            this.message.success(res?.message)
             this.router.navigateByUrl("/enroller")
+          }else if(url == '/enroller/edit-enroller'){
+            this.message.success(res?.message)
+            this.router.navigateByUrl("/enroller")
+          }else {
+            alert('Wrong url')
           }
           // this.router.navigateByUrl("/data-operator/home");
         } else {
-          this.api_calling_loader['button2'] = false
           this.message.error(res?.message)
+          this.api_calling_loader['button2'] = false
+          
         }
       }, error => {
         this.api_calling_loader['button2'] = false

@@ -43,7 +43,7 @@
                 (nzFocus)="_currDistrict ? false: globalfunction.globalMasterFilter('District')" (keyup)="globalfunction.searchStaticDataGlobalFunction('District','master',$event)"
                  (ngModelChange)="getTableListEnroller()"
                 nzShowSearch nzAllowClear nzPlaceHolder="Select District">
-                <nz-option *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id"
+                <nz-option [nzLoading]="globalfunction.api_call_loader['selectLoader']" *ngFor="let item of globalfunction.districtData" [nzValue]="item?.id"
                     [nzLabel]="item?.name"></nz-option>
             </nz-select>
             <nz-select class="w-100 mx-2" 

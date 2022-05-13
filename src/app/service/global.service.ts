@@ -16,7 +16,7 @@ export class GlobalService {
   loksabhaList: any = []
   enrollerData : any = []
   debounce :any
-
+  api_call_loader : any = {'selectLoader':false}
   constructor(public message: NzMessageService, public http: HttpService) { }
 
   public globalUserData = new ReplaySubject<any>();
@@ -91,6 +91,7 @@ export class GlobalService {
   }
 
   searchStaticDataGlobalFunction(type,user,event, isEvent?){
+    this.api_call_loader['selectLoader'] = true
     clearTimeout(this.debounce);
     this.debounce = setTimeout(() => {
     let  search_param = {
@@ -109,18 +110,25 @@ export class GlobalService {
 
   globalMasterFilter(type, search_param?) {
     // let temp = this.globalEncryptionFunction(search_param)
+    this.api_call_loader['selectLoader'] = true
     this.http.getGlobalMaster(type, search_param).subscribe((res: any) => {
-      if (res?.data) {
+      if (res?.success) {
+        this.api_call_loader['selectLoader'] = false
         if (type == 'ZoneMaster') {
           this.zoneData = res?.data          
         } else if (type == 'District') {
           this.districtData = res?.data
-        } else if (type == 'Assmebly') {
+        } else if (type == 'Assembly') {
+          // this.assemblyData
           this.assemblyData = res?.data
+          console.log(this.assemblyData);
+          
         } else if (type == 'LoksabhaMaster') {          
           this.loksabhaList = res?.data
-
         }
+      }else{
+        this.api_call_loader['selectLoader'] = false
+        this.message.error(res?.message)
       }
     })
   }

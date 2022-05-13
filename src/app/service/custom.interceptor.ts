@@ -52,7 +52,7 @@ export class CustomInterceptor implements HttpInterceptor {
       // Handle errors
       catchError((error: HttpErrorResponse) => {
         if(error.status == 400){
-          this.message.error(error.error.errors);
+          this.message.error(error.error.errors ? error.error.errors : error.error.message);
         } else if (error.status == 403){
           this.message.error("You don't have permission to access this");
         } else if (error.status == 401){

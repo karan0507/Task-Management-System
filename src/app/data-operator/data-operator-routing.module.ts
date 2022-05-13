@@ -19,7 +19,7 @@ const routes: Routes = [
     path:'',
     children:[
       {
-        path:'home',
+        path:'home029302931201823910291029019',
         canActivate: [NgxPermissionsGuard],
         component:HomePageComponent,
         data:{
@@ -39,12 +39,13 @@ const routes: Routes = [
     path:'',
     children:[
       {
-        path:'home029302931201',
+        path:'home',
         canActivate: [NgxPermissionsGuard],
         component:AddEditOperatorComponent,
         data:{
           title:"Home Page",
           parent:"Data Operator",
+          custom_url:'/data-operator/home',
           permissions: {
             only: 'add_enroller_vote',
             redirectTo: 'authentication/login'

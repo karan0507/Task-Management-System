@@ -21,7 +21,7 @@
                 <nz-form-item>
                     <nz-form-label [nzSm]="8" [nzXs]="14">Candidate</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected candidate is not valid">
-                        <nz-select class="w-100" (nzFocus)="getMasterListData('candidate')" (keyup)="global.searchStaticDataGlobalFunction('Candidate','user',$event)" nzPlaceHolder="Select candidate"
+                        <nz-select class="w-100" (nzFocus)="global.globalMasterUser('Candidate')" (keyup)="global.searchStaticDataGlobalFunction('Candidate','user',$event)" nzPlaceHolder="Select candidate"
                             formControlName="candidate" nzShowSearch nzAllowClear>
                             <nz-option *ngFor="let item of global.candidateData" [nzValue]="item?.id"
                                 [nzLabel]="item?.first_name + item?.last_name"></nz-option>
@@ -33,7 +33,7 @@
                 <nz-form-item>
                     <nz-form-label [nzSm]="8" [nzXs]="14">District</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected district is not valid">
-                        <nz-select class="w-100" (nzFocus)="getMasterListData('district')" (keyup)="global.searchStaticDataGlobalFunction('District','master',$event)" nzPlaceHolder="Select district"
+                        <nz-select class="w-100" (nzFocus)="global.globalMasterFilter('District')" (keyup)="global.searchStaticDataGlobalFunction('District','master',$event)" nzPlaceHolder="Select district"
                             formControlName="district" nzShowSearch nzAllowClear>
                             <nz-option *ngFor="let item of global.districtData" [nzValue]="item?.id"
                                 [nzLabel]="item?.name"></nz-option>
@@ -45,9 +45,8 @@
                 <nz-form-item>
                     <nz-form-label [nzSm]="8" [nzXs]="14">Assembly</nz-form-label>
                     <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="Selected assembly is not valid">
-                        <nz-select class="w-100" (nzFocus)="getMasterListData('assembly')" (keyup)="global.searchStaticDataGlobalFunction('Assembly','master',$event)" nzServerSearch (nzOnSearch)="onSearch($event)"
-                        nzPlaceHolder="Select assembly"
-                            formControlName="assembly" nzMode="multiple" nzShowSearch nzAllowClear>
+                        <nz-select class="w-100" formControlName="assembly" (nzFocus)="global.globalMasterFilter('Assembly')" (keyup)="global.searchStaticDataGlobalFunction('Assembly','master',$event)"
+                        nzPlaceHolder="Select assembly" nzMode="multiple" nzShowSearch nzAllowClear>
                             <nz-option *ngFor="let item of global.assemblyData" [nzValue]="item?.id"
                                 [nzLabel]="item?.name"></nz-option>
                         </nz-select>

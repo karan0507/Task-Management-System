@@ -11,7 +11,8 @@ import { map } from "rxjs/operators";
 export class HttpService {
   globalUserPermissionsData = new ReplaySubject<any>();
   // https://api.chatiyc.com/admin
-  url = 'https://iycapi.dixitsir.com/'
+  url = 'https://iycapi.dixitsir.com/'   
+  // url ='http://192.168.1.39:8000/'
   // url = 'http://localhost:8000/'
 
   // url = this.valueFunction()
@@ -117,13 +118,11 @@ export class HttpService {
   }
 
   public getEnrollerData(data){
-    console.log(data);
-    
     return this.http.get(this.url + 'users/get-global-user/Enroller', {params:data})
   }
 
-  public editEnrollerData(data){
-    return this.http.put(this.url + 'users/edit-enroller/' , data)
+  public editEnrollerData(id,data){
+    return this.http.put(this.url + 'users/edit-enroller/' + id , data)
   }
 
   public getOtpForEnroller(data){
@@ -134,23 +133,11 @@ export class HttpService {
     return this.http.post(this.url + 'users/iyc/verify-otp', data)
   }
 
-  public dashboardAPI1(){
-    return this.http.get(this.url + '')
+  public getDashboardApiCount(){
+    return this.http.get(this.url + 'votes/get-total-counts')
   }
 
-  public dashboardAPI2(){
-    return this.http.get(this.url + '')
-  }
-
-  public dashboardAPI3(){
-    return this.http.get(this.url + '')
-  }
-  
-  public dashboardAPI4(){
-    return this.http.get(this.url + '')
-  }
-
-  public dashboardAPI5(){
-    return this.http.get(this.url + '')
+  public getDashboardGraphCount(){
+    return this.http.get(this.url + 'votes/get-realtime-graph-data')
   }
 }

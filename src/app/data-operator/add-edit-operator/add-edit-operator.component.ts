@@ -30,12 +30,21 @@ export class AddEditOperatorComponent implements OnInit {
     'verifyOTP': false
   }
   searchValue: any;
-  globalAssembly: any;
+  currentEnrollerData: any;
   controller = ['enroller', 'assembly', 'vote_count', 'area']
   otpBoxValue: any;
   count_value = 60;
   realCountertimer: any;
-  currentEnroller: EventTarget
+  currentEnrollerId: EventTarget
+  isOtpSent: boolean = false
+  isOtpVerified: boolean = false
+  deviceData: any
+  otpMethods = {
+    'isOtpSent':false,
+    'isOtpVerified':false,
+    'isReset':false,
+    'isOtpSectionHide':false
+  }
   constructor(
     private fb: FormBuilder,
     private message: NzMessageService,
@@ -59,23 +68,21 @@ export class AddEditOperatorComponent implements OnInit {
     this.ac.queryParams.subscribe((param: any) => {
       if (param['id'] && param['name']) {
         let enroller = { id: param['id'], name: param['name'] }
-        this.currentEnroller = param['id']
-        console.log(this.currentEnroller);
-        let data = {  }
-        data['id'] = this.currentEnroller
+        this.currentEnrollerId = param['id']
+        console.log(this.currentEnrollerId);
+        let data = {}
+        data['id'] = this.currentEnrollerId
         this.http.getEnrollerData(data).subscribe((res: any) => {
           if (res?.success) {
-          
+            this.currentEnrollerData = res?.data[0]
             this.globalfunction.enrollerData.unshift(res?.data[0])
             this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
+            if (this.currentEnrollerData?.assembly[0]) {
+              this.globalfunction.assemblyData.unshift(this.currentEnrollerData?.assembly[0])
+              this.addEnroller.get('assembly').patchValue(this.globalfunction.assemblyData[0])
+            }
           }
         })
-        // let temp = this.globalfunction.searchStaticDataGlobalFunction('Enroller', 'user', this.currentEnroller, 'string')
-        // console.log(temp, this.addEnroller.get('enroller').value);
-
-        
-        
-        // this. 
       }
     })
   }
@@ -176,7 +183,7 @@ export class AddEditOperatorComponent implements OnInit {
     if (this.addEnroller.get('enroller').value?.assembly[0]) {
       // this.globalfunction.assemblyData.unshift(this.addEnroller.get('enroller').value?.assembly[0])
       this.globalfunction.assemblyData = []
-      this.globalfunction.assemblyData.push(this.addEnroller.get('enroller').value?.assembly[0])
+      this.globalfunction.assemblyData.unshift(this.addEnroller.get('enroller').value?.assembly[0])
       this.addEnroller.get('assembly').patchValue(this.globalfunction.assemblyData[0])
     } else {
       this.globalfunction.assemblyData = []
@@ -194,14 +201,38 @@ export class AddEditOperatorComponent implements OnInit {
     data['mobile'] = this.addEnroller.get('enroller').value?.mobile
     this.http.getOtpForEnroller(data).subscribe((res: any) => {
       if (res?.success) {
-        this.setTimerFromStart();
+        console.log('In this');
+        
         this.message.success(res?.message)
+        this.otpMethods['isOtpSectionHide'] = true 
+        this.deviceData = res?.device_id
+        this.setTimerFromStart();
+        this.isOtpSent = true
+      }else{
+        // this.message.error(res?.message)
       }
     })
   }
 
   verifyOTPFunction(event) {
-
+    if (this.otpBoxValue.length < 6) {
+      this.message.error("Please enter 6 digit OTP");
+      return;
+    }
+    let data = new FormData();
+    data.append("mobile", this.addEnroller.get('enroller').value.mobile);
+    data.append("otp", this.otpBoxValue);
+    data.append("device_id",this.deviceData)
+    this.http.verifyOtpForEnroller(data).subscribe((res : any)=>{
+      if(res?.success){
+        this.message.success(res?.message)
+        this.otpMethods['isOtpSectionHide'] = false 
+        this.addEnroller.reset();
+        this.isOtpVerified = true
+      }else{
+        this.message.error(res?.message)
+      }
+    })
   }
 
   setTimerFromStart() {
