@@ -121,11 +121,11 @@ export class DashboardComponent implements OnInit {
 
     matricsData = [
         { header: "Total No. Of Votes", value: 0 },
-        // { header: "Votes / Time", value: '1702' },
-        // { header: "Total Payment", value: '₹ 23,129' },
-        // { header: "Time Band", value: '23,129' },
-        // { header: "Total Enrollers", value: '81702' },
-        // { header: "Total Enrollers On Platform", value: '3,129' }
+        { header: "Total Sync Enrollers", value: 0 },
+        { header: "Total Sync Payment Amount", value: '' },
+        { header: "Total Sync Payment Count", value: 0 },
+        { header: "Total Sync Unpaid Amount", value: '' },
+        { header: "Total Sync Unpaid Count", value: 0 }
     ]
     constructor(private http: HttpService,public message: NzMessageService, public global: GlobalService, private colorConfig: ThemeConstantService) { }
 
@@ -154,9 +154,15 @@ export class DashboardComponent implements OnInit {
             if (res?.success) {
                 // this.matricsData = []
                 // this.matricsData = res?.data
-                var total_vote = (res?.total_vote / 4).toString()
+                var total_vote = (res?.dataset?.total_vote_count / 4).toString()
                 this.matricsData[0]['value'] = parseInt(total_vote)
-                this.lastupdatedDatetime = res?.last_updated
+                this.lastupdatedDatetime = res?.dataset?.last_updated
+                this.matricsData[1]['value'] = res?.dataset?.total_sync_enroller
+                this.matricsData[2]['value'] = "₹" + (res?.dataset?.total_sync_paid_amount).toString()
+                this.matricsData[3]['value'] = res?.dataset?.total_sync_paid_count
+                this.matricsData[4]['value'] = "₹" + (res?.dataset?.total_sync_unpaid_amount).toString()
+                this.matricsData[5]['value'] = res?.dataset?.total_sync_unpaid_count
+                this.matricsData[6]['value'] = res?.dataset?.total_sync_votes
             }else{
                 this.message.error(res?.message)
             }
@@ -339,23 +345,30 @@ export class DashboardComponent implements OnInit {
     // }
 
     // contruct the graph as per data
-  generateGraphData(data) {
-    this.lineChartLabels = data.map((val) => {
+  generateGraphData(graph_data) {
+    this.lineChartLabels = graph_data.map((val) => {
       return val.end_date;
     });
     this.lineChartData = [
       {
-        data: data.map((val) => {
+        data: graph_data.map((val) => {
           return val.vote_count;
         }),
         label: "Votes",
       }, {
-        data: data.map((val) => {
+        data: graph_data.map((val) => {
           return val.end_date;
         }),
         label: "Time",
       },
      
     ];
+  }
+
+
+  refreshallFilters(){
+    this.lasthourstoFilter = null
+    this.getGraphData(null)
+    this.getTotalCountVotes()
   }
 }
