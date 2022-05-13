@@ -11,9 +11,9 @@ import { map } from "rxjs/operators";
 export class HttpService {
   globalUserPermissionsData = new ReplaySubject<any>();
   // https://api.chatiyc.com/admin
-  // url = 'https://iycapi.dixitsir.com/'   
+  url = 'https://iycapi.dixitsir.com/'   
   // url ='http://192.168.1.39:8000/'
-  url = 'http://localhost:8000/'
+  // url = 'http://localhost:8000/'
 
   // url = this.valueFunction()
 
