@@ -120,7 +120,7 @@ export class DashboardComponent implements OnInit {
 
 
     matricsData = [
-        { header: "Total No. Of Votes", value: '23,129' },
+        { header: "Total No. Of Votes", value: 0 },
         // { header: "Votes / Time", value: '1702' },
         // { header: "Total Payment", value: '₹ 23,129' },
         // { header: "Time Band", value: '23,129' },
@@ -130,7 +130,7 @@ export class DashboardComponent implements OnInit {
     constructor(private http: HttpService,public message: NzMessageService, public global: GlobalService, private colorConfig: ThemeConstantService) { }
 
     ngOnInit(): void {
-        this.getGraphData()
+        this.getGraphData(null)
         this.getTotalCountVotes()
     }
 
@@ -154,7 +154,8 @@ export class DashboardComponent implements OnInit {
             if (res?.success) {
                 // this.matricsData = []
                 // this.matricsData = res?.data
-                this.matricsData[0]['value'] = parseInt(res?.total_vote / 4)
+                var total_vote = (res?.total_vote / 4).toString()
+                this.matricsData[0]['value'] = parseInt(total_vote)
                 this.lastupdatedDatetime = res?.last_updated
             }else{
                 this.message.error(res?.message)
