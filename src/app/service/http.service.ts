@@ -137,7 +137,7 @@ export class HttpService {
     return this.http.get(this.url + 'votes/get-total-counts')
   }
 
-  public getDashboardGraphCount(){
-    return this.http.get(this.url + 'votes/get-realtime-graph-data')
+  public getDashboardGraphCount(data){
+    return this.http.get(this.url + 'votes/get-realtime-graph-data', {params:data})
   }
 }

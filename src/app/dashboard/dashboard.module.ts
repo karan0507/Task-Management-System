@@ -17,6 +17,7 @@ import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzStatisticModule } from 'ng-zorro-antd/statistic';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
+import { NzInputModule } from 'ng-zorro-antd/input';
 
 /** Assign all ng-zorro modules to this array*/
 const antdModule = [
@@ -29,7 +30,8 @@ const antdModule = [
     NzAvatarModule,
     NgChartjsModule,
     NzBadgeModule,
-    NzStatisticModule
+    NzStatisticModule,
+    NzInputModule
 ]
 
 @NgModule({

@@ -4,8 +4,7 @@
 			<div class="col-lg-12">
 				<div class="row">
 
-					<div class="col-lg-2" *ngFor="let a_data of staticFiltersKeys">
-						<!-- <nz-form-label>Enroller</nz-form-label> -->
+					<!-- <div class="col-lg-2" *ngFor="let a_data of staticFiltersKeys">
 						<span class="font-weight-semibold">{{a_data?.model}}</span>
 						<nz-select class="w-100 mt-1"
 							(nzFocus)="(globalStaticDataset[a_data?.model][0] ? false : (a_data?.type == 'user' ? globalStaticDataset[a_data?.model] = global.globalMasterUser(a_data?.model) : globalStaticDataset[a_data?.model] = global.globalMasterFilter(a_data?.model))) ; verifyFunction()"
@@ -15,15 +14,20 @@
 								[nzLabel]="item?.name"></nz-option>
 						</nz-select>
 						<ng-template #title>{{'Search for ' + a_data?.model}}</ng-template>
-					</div>
+					</div> -->
 
 				</div>
 			</div>
 
-			<div class="text-right pt-3">
-				<button nz-button nzType="primary" class="mr-3">Filter</button>
-				<button nz-button nzType="default">Reset</button>
+			<div class="row">
+				<div class="col-md-6 pt-4 align-items-center">
+					<h6>Last updated time: {{lastupdatedDatetime | date:'MMM d, y, h:mm:ss a'}}</h6>
+				</div>
+				<div class="col-md-6 text-left text-md-right pt-3">
+					<!-- <button nz-button nzType="primary" class="mr-3">Filter</button> -->
+					<button nz-button nzType="default" (click)="refreshallFilters()" >Refresh</button>
 
+				</div>
 			</div>
 		</nz-card>
 	</section>
@@ -87,15 +91,15 @@
 					</nz-card>
 				</div>
 
-				<div class="map">
+				<!-- <div class="map">
 					<iframe
 						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4760107.920586555!2d80.05180516648653!3d20.932950071950657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a261f16c67a8bad%3A0x5c23f412fb179d95!2sChhattisgarh!5e1!3m2!1sen!2sin!4v1651996764471!5m2!1sen!2sin"
 						width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
 						referrerpolicy="no-referrer-when-downgrade"></iframe>
-				</div>
+				</div> -->
 
 
-				<nz-card class="mt-3">
+				<!-- <nz-card class="mt-3">
 					<h4 class="m-b-0">Best Performing</h4>
 					<div class="m-v-60 text-center" style="height: 200px">
 						<canvas ngChartjs [data]="customersChartData" [labels]="customersChartLabels"
@@ -140,17 +144,25 @@
 						</div>
 					</div>
 				</nz-card>
-
+ -->
 			</div>
 
 			<div class="col-lg-7">
 
 				<div class="custom-graph">
 					<nz-card>
+
 						<div class="d-flex justify-content-between align-items-center">
-							<h4>Votes timeline</h4>
+							<div>
+								<h4>Votes timeline</h4>
+							</div>
+							<div class="custom-graph-filter">
+								<input nz-input class="mr-3" type="number" (keyup.enter)="getGraphData(lasthourstoFilter)" placeholder="Hours" [(ngModel)]="lasthourstoFilter" style="width: 150px;" />
+								<button nz-button nzType="primary" (click)="getGraphData(lasthourstoFilter)" class="mr-3">Filter</button>
+								<button nz-button nzType="default">Reset</button>
+							</div>
 						</div>
-						<div class="m-t-50" style="height: 300px">
+						<div class="m-t-50" style="height: 400px">
 							<canvas ngChartjs 
                             [datasets]="lineChartData" 
                             [labels]="lineChartLabels"
@@ -166,7 +178,7 @@
 						</div>
 					</nz-card>
 				</div>
-				<div class="row">
+				<!-- <div class="row">
 					<div class="col-lg-6" *ngFor="let a_card_data of analyticCardDataset;">
 						<nz-card>
 							<h4 class="mb-4"><i nz-icon [nzType]="a_card_data.icon" class="pr-3"
@@ -191,7 +203,7 @@
 					</div>
 
 
-				</div>
+					</div> -->
 			</div>
 		</div>
 		<!-- </div> -->
