@@ -122,7 +122,7 @@ const routes: Routes = [
             component:AddEnrollerComponent,
             data:{
               title:'Add Enroller',
-              parent:'Data Operator',
+              parent:'Supervisor',
               custom_url: "/supervisor/add-enroller",
               permissions: {
                 only: 'add_enroller',

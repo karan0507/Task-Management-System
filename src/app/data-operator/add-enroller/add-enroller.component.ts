@@ -121,17 +121,12 @@ currenEnrollerId : any
         if (res?.success) {
           this.api_calling_loader['button2'] = false
           this.message.success(res?.message)
-          // this.location.back()
-          let url = (this.router.url.split("?")[0]).toString()
-          console.log(url,'');
-          
+          let url = (this.router.url.split("?")[0]).toString()          
           if (url == '/data-operator/home/add-enroller' || url == '/data-operator/home/edit-enroller') {
             this.router.navigate(["/data-operator/home"], { queryParams: { id: res?.data?.id, name:res?.data?.name } })
           }else if (url == '/data-operator/supervisor/add-enroller') {
-            this.message.success(res?.message)
-            this.router.navigateByUrl("/data-operator/supervisor/add-enroller")
+            this.router.navigate(["/data-operator/supervisor"],{ queryParams: { id: res?.data?.id, name:res?.data?.name } })
           }else if(url == '/enroller/edit-enroller'){
-            this.message.success(res?.message)
             this.router.navigateByUrl("/enroller")
           }else {
             alert('Wrong url')

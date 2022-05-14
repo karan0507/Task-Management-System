@@ -162,7 +162,7 @@ export class DashboardComponent implements OnInit {
                 this.matricsData[3]['value'] = res?.dataset?.total_sync_paid_count
                 this.matricsData[4]['value'] = "₹" + (res?.dataset?.total_sync_unpaid_amount).toString()
                 this.matricsData[5]['value'] = res?.dataset?.total_sync_unpaid_count
-                this.matricsData[6]['value'] = res?.dataset?.total_sync_votes
+                this.matricsData[6]['value'] = res?.dataset?.total_sync_votes ? res?.dataset?.total_sync_votes : 0
             }else{
                 this.message.error(res?.message)
             }
