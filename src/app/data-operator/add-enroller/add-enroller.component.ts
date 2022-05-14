@@ -125,13 +125,11 @@ currenEnrollerId : any
           let url = (this.router.url.split("?")[0]).toString()
           console.log(url,'');
           
-          if (url == '/data-operator/home/add-enroller') {
+          if (url == '/data-operator/home/add-enroller' || url == '/data-operator/home/edit-enroller') {
             this.router.navigate(["/data-operator/home"], { queryParams: { id: res?.data?.id, name:res?.data?.name } })
-          }else  if (url == '/data-operator/home/edit-enroller') {
-            this.router.navigate(["/data-operator/home"], { queryParams: { id: res?.data?.id, name:res?.data?.name } })
-          } else if (url == '/enroller/enroller-list') {
+          }else if (url == '/data-operator/supervisor/add-enroller') {
             this.message.success(res?.message)
-            this.router.navigateByUrl("/enroller")
+            this.router.navigateByUrl("/data-operator/supervisor/add-enroller")
           }else if(url == '/enroller/edit-enroller'){
             this.message.success(res?.message)
             this.router.navigateByUrl("/enroller")

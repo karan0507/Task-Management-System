@@ -2,8 +2,13 @@
     <ng-template #title>
         <div class="d-flex justify-content-between">
             <label>Add Enrollers Vote Count / (वोट डालें )</label>
-            <button *ngxPermissionsOnly="['add_enroller']" nz-button nzType="primary" routerLink="add-enroller">+ Add
-                Enroller</button>
+            <div class="d-flex flex-wrap">
+                <button *ngxPermissionsOnly="['add_enroller']" nz-button nzType="primary" routerLink="add-enroller">+ Add
+                    Enroller</button>
+                    <button nz-button nz-tooltip class="ml-3"  [disabled]="!isResetActive['otp_actions']" nzTooltipTitle="Reset Form" (click)="addEnroller.reset()">
+                        <i nz-icon nzType="redo" nzTheme="outline"></i> Reset Form
+                    </button>
+            </div>
         </div>
     </ng-template>
     <nz-card [nzTitle]="title">
@@ -17,7 +22,7 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="15" [nzXs]="15" nzErrorTip="The input is not valid Enroller!">
                                     <div class="d-flex flex-wrap">
-                                        <nz-select class="mb-0 mb-md-3"
+                                        <nz-select class="mb-0 mb-md-3" [disabled]="!isOtpSent && !isOtpVerified ? false : true"
                                             (nzFocus)="globalfunction.globalMasterUser('Enroller')"
                                             (keyup)="globalfunction.searchStaticDataGlobalFunction('Enroller','user',$event)"
                                             (ngModelChange)="selectEnrollerMaster()" nzShowSearch nzAllowClear
@@ -69,7 +74,7 @@
                             </nz-form-item>
                         </div>
 
-                        <div class="col-md-12 my-md-0 my-3">
+                        <!-- <div class="col-md-12 my-md-0 my-3">
                             <nz-form-item>
                                 <nz-form-label [nzSm]="12" [nzXs]="18">Area/ एरिया
                                 </nz-form-label>
@@ -78,7 +83,7 @@
                                         placeHolder="Enter area for enroller">
                                 </nz-form-control>
                             </nz-form-item>
-                        </div>
+                        </div> -->
                     </div>
                 </form>
             </div>
@@ -89,7 +94,7 @@
                         <ng-otp-input (onInputChange)="onInputChange($event)"
                             [config]="{length : 6, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
                     </div>   
-                    <button nz-button class="lmy-3 login-form-button font-size-14 align-self-center mx-3"
+                    <button nz-button [disabled]="otpBoxValue.length < 6" class="lmy-3 login-form-button font-size-14 align-self-center mx-3"
                     [nzLoading]="api_call_loader['verifyOTP']" (click)="verifyOTPFunction(addEnroller)"
                     [nzType]="'primary'" nzSize="large">Verify</button>  
                 </div>
@@ -104,7 +109,7 @@
         </div>
     </nz-card>
 </section>
-
+<!-- 
 <section>
     <ng-template #voteCount>
         <div class="d-flex justify-content-between">
@@ -149,4 +154,4 @@
                 {{total_count}} </div>
         </ng-template>
     </nz-card>
-</section>
+</section> -->

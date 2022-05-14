@@ -6,7 +6,7 @@ export const CommonLayout_ROUTES: Routes = [
         loadChildren: () => import('../../dashboard/dashboard.module').then(m => m.DashboardModule),
     },
     {
-        path: 'enroller',
+        path: 'supervisor',
         loadChildren: () => import('../../enroller/enroller.module').then(m => m.EnrollerModule),
     },
     {

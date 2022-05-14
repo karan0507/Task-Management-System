@@ -34,7 +34,8 @@ export class HomePageComponent implements OnInit {
   otpBoxValue: any;
   count_value = 60;
   realCountertimer: any;
-
+  currentEnrollerId: any;
+  currentEnrollerData: any = []
   constructor(
     private fb: FormBuilder,
     private message: NzMessageService,
@@ -55,14 +56,36 @@ export class HomePageComponent implements OnInit {
         area: [null]
       });
 
-    this.ac.queryParams.subscribe((param: any) => {
-      if (param['id'] && param['name']) {
-        let enroller = { id: param['id'], name: param['name'] }
-        this.globalfunction.enrollerData.unshift(enroller)
-        this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
-        // this. 
-      }
-    })
+
+      this.ac.queryParams.subscribe((param: any) => {
+        if (param['id'] && param['name']) {
+          let enroller = { id: param['id'], name: param['name'] }
+          this.currentEnrollerId = param['id']
+          console.log(this.currentEnrollerId);
+          let data = {}
+          data['id'] = this.currentEnrollerId
+          this.http.getEnrollerData(data).subscribe((res: any) => {
+            if (res?.success) {
+              this.currentEnrollerData = res?.data[0]
+              this.globalfunction.enrollerData.unshift(res?.data[0])
+              this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
+              if (this.currentEnrollerData?.assembly[0]) {
+                this.globalfunction.assemblyData.unshift(this.currentEnrollerData?.assembly[0])
+                this.addEnroller.get('assembly').patchValue(this.globalfunction.assemblyData[0])
+              }
+            }
+          })
+        }
+      })
+
+    // this.ac.queryParams.subscribe((param: any) => {
+    //   if (param['id'] && param['name']) {
+    //     let enroller = { id: param['id'], name: param['name'] }
+    //     this.globalfunction.enrollerData.unshift(enroller)
+    //     this.addEnroller.get('enroller').patchValue(this.globalfunction.enrollerData[0])
+    //     // this. 
+    //   }
+    // })
   }
 
   listOfEnrollVoters() {

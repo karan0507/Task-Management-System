@@ -40,11 +40,15 @@ export class AddEditOperatorComponent implements OnInit {
   isOtpVerified: boolean = false
   deviceData: any
   otpMethods = {
-    'isOtpSent':false,
-    'isOtpVerified':false,
-    'isReset':false,
-    'isOtpSectionHide':false
+    'isOtpSent': false,
+    'isOtpVerified': false,
+    'isReset': false,
+    'isOtpSectionHide': false
   }
+  isResetActive = {
+    'otp_actions': false
+  }
+
   constructor(
     private fb: FormBuilder,
     private message: NzMessageService,
@@ -201,14 +205,14 @@ export class AddEditOperatorComponent implements OnInit {
     data['mobile'] = this.addEnroller.get('enroller').value?.mobile
     this.http.getOtpForEnroller(data).subscribe((res: any) => {
       if (res?.success) {
-        console.log('In this');
-        
         this.message.success(res?.message)
-        this.otpMethods['isOtpSectionHide'] = true 
+        this.otpMethods['isOtpSectionHide'] = true
         this.deviceData = res?.device_id
         this.setTimerFromStart();
         this.isOtpSent = true
-      }else{
+      } else {
+        this.isResetActive['otp_actions'] = true
+        // this.addEnroller.reset()
         // this.message.error(res?.message)
       }
     })
@@ -222,14 +226,15 @@ export class AddEditOperatorComponent implements OnInit {
     let data = new FormData();
     data.append("mobile", this.addEnroller.get('enroller').value.mobile);
     data.append("otp", this.otpBoxValue);
-    data.append("device_id",this.deviceData)
-    this.http.verifyOtpForEnroller(data).subscribe((res : any)=>{
-      if(res?.success){
+    data.append("device_id", this.deviceData)
+    this.http.verifyOtpForEnroller(data).subscribe((res: any) => {
+      if (res?.success) {
         this.message.success(res?.message)
-        this.otpMethods['isOtpSectionHide'] = false 
+        this.otpMethods['isOtpSectionHide'] = false
         this.addEnroller.reset();
         this.isOtpVerified = true
-      }else{
+      } else {
+        this.isResetActive['otp_actions'] = true
         this.message.error(res?.message)
       }
     })

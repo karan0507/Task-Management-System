@@ -10,8 +10,8 @@ export const ROUTES: SideNavInterface[] = [
     submenu: [],
   },
   {
-    path: "enroller",
-    title: "Enroller List",
+    path: "data-operator/supervisor",
+    title: "Supervisor Dashboard",
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "user",
@@ -32,7 +32,7 @@ export const ROUTES: SideNavInterface[] = [
     iconType: "nzIcon",
     iconTheme: "outline",
     icon: "fund-view",
-    permission:'add_enroller_vote',
+    permission:'view_supervisor_dashboard',
     submenu: [],
   },
   {

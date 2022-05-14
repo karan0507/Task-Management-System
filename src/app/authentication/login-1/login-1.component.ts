@@ -243,8 +243,10 @@ export class Login1Component {
             
             if(res.data?.user_type?.name == 'Superuser'){
               this.router.navigate(["/dashboard/home"]);
-            } else if(res.data?.user_type?.name == 'Data Operator' || res.data?.user_type?.name == 'Supervisor'){
+            } else if(res.data?.user_type?.name == 'Data Operator'){
               this.router.navigate(["/data-operator/home"]);
+            }else if(res.data?.user_type?.name == 'Supervisor'){
+              this.router.navigate(["/data-operator/supervisor"]);
             }  else if(res.data?.user_type?.name == 'Account Manager'){
               this.router.navigate(["/accounts/vouchers"]);
             }
