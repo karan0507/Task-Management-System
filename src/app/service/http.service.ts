@@ -11,20 +11,22 @@ import { map } from "rxjs/operators";
 export class HttpService {
   globalUserPermissionsData = new ReplaySubject<any>();
   // https://api.chatiyc.com/admin
-  url = this.valueFunction()
+  url = 'https://iycapi.dixitsir.com/'   
+  // url ='http://192.168.1.39:8000/'
+  // url = 'http://localhost:8000/'
 
-  valueFunction(){
-  var dynamic_url;
+  // url = this.valueFunction()
 
-  if (location.origin == 'https://admin.chatiyc.com') {
-        dynamic_url = 'https://api.chatiyc.com/'
-  } else if(location.origin == 'http://iycfront.dixitsir.com/'){
-        dynamic_url = 'https://iycapi.dixitsir.com/'
-  }else{
-    dynamic_url = 'https://api.chatiyc.com/'
-  }
-  return dynamic_url
-  }
+      // valueFunction(){
+      // var dynamic_url;
+
+      // if (location.origin == 'https://apifront.chatiyc.com') {
+      //       dynamic_url = 'https://api.chatiyc.com/admin/'
+      // } else if(location.origin == 'http://iycfront.dixitsir.com/'){
+      //       dynamic_url = 'https://iycapi.dixitsir.com/'
+      // }
+      // return dynamic_url
+      // }
       
   constructor(private http: HttpClient) { }
 
