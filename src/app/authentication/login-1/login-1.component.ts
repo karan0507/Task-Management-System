@@ -174,6 +174,8 @@ export class Login1Component {
                       // this.globalFunction.setGlobalPermissionData('stockist_user');
                       
                       if(res.data?.user_type?.name == 'Superuser'){
+                        console.log('In Superuser');
+                        
                         this.router.navigate(["/dashboard/home"]);
                       } else if(res.data?.user_type?.name == 'Data Operator' || res.data?.user_type?.name == 'Supervisor'){
                         this.router.navigate(["/data-operator/home"]);
@@ -242,6 +244,8 @@ export class Login1Component {
             this.permissionsService.loadPermissions(permissions);
             
             if(res.data?.user_type?.name == 'Superuser'){
+              console.log('In Verify OTP Success');
+              
               this.router.navigate(["/dashboard/home"]);
             } else if(res.data?.user_type?.name == 'Data Operator'){
               this.router.navigate(["/data-operator/home"]);
